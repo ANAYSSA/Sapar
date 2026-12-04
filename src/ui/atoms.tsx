@@ -5,6 +5,7 @@ import {
   TextInput,
   View,
   StyleSheet,
+  useWindowDimensions,
   type TextInputProps,
   type TextStyle,
   type ViewStyle,
@@ -21,17 +22,17 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   panel: {
-    borderRadius: 22,
+    borderRadius: 18,
     backgroundColor: c.panel,
     borderWidth: 1,
     borderColor: c.border,
     padding: 22,
     gap: 18,
   },
-  heading: { fontFamily: serif, fontSize: 30, lineHeight: 36, color: c.ink },
-  label: { fontWeight: '700', fontSize: 14, color: c.ink },
-  body: { fontSize: 15, lineHeight: 22, color: c.ink },
-  small: { fontSize: 13, lineHeight: 19, color: c.muted },
+  heading: { fontFamily: serif, fontSize: 31, lineHeight: 38, color: c.ink },
+  label: { fontWeight: '700', fontSize: 16, color: c.ink },
+  body: { fontSize: 16, lineHeight: 24, color: c.ink },
+  small: { fontSize: 14, lineHeight: 20, color: c.muted },
   num: { fontVariant: ['tabular-nums'] },
 });
 export function T({
@@ -43,7 +44,16 @@ export function T({
   kind?: 'body' | 'small' | 'heading' | 'label';
   style?: TextStyle;
 }) {
-  return <Text style={[styles[kind], style]}>{children}</Text>;
+  const big = useWindowDimensions().width >= 1440;
+  const size = big
+    ? {
+        heading: { fontSize: 35, lineHeight: 42 },
+        label: { fontSize: 17, lineHeight: 22 },
+        body: { fontSize: 18, lineHeight: 26 },
+        small: { fontSize: 16, lineHeight: 23 },
+      }[kind]
+    : undefined;
+  return <Text style={[styles[kind], size, style]}>{children}</Text>;
 }
 export function Card({
   children,
@@ -52,7 +62,12 @@ export function Card({
   children: React.ReactNode;
   style?: ViewStyle;
 }) {
-  return <View style={[styles.panel, style]}>{children}</View>;
+  const wide = useWindowDimensions().width >= 1140;
+  return (
+    <View style={[styles.panel, { padding: wide ? 26 : 18 }, style]}>
+      {children}
+    </View>
+  );
 }
 export function Btn({
   children,
@@ -84,10 +99,10 @@ export function Btn({
       accessibilityState={{ disabled }}
       style={({ pressed }) => [
         {
-          minHeight: 48,
+          minHeight: 50,
           paddingVertical: 10,
           paddingHorizontal: 16,
-          borderRadius: 13,
+          borderRadius: 11,
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'center',
@@ -104,7 +119,7 @@ export function Btn({
     >
       {icon && <Icon name={icon} color={fg} />}
       <Text
-        style={{ fontSize: 15, fontWeight: '700', color: fg, flexShrink: 1 }}
+        style={{ fontSize: 16, fontWeight: '700', color: fg, flexShrink: 1 }}
       >
         {children}
       </Text>
@@ -133,12 +148,12 @@ export function Chip({
       style={({ pressed }) => [
         {
           minHeight: 44,
-          paddingHorizontal: 12,
+          paddingHorizontal: 10,
           paddingVertical: 8,
-          borderRadius: 12,
+          borderRadius: 9,
           borderWidth: 1,
           borderColor: selected ? c.green : c.border,
-          backgroundColor: selected ? c.mint : c.panel,
+          backgroundColor: selected ? c.green : c.panel,
           flexDirection: 'row',
           alignItems: 'center',
           gap: 6,
@@ -147,13 +162,13 @@ export function Chip({
       ]}
     >
       {icon && (
-        <Icon name={icon} size={16} color={selected ? c.green : c.muted} />
+        <Icon name={icon} size={16} color={selected ? c.panel : c.muted} />
       )}
       <Text
         style={{
           fontSize: 14,
           fontWeight: selected ? '700' : '500',
-          color: selected ? c.green : c.ink,
+          color: selected ? c.panel : c.ink,
         }}
       >
         {text}
@@ -189,12 +204,12 @@ export function Field({
             backgroundColor: props.editable === false ? c.soft : c.panel,
             borderColor: focused ? c.green : c.border,
             borderWidth: 1.4,
-            borderRadius: 12,
+            borderRadius: 9,
             color: c.ink,
-            minHeight: 48,
+            minHeight: 50,
             paddingHorizontal: 13,
             paddingVertical: 10,
-            fontSize: 17,
+            fontSize: 21,
             fontVariant: ['tabular-nums'],
           },
           style,
@@ -240,27 +255,43 @@ export function Notice({
 export function PageTitle({
   title,
   sub,
-  compact = false,
+  compact: requestedCompact,
+  action,
 }: {
   title: string;
   sub?: string;
   compact?: boolean;
+  action?: React.ReactNode;
 }) {
+  const { width } = useWindowDimensions();
+  const compact = requestedCompact ?? width < 840;
+  const big = width >= 1450;
   return (
-    <View style={{ gap: 5 }}>
-      <Text
-        accessibilityRole="header"
-        style={{
-          fontFamily: serif,
-          fontSize: compact ? 35 : 47,
-          lineHeight: compact ? 42 : 57,
-          color: c.ink,
-          letterSpacing: -1,
-        }}
-      >
-        {title}
-      </Text>
-      {sub && <T style={{ color: c.muted }}>{sub}</T>}
+    <View
+      style={{
+        flexDirection: compact ? 'column' : 'row',
+        alignItems: compact ? 'stretch' : 'center',
+        justifyContent: 'space-between',
+        gap: compact ? 10 : 20,
+      }}
+    >
+      <View style={{ gap: 5, flexShrink: 1 }}>
+        <Text
+          accessibilityRole="header"
+          style={{
+            fontFamily: serif,
+            fontWeight: '400',
+            fontSize: compact ? 37 : big ? 62 : 54,
+            lineHeight: compact ? 43 : big ? 70 : 62,
+            color: c.ink,
+            letterSpacing: compact ? -1.2 : -2.4,
+          }}
+        >
+          {title}
+        </Text>
+        {sub && <T style={{ color: c.muted }}>{sub}</T>}
+      </View>
+      {action}
     </View>
   );
 }

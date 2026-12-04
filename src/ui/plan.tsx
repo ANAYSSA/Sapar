@@ -1,6 +1,6 @@
 import { ru } from './ru';
 import React, { useEffect, useState } from 'react';
-import { Keyboard, Switch, View } from 'react-native';
+import { Keyboard, Pressable, Switch, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useWalk } from '../state/context';
 import { applyParams, changes } from '../state/model';
@@ -18,7 +18,7 @@ import {
   styles as s,
 } from './atoms';
 import { Icon, themeIcon } from './icons';
-import { colors as c } from './tokens';
+import { colors as c, serif } from './tokens';
 import { Columns, Shell, useWide } from './shell';
 import { Preview } from './summary';
 
@@ -77,8 +77,22 @@ export function Plan() {
     </Notice>
   ) : null;
   const form = (
-    <Card>
-      <T kind="heading">{ru.plan.fields}</T>
+    <Card style={{ borderTopWidth: 3, borderTopColor: c.green }}>
+      <View style={[s.row, { justifyContent: 'space-between' }]}>
+        <T kind="heading">{ru.plan.fields}</T>
+        <View
+          style={{
+            width: 42,
+            height: 42,
+            borderRadius: 21,
+            backgroundColor: c.soft,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Icon name="data" size={21} />
+        </View>
+      </View>
       <View style={{ flexDirection: 'row', gap: 12, flexWrap: 'wrap' }}>
         <Field
           title={ru.plan.start}
@@ -158,6 +172,52 @@ export function Plan() {
       )}
     </Card>
   );
+  const guide = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={ru.route.guide}
+      onPress={() => router.push('/guide')}
+      style={({ pressed }) => ({
+        paddingHorizontal: 20,
+        paddingVertical: 15,
+        borderRadius: 15,
+        backgroundColor: pressed ? c.green : c.canopy,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 13,
+      })}
+    >
+      <View
+        style={{
+          width: 42,
+          height: 42,
+          borderRadius: 12,
+          borderWidth: 1,
+          borderColor: '#6B9882',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Icon name="guide" color={c.gold} size={23} />
+      </View>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text
+          style={{
+            fontFamily: serif,
+            fontSize: 24,
+            lineHeight: 29,
+            color: c.headerInk,
+          }}
+        >
+          {ru.route.guide}
+        </Text>
+        <Text style={{ fontSize: 14, color: c.headerMuted }}>
+          {ru.demo.guideNote}
+        </Text>
+      </View>
+      <Icon name="arrow" color={c.gold} />
+    </Pressable>
+  );
   const map = (
     <>
       <Atlas data={w.data} result={result} history={w.history} />
@@ -173,14 +233,46 @@ export function Plan() {
         </View>
       }
     >
-      <PageTitle title={ru.plan.title} sub={ru.plan.intro} compact={!wide} />
+      <PageTitle
+        title={ru.plan.title}
+        sub={ru.plan.intro}
+        compact={!wide}
+        action={
+          wide ? (
+            <Btn
+              kind="secondary"
+              icon="play"
+              onPress={() => router.push('/late-demo')}
+            >
+              {ru.route.demo}
+            </Btn>
+          ) : undefined
+        }
+      />
       {!!notice && <Notice>{notice}</Notice>}
       {wide ? (
-        <Columns left={map} right={form} />
+        <Columns
+          ratio={1.63}
+          left={map}
+          right={
+            <>
+              {form}
+              {guide}
+            </>
+          }
+        />
       ) : (
         <>
           <Atlas data={w.data} result={result} history={w.history} />
           {form}
+          {guide}
+          <Btn
+            kind="secondary"
+            icon="play"
+            onPress={() => router.push('/late-demo')}
+          >
+            {ru.route.demo}
+          </Btn>
           <Preview w={w} r={result} />
         </>
       )}

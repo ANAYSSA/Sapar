@@ -2,6 +2,9 @@ import React from 'react';
 import Svg, { Path } from 'react-native-svg';
 
 const paths = {
+  guide:
+    'M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-6 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M7 9h10 M7 12.5h6',
+  play: 'M7 4l13 8-13 8V4z',
   plan: 'M3 19v-4l11-11 4 4L7 19H3z M12 6l4 4 M13 20h8',
   route:
     'M5 4a2 2 0 1 0 .01 0 M19 16a2 2 0 1 0 .01 0 M5 8v3a3 3 0 0 0 3 3h8a3 3 0 1 0 0-6h-4 M19 20v1',

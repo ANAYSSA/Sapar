@@ -19,7 +19,7 @@ import {
   styles as s,
 } from './atoms';
 import { Icon } from './icons';
-import { Shell, useWide } from './shell';
+import { Columns, Shell, useWide } from './shell';
 import { Editor } from './editor';
 import { colors as c, serif } from './tokens';
 
@@ -41,112 +41,118 @@ function Experiment({ load }: { load: (id: string) => void }) {
     row = summary.rows.find((r) => r.id === id && r.mode === mode);
   const pick = (id: string) => setId(id);
   return (
-    <>
-      <Card>
-        <T kind="heading">{ru.experiment.title}</T>
-        <T>
-          Четыре карты, три независимых условия на каждой. Эталон проверяет все
-          последовательности площадок.
-        </T>
-        {summary.modes.map((m) => (
-          <View
-            key={m.mode}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}
-          >
-            <Text
-              style={{
-                fontFamily: serif,
-                fontSize: 27,
-                color: c.green,
-                width: 24,
-              }}
-            >
-              {m.mode}
-            </Text>
-            <View style={{ flex: 1 }}>
-              <T kind="label">{modes[m.mode]}</T>
-              <T kind="small">
-                Достижимость {m.reachabilityCorrect}/{summary.scenarioCount} ·
-                оптимальные расписания {m.optimal}/{summary.feasibleCount}
-              </T>
-            </View>
-          </View>
-        ))}
-        <Rule />
-        <T kind="small">{summary.counterexample}</T>
-      </Card>
-      {row && (
+    <Columns
+      ratio={0.9}
+      left={
         <Card>
-          <T kind="heading">{ru.experiment.result}</T>
-          <T kind="label">{ru.experiment.map}</T>
-          <View style={s.wrap}>
-            {scenarios
-              .filter((r) => r.id.endsWith('-base'))
-              .map((r) => (
-                <Chip
-                  key={r.id}
-                  text={r.scenario.split(' · ')[0]}
-                  selected={r.id.startsWith(map + '-')}
-                  onPress={() => pick(r.id.replace(/-base$/, '-' + variant))}
-                />
-              ))}
-          </View>
-          <T kind="label">{ru.experiment.variant}</T>
-          <View style={s.wrap}>
-            {scenarios
-              .filter((r) => r.id.startsWith(map + '-'))
-              .map((r) => (
-                <Chip
-                  key={r.id}
-                  text={r.scenario.split(' · ')[1]}
-                  selected={id === r.id}
-                  onPress={() => pick(r.id)}
-                />
-              ))}
-          </View>
-          <T kind="label">{ru.experiment.algorithm}</T>
-          <View style={s.wrap}>
-            {Object.keys(modes).map((m) => (
-              <Chip
-                key={m}
-                text={m + ' · ' + modes[m]}
-                selected={mode === m}
-                onPress={() => setMode(m)}
-              />
-            ))}
-          </View>
+          <T kind="heading">{ru.experiment.title}</T>
+          <T>
+            Четыре карты, три независимых условия на каждой. Эталон проверяет
+            все последовательности площадок.
+          </T>
+          {summary.modes.map((m) => (
+            <View
+              key={m.mode}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}
+            >
+              <Text
+                style={{
+                  fontFamily: serif,
+                  fontSize: 32,
+                  color: c.green,
+                  width: 30,
+                }}
+              >
+                {m.mode}
+              </Text>
+              <View style={{ flex: 1 }}>
+                <T kind="label">{modes[m.mode]}</T>
+                <T kind="small">
+                  Достижимость {m.reachabilityCorrect}/{summary.scenarioCount} ·
+                  оптимальные расписания {m.optimal}/{summary.feasibleCount}
+                </T>
+              </View>
+            </View>
+          ))}
           <Rule />
-          <T kind="label">{ru.experiment.reference}</T>
-          <T>
-            {row.expectedFeasible
-              ? row.expectedIds.join(' → ')
-              : ru.experiment.unreachable}
-          </T>
-          <T kind="label">Результат {mode}</T>
-          <T>
-            {row.feasible ? row.ids.join(' → ') : ru.experiment.unreachable}
-          </T>
-          {row.feasible ? (
-            <T kind="small">
-              Дополнительных визитов {row.count} · ожидание {row.waiting} мин ·
-              выход {ft(row.end!)}
-            </T>
-          ) : (
-            <T kind="small">
-              {row.reason}. Прибытие{' '}
-              {row.arrival !== null ? ft(row.arrival) : '—'} · опоздание{' '}
-              {row.late ?? '—'} мин.
-            </T>
-          )}
-          <T kind="small">
-            Время расчёта в контрольном прогоне — {row.runtimeMs.toFixed(4)} мс.
-          </T>
-          <Btn kind="secondary" onPress={() => load(id)}>
-            {ru.experiment.open}
-          </Btn>
+          <T kind="small">{summary.counterexample}</T>
         </Card>
-      )}
-    </>
+      }
+      right={
+        row && (
+          <Card>
+            <T kind="heading">{ru.experiment.result}</T>
+            <T kind="label">{ru.experiment.map}</T>
+            <View style={s.wrap}>
+              {scenarios
+                .filter((r) => r.id.endsWith('-base'))
+                .map((r) => (
+                  <Chip
+                    key={r.id}
+                    text={r.scenario.split(' · ')[0]}
+                    selected={r.id.startsWith(map + '-')}
+                    onPress={() => pick(r.id.replace(/-base$/, '-' + variant))}
+                  />
+                ))}
+            </View>
+            <T kind="label">{ru.experiment.variant}</T>
+            <View style={s.wrap}>
+              {scenarios
+                .filter((r) => r.id.startsWith(map + '-'))
+                .map((r) => (
+                  <Chip
+                    key={r.id}
+                    text={r.scenario.split(' · ')[1]}
+                    selected={id === r.id}
+                    onPress={() => pick(r.id)}
+                  />
+                ))}
+            </View>
+            <T kind="label">{ru.experiment.algorithm}</T>
+            <View style={s.wrap}>
+              {Object.keys(modes).map((m) => (
+                <Chip
+                  key={m}
+                  text={m + ' · ' + modes[m]}
+                  selected={mode === m}
+                  onPress={() => setMode(m)}
+                />
+              ))}
+            </View>
+            <Rule />
+            <T kind="label">{ru.experiment.reference}</T>
+            <T>
+              {row.expectedFeasible
+                ? row.expectedIds.join(' → ')
+                : ru.experiment.unreachable}
+            </T>
+            <T kind="label">Результат {mode}</T>
+            <T>
+              {row.feasible ? row.ids.join(' → ') : ru.experiment.unreachable}
+            </T>
+            {row.feasible ? (
+              <T kind="small">
+                Дополнительных визитов {row.count} · ожидание {row.waiting} мин
+                · выход {ft(row.end!)}
+              </T>
+            ) : (
+              <T kind="small">
+                {row.reason}. Прибытие{' '}
+                {row.arrival !== null ? ft(row.arrival) : '—'} · опоздание{' '}
+                {row.late ?? '—'} мин.
+              </T>
+            )}
+            <T kind="small">
+              Время расчёта в контрольном прогоне — {row.runtimeMs.toFixed(4)}{' '}
+              мс.
+            </T>
+            <Btn kind="secondary" onPress={() => load(id)}>
+              {ru.experiment.open}
+            </Btn>
+          </Card>
+        )
+      }
+    />
   );
 }
 export function Demo() {
@@ -207,11 +213,11 @@ export function Demo() {
                   {
                     flexGrow: 1,
                     flexBasis: wide ? '30%' : '100%',
-                    minHeight: 98,
+                    minHeight: 105,
                     borderRadius: 15,
                     borderColor: c.border,
                     borderWidth: 1,
-                    padding: 15,
+                    padding: 18,
                     backgroundColor: pressed ? c.mint : c.panel,
                     flexDirection: 'row',
                     gap: 9,
@@ -220,10 +226,22 @@ export function Demo() {
                 ]}
               >
                 <View style={{ flex: 1, gap: 5 }}>
-                  <T kind="label">{p.name}</T>
+                  <T kind="heading" style={{ fontSize: 24, lineHeight: 28 }}>
+                    {p.name}
+                  </T>
                   <T kind="small">{p.description}</T>
                 </View>
-                <Icon name="chevron" size={17} />
+                <Icon
+                  name={
+                    p.params.ticket
+                      ? 'ticket'
+                      : p.exits.length
+                        ? 'walk'
+                        : 'route'
+                  }
+                  size={24}
+                  color={c.brass}
+                />
               </Pressable>
             ))}
           </View>

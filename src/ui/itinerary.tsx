@@ -3,9 +3,9 @@ import React, { useEffect, useState } from 'react';
 import { Keyboard, Pressable, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { formatTime as ft, parseTime, solve } from '../domain';
-import type { HistoryEntry, Stop } from '../domain';
+import type { HistoryEntry, Stop, Result } from '../domain';
 import { useWalk } from '../state/context';
-import { changes, finishVisit, withoutTicket } from '../state/model';
+import { changes, finishVisit, withoutTicket, type Walk } from '../state/model';
 import {
   Btn,
   Card,
@@ -79,7 +79,7 @@ function Timeline({
                   router.push({ pathname: '/venues', params: { id: stop.id } })
                 }
                 style={{
-                  minHeight: 32,
+                  minHeight: 44,
                   flexDirection: 'row',
                   alignItems: 'center',
                   gap: 6,
@@ -88,7 +88,7 @@ function Timeline({
                 <Text
                   style={{
                     fontFamily: serif,
-                    fontSize: 23,
+                    fontSize: 27,
                     color: c.ink,
                     flexShrink: 1,
                   }}
@@ -118,6 +118,19 @@ function Timeline({
 }
 function Ticket() {
   const { w, result, save } = useWalk();
+  return <TicketPanel w={w} result={result} save={save} compact />;
+}
+export function TicketPanel({
+  w,
+  result,
+  save,
+  compact = false,
+}: {
+  w: Walk;
+  compact?: boolean;
+  result: Result;
+  save: (next: Walk, notice?: string) => void;
+}) {
   const [confirm, setConfirm] = useState(false),
     [kept, setKept] = useState(false);
   if (!w.params.ticket && !w.waived) return null;
@@ -125,8 +138,55 @@ function Ticket() {
     planned = result.stops.find((s) => s.isTicket);
   const arrival =
     archived?.arrival ?? planned?.arrival ?? result.ticketIssue?.arrival;
+  if (compact && planned && !result.ticketIssue) {
+    return (
+      <View
+        style={{
+          backgroundColor: '#F7E9CF',
+          borderWidth: 1,
+          borderColor: '#D8C39B',
+          borderLeftWidth: 4,
+          borderLeftColor: c.brass,
+          borderRadius: 15,
+          paddingHorizontal: 18,
+          paddingVertical: 14,
+          gap: 6,
+        }}
+      >
+        <View style={[s.wrap, { justifyContent: 'space-between' }]}>
+          <View style={s.row}>
+            <Icon name="ticket" color={c.brass} />
+            <T kind="label">{ru.ticket.title}</T>
+          </View>
+          <Text
+            style={{
+              fontSize: 24,
+              lineHeight: 29,
+              fontFamily: serif,
+              color: c.ink,
+            }}
+          >
+            {ft(planned.start)}–{ft(planned.end)}
+          </Text>
+        </View>
+        <T>
+          {planned.id} · {w.data.venues.find((v) => v.id === planned.id)?.name}
+        </T>
+        <T kind="small">
+          ✓ Плановое прибытие в {ft(planned.arrival)}. Время сеанса учтено.
+        </T>
+      </View>
+    );
+  }
   return (
-    <Card style={{ backgroundColor: '#FAECD2', borderColor: '#E4CAA3' }}>
+    <Card
+      style={{
+        backgroundColor: result.ticketIssue ? c.errorBg : '#F7E9CF',
+        borderColor: result.ticketIssue ? '#D5AAA0' : '#D8C39B',
+        borderLeftWidth: 4,
+        borderLeftColor: result.ticketIssue ? c.error : c.brass,
+      }}
+    >
       <View style={s.row}>
         <Icon name="ticket" color={c.brass} />
         <T kind="heading" style={{ fontSize: 25 }}>
@@ -316,6 +376,31 @@ export function Itinerary({ walking = false }: { walking?: boolean }) {
             : `Старт в ${ft(w.params.start)} · ${w.params.budget} мин · ${w.params.interest}`
         }
         compact={!wide}
+        action={
+          <View style={s.wrap}>
+            {wide && !walking && (hasNext || w.active) && (
+              <Btn onPress={go} icon="walk">
+                {w.active ? ru.route.open : ru.route.start}
+              </Btn>
+            )}
+            <Btn
+              kind="secondary"
+              icon="guide"
+              onPress={() => router.push('/guide')}
+            >
+              {ru.route.guide}
+            </Btn>
+            {wide && (
+              <Btn
+                kind="quiet"
+                icon="play"
+                onPress={() => router.push('/late-demo')}
+              >
+                {ru.route.demo}
+              </Btn>
+            )}
+          </View>
+        }
       />
       {!!draftError && (
         <Notice error>
@@ -325,6 +410,7 @@ export function Itinerary({ walking = false }: { walking?: boolean }) {
       {!!notice && <Notice>{notice}</Notice>}
       <MetricStrip w={w} r={result} />
       <Columns
+        ratio={1.06}
         left={
           <>
             {walking && w.history.length > 0 && (
@@ -348,7 +434,7 @@ export function Itinerary({ walking = false }: { walking?: boolean }) {
               ) : (
                 <NoStops />
               )}
-              {!walking && (hasNext || w.active) && (
+              {!wide && !walking && (hasNext || w.active) && (
                 <Btn icon="walk" onPress={go}>
                   {w.active ? ru.route.open : ru.route.start}
                 </Btn>
@@ -377,6 +463,15 @@ export function Itinerary({ walking = false }: { walking?: boolean }) {
               <Btn kind="secondary" onPress={() => router.navigate('/venues')}>
                 {ru.route.why}
               </Btn>
+              {!wide && (
+                <Btn
+                  kind="quiet"
+                  icon="play"
+                  onPress={() => router.push('/late-demo')}
+                >
+                  {ru.route.demo}
+                </Btn>
+              )}
               <Btn kind="quiet" onPress={() => router.navigate('/demo')}>
                 {ru.route.edit}
               </Btn>

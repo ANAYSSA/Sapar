@@ -14,7 +14,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePathname, useRouter } from 'expo-router';
 import { useWalk } from '../state/context';
-import { brand, colors as c, serif } from './tokens';
+import { brand, colors as c, frame, serif } from './tokens';
 import { Icon } from './icons';
 import { Notice } from './atoms';
 
@@ -22,6 +22,7 @@ const nav = [
   { name: ru.nav.plan, path: '/', icon: 'plan' },
   { name: ru.nav.route, path: '/route', icon: 'route' },
   { name: ru.nav.venues, path: '/venues', icon: 'venues' },
+  { name: ru.nav.guide, path: '/guide', icon: 'guide' },
   { name: ru.nav.demo, path: '/demo', icon: 'data' },
 ] as const;
 function Nav({ large }: { large: boolean }) {
@@ -32,15 +33,23 @@ function Nav({ large }: { large: boolean }) {
       accessibilityRole="tablist"
       style={{
         flexDirection: 'row',
-        alignItems: 'stretch',
-        gap: large ? 5 : 0,
+        alignItems: 'center',
         justifyContent: 'space-around',
+        gap: large ? 4 : 0,
       }}
     >
       {nav.map((item) => {
         const active =
           pathname === item.path ||
-          (item.path === '/route' && pathname === '/walk');
+          (item.path === '/route' && pathname === '/walk') ||
+          (item.path === '/demo' && pathname === '/late-demo');
+        const fg = large
+          ? active
+            ? c.canopy
+            : c.headerInk
+          : active
+            ? c.green
+            : c.muted;
         return (
           <Pressable
             key={item.path}
@@ -48,30 +57,24 @@ function Nav({ large }: { large: boolean }) {
             accessibilityState={{ selected: active }}
             accessibilityLabel={item.name}
             onPress={() => router.navigate(item.path)}
-            style={({ pressed }) => [
-              {
-                alignItems: 'center',
-                justifyContent: 'center',
-                flex: large ? undefined : 1,
-                minHeight: large ? 44 : 56,
-                paddingHorizontal: large ? 15 : 2,
-                gap: large ? 8 : 3,
-                borderRadius: large ? 13 : 0,
-                backgroundColor: active && large ? c.mint : 'transparent',
-                opacity: pressed ? 0.7 : 1,
-                flexDirection: large ? 'row' : 'column',
-              },
-            ]}
+            style={({ pressed }) => ({
+              flexDirection: large ? 'row' : 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: large ? 8 : 3,
+              flex: large ? undefined : 1,
+              paddingHorizontal: large ? 15 : 0,
+              minHeight: large ? 45 : 55,
+              borderRadius: large ? 25 : 6,
+              backgroundColor: large && active ? c.paper : 'transparent',
+              opacity: pressed ? 0.72 : 1,
+            })}
           >
-            <Icon
-              name={item.icon}
-              size={large ? 18 : 21}
-              color={active ? c.green : c.muted}
-            />
+            <Icon name={item.icon} size={large ? 18 : 20} color={fg} />
             <Text
               style={{
-                fontSize: large ? 15 : 12,
-                color: active ? c.green : c.muted,
+                fontSize: large ? 16 : 11,
+                color: fg,
                 fontWeight: active ? '700' : '500',
               }}
             >
@@ -90,11 +93,13 @@ export function Shell({
   children: React.ReactNode;
   action?: React.ReactNode;
 }) {
-  const { width } = useWindowDimensions();
-  const { ready, storageError } = useWalk();
-  // Use identical navigation markup on the server and the first client render.
-  const large = ready && width >= 840;
-  const router = useRouter();
+  const { width } = useWindowDimensions(),
+    { ready, storageError } = useWalk(),
+    router = useRouter();
+  // Export and hydration share the compact header until local state is ready.
+  const large = ready && width >= frame.tablet,
+    showCity = ready && width >= 1130;
+  const inset = large ? (width >= 1600 ? 58 : width >= 1180 ? 42 : 24) : 16;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }}>
       <KeyboardAvoidingView
@@ -103,66 +108,78 @@ export function Shell({
       >
         <View
           style={{
-            backgroundColor: c.paper,
-            borderBottomWidth: 1,
-            borderColor: c.border,
+            backgroundColor: c.canopy,
+            borderBottomWidth: 2,
+            borderBottomColor: c.gold,
           }}
         >
           <View
             style={{
               width: '100%',
-              maxWidth: 1200,
+              maxWidth: frame.maximum,
               alignSelf: 'center',
-              paddingHorizontal: large ? 40 : 18,
-              paddingVertical: large ? 14 : 8,
+              paddingHorizontal: inset,
+              paddingVertical: large ? 12 : 7,
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'space-between',
-              gap: 8,
+              gap: 12,
             }}
           >
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Mura, план прогулки"
               onPress={() => router.navigate('/')}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: large ? 12 : 8,
+              }}
             >
               <Image
                 source={require('../../assets/brand/mura-icon.png')}
                 style={{
-                  width: large ? 47 : 36,
-                  height: large ? 47 : 36,
-                  borderRadius: large ? 13 : 10,
+                  width: large ? 48 : 36,
+                  height: large ? 48 : 36,
+                  borderRadius: large ? 12 : 9,
+                  borderWidth: 1,
+                  borderColor: '#659483',
                 }}
               />
               <View>
                 <Text
                   style={{
                     fontFamily: serif,
-                    color: c.green,
-                    fontSize: large ? 31 : 24,
-                    lineHeight: large ? 33 : 26,
+                    color: c.headerInk,
+                    fontSize: large ? 37 : 26,
+                    letterSpacing: -1.1,
+                    lineHeight: large ? 39 : 27,
                   }}
                 >
                   {brand.name}
                 </Text>
                 <Text
-                  style={{
-                    fontSize: large ? 12 : 10,
-                    color: c.muted,
-                    letterSpacing: 0.2,
-                  }}
+                  style={{ fontSize: large ? 13 : 10, color: c.headerMuted }}
                 >
                   {brand.subtitle}
                 </Text>
               </View>
             </Pressable>
-            {large ? (
-              <Nav large />
-            ) : (
-              <Text style={{ color: c.muted, fontSize: 12 }}>
-                {ru.nav.city}
-              </Text>
+            {large && <Nav large />}
+            {(showCity || !large) && (
+              <View
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}
+              >
+                <Icon name="pin" size={large ? 17 : 14} color={c.gold} />
+                <Text style={{ color: c.headerInk, fontSize: large ? 16 : 13 }}>
+                  {ru.nav.city}
+                </Text>
+                {showCity && (
+                  <Text style={{ color: c.headerMuted, fontSize: 13 }}>
+                    UTC+5
+                  </Text>
+                )}
+              </View>
             )}
           </View>
         </View>
@@ -172,16 +189,16 @@ export function Shell({
             keyboardDismissMode="interactive"
             contentContainerStyle={{
               alignItems: 'center',
-              paddingBottom: large ? 36 : 16,
+              paddingBottom: large ? 44 : 20,
             }}
           >
             <View
               style={{
                 width: '100%',
-                maxWidth: 1200,
-                paddingHorizontal: large ? 40 : 16,
-                paddingTop: large ? 30 : 16,
-                gap: large ? 24 : 16,
+                maxWidth: frame.maximum,
+                paddingHorizontal: inset,
+                paddingTop: large ? 27 : 16,
+                gap: large ? 20 : 15,
               }}
             >
               {!!storageError && <Notice error>{storageError}</Notice>}
@@ -194,7 +211,7 @@ export function Shell({
         {!large && (
           <View
             style={{
-              backgroundColor: c.paper,
+              backgroundColor: c.panel,
               borderTopColor: c.border,
               borderTopWidth: 1,
             }}
@@ -203,8 +220,8 @@ export function Shell({
               <View
                 style={{
                   paddingTop: 7,
-                  paddingHorizontal: 16,
                   paddingBottom: 2,
+                  paddingHorizontal: 16,
                 }}
               >
                 {action}
@@ -217,24 +234,26 @@ export function Shell({
     </SafeAreaView>
   );
 }
-export const useWide = () => useWindowDimensions().width >= 840;
+export const useWide = () => useWindowDimensions().width >= frame.tablet;
 export function Columns({
   left,
   right,
+  ratio = 1.13,
 }: {
   left: React.ReactNode;
   right: React.ReactNode;
+  ratio?: number;
 }) {
   const wide = useWide();
   return (
     <View
       style={{
         flexDirection: wide ? 'row' : 'column',
-        gap: wide ? 26 : 16,
+        gap: wide ? 24 : 14,
         alignItems: 'stretch',
       }}
     >
-      <View style={{ flex: wide ? 1.13 : undefined, minWidth: 0, gap: 16 }}>
+      <View style={{ flex: wide ? ratio : undefined, minWidth: 0, gap: 16 }}>
         {left}
       </View>
       <View style={{ flex: wide ? 1 : undefined, minWidth: 0, gap: 16 }}>
