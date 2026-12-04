@@ -77,7 +77,7 @@ function formOf(input: RealInput) {
 export function RealWorkspace() {
   const router = useRouter();
   const { language } = useLocale(),
-    { w, tag, reason } = realCopy(language),
+    { w, tag, reason, sale } = realCopy(language),
     { openGuide } = useGuide(),
     wide = useWindowDimensions().width >= 900;
   const state = useRealWalk(),
@@ -681,7 +681,7 @@ export function RealWorkspace() {
                     w('cost') + ' · ' + w(selected.ticket.kind),
                   selected.ticket.price,
                   selected.ticket.where &&
-                    w('where') + ' · ' + selected.ticket.where,
+                    w('where') + ' · ' + sale(selected.ticket.where),
                 ]
                   .filter(Boolean)
                   .join(' · ')}

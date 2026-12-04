@@ -16,6 +16,9 @@ const source = process.env.VERCEL_GIT_COMMIT_SHA || execFileSync('git', ['rev-pa
 writeFileSync(join(staticDir,'build.json'), JSON.stringify({
   app:'SAPAR', source, entrySHA256:createHash('sha256').update(readFileSync(join(bundleDir,entry))).digest('hex')
 },null,2));
+const screens = readdirSync(staticDir)
+  .filter(name => /^[a-z][a-z0-9-]*\.html$/.test(name) && name !== 'index.html')
+  .map(name => name.slice(0, -5));
 const fn = join(out, 'functions/api/guide.func');
 mkdirSync(fn, { recursive: true });
 cpSync(join(root, 'api/guide.cjs'), join(fn, 'index.cjs'));
@@ -41,7 +44,7 @@ writeFileSync(
       routes: [
         { src: '^/$', dest: '/index.html' },
         {
-          src: '^/(route|walk|demo|venues|city|guide|late-demo)/?$',
+          src: '^/(' + screens.join('|') + ')/?$',
           dest: '/$1.html',
         },
         { handle: 'filesystem' },

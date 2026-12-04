@@ -288,11 +288,28 @@ const reasons: Record<string, readonly string[]> = {
   ],
   'not-selected': words.notSelected,
 };
+const salePoints: Record<string, [string, string]> = {
+  'Касса цирка': ['Цирк кассасы', 'Circus box office'],
+  'Касса дворца': ['Сарай кассасы', 'Palace box office'],
+  'Афиша театров Астаны': [
+    'Астана театрларының афишасы',
+    'Astana theatre listings',
+  ],
+  'Кнопка «Купить билет» на сайте музея': [
+    'Музей сайтындағы «Билет сатып алу» батырмасы',
+    'Buy tickets on the museum website',
+  ],
+  'Касса музея': ['Музей кассасы', 'Museum ticket office'],
+  'Онлайн-билет музея': ['Музейдің электронды билеті', 'Online museum ticket'],
+  'Касса монумента': ['Монумент кассасы', 'Monument ticket office'],
+};
 export function realCopy(lang: Language) {
   const i = ({ ru: 0, kk: 1, en: 2 } as const)[lang];
   return {
     w: (key: keyof typeof words) => words[key][i],
     tag: (s: string) => tags[s]?.[i] ?? s,
+    sale: (s: string) =>
+      lang === 'ru' ? s : (salePoints[s]?.[lang === 'kk' ? 0 : 1] ?? s),
     reason: (s: string) => reasons[s]?.[i] ?? words.notSelected[i],
   };
 }
