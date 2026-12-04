@@ -1,0 +1,1484 @@
+[
+  {
+    "id": "01-kui-base",
+    "mapId": "01-kui",
+    "title": "Двор кюев",
+    "variant": "исходный",
+    "label": "Двор кюев · исходный",
+    "changed": null,
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Студия струн",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 630,
+          "duration": 6,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Малая сцена",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 618,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Голоса степи",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 647,
+          "closesAt": 660,
+          "duration": 13,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Дом мастеров",
+          "theme": "ремёсла",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 690,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Большой зал",
+          "theme": "история",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 700,
+          "duration": 14,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 2,
+          "B": 4,
+          "C": 8,
+          "D": 8,
+          "T": 8
+        },
+        "A": {
+          "B": 14,
+          "C": 8,
+          "D": 8,
+          "T": 4
+        },
+        "B": {
+          "A": 3,
+          "C": 8,
+          "D": 8,
+          "T": 4
+        },
+        "C": {
+          "A": 8,
+          "B": 8,
+          "D": 8,
+          "T": 8
+        },
+        "D": {
+          "A": 8,
+          "B": 8,
+          "C": 8,
+          "T": 8
+        },
+        "T": {
+          "A": 8,
+          "B": 8,
+          "C": 3,
+          "D": 8
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 630,
+        "end": 640
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 75,
+      "interest": "музыка",
+      "ticket": true
+    }
+  },
+  {
+    "id": "01-kui-edge",
+    "mapId": "01-kui",
+    "title": "Двор кюев",
+    "variant": "переход +5 мин",
+    "label": "Двор кюев · переход +5 мин",
+    "changed": "B → A",
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Студия струн",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 630,
+          "duration": 6,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Малая сцена",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 618,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Голоса степи",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 647,
+          "closesAt": 660,
+          "duration": 13,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Дом мастеров",
+          "theme": "ремёсла",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 690,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Большой зал",
+          "theme": "история",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 700,
+          "duration": 14,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 2,
+          "B": 4,
+          "C": 8,
+          "D": 8,
+          "T": 8
+        },
+        "A": {
+          "B": 14,
+          "C": 8,
+          "D": 8,
+          "T": 4
+        },
+        "B": {
+          "A": 8,
+          "C": 8,
+          "D": 8,
+          "T": 4
+        },
+        "C": {
+          "A": 8,
+          "B": 8,
+          "D": 8,
+          "T": 8
+        },
+        "D": {
+          "A": 8,
+          "B": 8,
+          "C": 8,
+          "T": 8
+        },
+        "T": {
+          "A": 8,
+          "B": 8,
+          "C": 3,
+          "D": 8
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 630,
+        "end": 640
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 75,
+      "interest": "музыка",
+      "ticket": true
+    }
+  },
+  {
+    "id": "01-kui-early",
+    "mapId": "01-kui",
+    "title": "Двор кюев",
+    "variant": "сеанс −5 мин",
+    "label": "Двор кюев · сеанс −5 мин",
+    "changed": "Сеанс T",
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Студия струн",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 630,
+          "duration": 6,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Малая сцена",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 618,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Голоса степи",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 647,
+          "closesAt": 660,
+          "duration": 13,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Дом мастеров",
+          "theme": "ремёсла",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 690,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Большой зал",
+          "theme": "история",
+          "description": "Учебная площадка карты «Двор кюев».",
+          "opensAt": 600,
+          "closesAt": 700,
+          "duration": 14,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 2,
+          "B": 4,
+          "C": 8,
+          "D": 8,
+          "T": 8
+        },
+        "A": {
+          "B": 14,
+          "C": 8,
+          "D": 8,
+          "T": 4
+        },
+        "B": {
+          "A": 3,
+          "C": 8,
+          "D": 8,
+          "T": 4
+        },
+        "C": {
+          "A": 8,
+          "B": 8,
+          "D": 8,
+          "T": 8
+        },
+        "D": {
+          "A": 8,
+          "B": 8,
+          "C": 8,
+          "T": 8
+        },
+        "T": {
+          "A": 8,
+          "B": 8,
+          "C": 3,
+          "D": 8
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 625,
+        "end": 635
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 75,
+      "interest": "музыка",
+      "ticket": true
+    }
+  },
+  {
+    "id": "02-archive-base",
+    "mapId": "02-archive",
+    "title": "Квартал архивов",
+    "variant": "исходный",
+    "label": "Квартал архивов · исходный",
+    "changed": null,
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Звуковая лаборатория",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 645,
+          "closesAt": 690,
+          "duration": 12,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Архив концертов",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 628,
+          "duration": 10,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Зал винила",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 633,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Певческая студия",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 650,
+          "closesAt": 679,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "F",
+          "name": "Фотолетопись",
+          "theme": "история",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 700,
+          "duration": 15,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Лекторий",
+          "theme": "история",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 690,
+          "duration": 20,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 9,
+          "B": 6,
+          "C": 4,
+          "D": 9,
+          "F": 9,
+          "T": 9
+        },
+        "A": {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "F": 9,
+          "T": 9
+        },
+        "B": {
+          "A": 9,
+          "C": 2,
+          "D": 9,
+          "F": 9,
+          "T": 4
+        },
+        "C": {
+          "A": 9,
+          "B": 4,
+          "D": 9,
+          "F": 9,
+          "T": 3
+        },
+        "D": {
+          "A": 2,
+          "B": 9,
+          "C": 9,
+          "F": 9,
+          "T": 9
+        },
+        "F": {
+          "A": 9,
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "T": 9
+        },
+        "T": {
+          "A": 7,
+          "B": 9,
+          "C": 9,
+          "D": 3,
+          "F": 9
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 634,
+        "end": 647
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 83,
+      "interest": "музыка",
+      "ticket": true
+    }
+  },
+  {
+    "id": "02-archive-edge",
+    "mapId": "02-archive",
+    "title": "Квартал архивов",
+    "variant": "переход +5 мин",
+    "label": "Квартал архивов · переход +5 мин",
+    "changed": "C → B",
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Звуковая лаборатория",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 645,
+          "closesAt": 690,
+          "duration": 12,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Архив концертов",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 628,
+          "duration": 10,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Зал винила",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 633,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Певческая студия",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 650,
+          "closesAt": 679,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "F",
+          "name": "Фотолетопись",
+          "theme": "история",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 700,
+          "duration": 15,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Лекторий",
+          "theme": "история",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 690,
+          "duration": 20,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 9,
+          "B": 6,
+          "C": 4,
+          "D": 9,
+          "F": 9,
+          "T": 9
+        },
+        "A": {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "F": 9,
+          "T": 9
+        },
+        "B": {
+          "A": 9,
+          "C": 2,
+          "D": 9,
+          "F": 9,
+          "T": 4
+        },
+        "C": {
+          "A": 9,
+          "B": 9,
+          "D": 9,
+          "F": 9,
+          "T": 3
+        },
+        "D": {
+          "A": 2,
+          "B": 9,
+          "C": 9,
+          "F": 9,
+          "T": 9
+        },
+        "F": {
+          "A": 9,
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "T": 9
+        },
+        "T": {
+          "A": 7,
+          "B": 9,
+          "C": 9,
+          "D": 3,
+          "F": 9
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 634,
+        "end": 647
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 83,
+      "interest": "музыка",
+      "ticket": true
+    }
+  },
+  {
+    "id": "02-archive-early",
+    "mapId": "02-archive",
+    "title": "Квартал архивов",
+    "variant": "сеанс −5 мин",
+    "label": "Квартал архивов · сеанс −5 мин",
+    "changed": "Сеанс T",
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Звуковая лаборатория",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 645,
+          "closesAt": 690,
+          "duration": 12,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Архив концертов",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 628,
+          "duration": 10,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Зал винила",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 633,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Певческая студия",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 650,
+          "closesAt": 679,
+          "duration": 9,
+          "available": true
+        },
+        {
+          "id": "F",
+          "name": "Фотолетопись",
+          "theme": "история",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 700,
+          "duration": 15,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Лекторий",
+          "theme": "история",
+          "description": "Учебная площадка карты «Квартал архивов».",
+          "opensAt": 600,
+          "closesAt": 690,
+          "duration": 20,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 9,
+          "B": 6,
+          "C": 4,
+          "D": 9,
+          "F": 9,
+          "T": 9
+        },
+        "A": {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "F": 9,
+          "T": 9
+        },
+        "B": {
+          "A": 9,
+          "C": 2,
+          "D": 9,
+          "F": 9,
+          "T": 4
+        },
+        "C": {
+          "A": 9,
+          "B": 4,
+          "D": 9,
+          "F": 9,
+          "T": 3
+        },
+        "D": {
+          "A": 2,
+          "B": 9,
+          "C": 9,
+          "F": 9,
+          "T": 9
+        },
+        "F": {
+          "A": 9,
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "T": 9
+        },
+        "T": {
+          "A": 7,
+          "B": 9,
+          "C": 9,
+          "D": 3,
+          "F": 9
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 629,
+        "end": 642
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 83,
+      "interest": "музыка",
+      "ticket": true
+    }
+  },
+  {
+    "id": "03-crossing-base",
+    "mapId": "03-crossing",
+    "title": "Два двора",
+    "variant": "исходный",
+    "label": "Два двора · исходный",
+    "changed": null,
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Репетиционная",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 620,
+          "duration": 4,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Зал песен",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 625,
+          "duration": 5,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Клуб слушателей",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 645,
+          "closesAt": 675,
+          "duration": 8,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Гончарный двор",
+          "theme": "ремёсла",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 6,
+          "available": true
+        },
+        {
+          "id": "E",
+          "name": "Галерея плаката",
+          "theme": "история",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 7,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Павильон",
+          "theme": "история",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 690,
+          "duration": 15,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 2,
+          "B": 22,
+          "C": 30,
+          "D": 30,
+          "E": 30,
+          "T": 29
+        },
+        "A": {
+          "B": 2,
+          "C": 30,
+          "D": 30,
+          "E": 30,
+          "T": 25
+        },
+        "B": {
+          "A": 30,
+          "C": 30,
+          "D": 30,
+          "E": 30,
+          "T": 3
+        },
+        "C": {
+          "A": 30,
+          "B": 30,
+          "D": 30,
+          "E": 30,
+          "T": 9
+        },
+        "D": {
+          "A": 30,
+          "B": 30,
+          "C": 30,
+          "E": 30,
+          "T": 30
+        },
+        "E": {
+          "A": 30,
+          "B": 30,
+          "C": 30,
+          "D": 30,
+          "T": 30
+        },
+        "T": {
+          "A": 30,
+          "B": 30,
+          "C": 5,
+          "D": 30,
+          "E": 30
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 620,
+        "end": 635
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 65,
+      "interest": "музыка",
+      "ticket": true
+    }
+  },
+  {
+    "id": "03-crossing-edge",
+    "mapId": "03-crossing",
+    "title": "Два двора",
+    "variant": "переход +5 мин",
+    "label": "Два двора · переход +5 мин",
+    "changed": "A → B",
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Репетиционная",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 620,
+          "duration": 4,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Зал песен",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 625,
+          "duration": 5,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Клуб слушателей",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 645,
+          "closesAt": 675,
+          "duration": 8,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Гончарный двор",
+          "theme": "ремёсла",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 6,
+          "available": true
+        },
+        {
+          "id": "E",
+          "name": "Галерея плаката",
+          "theme": "история",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 7,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Павильон",
+          "theme": "история",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 690,
+          "duration": 15,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 2,
+          "B": 22,
+          "C": 30,
+          "D": 30,
+          "E": 30,
+          "T": 29
+        },
+        "A": {
+          "B": 7,
+          "C": 30,
+          "D": 30,
+          "E": 30,
+          "T": 25
+        },
+        "B": {
+          "A": 30,
+          "C": 30,
+          "D": 30,
+          "E": 30,
+          "T": 3
+        },
+        "C": {
+          "A": 30,
+          "B": 30,
+          "D": 30,
+          "E": 30,
+          "T": 9
+        },
+        "D": {
+          "A": 30,
+          "B": 30,
+          "C": 30,
+          "E": 30,
+          "T": 30
+        },
+        "E": {
+          "A": 30,
+          "B": 30,
+          "C": 30,
+          "D": 30,
+          "T": 30
+        },
+        "T": {
+          "A": 30,
+          "B": 30,
+          "C": 5,
+          "D": 30,
+          "E": 30
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 620,
+        "end": 635
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 65,
+      "interest": "музыка",
+      "ticket": true
+    }
+  },
+  {
+    "id": "03-crossing-early",
+    "mapId": "03-crossing",
+    "title": "Два двора",
+    "variant": "сеанс −5 мин",
+    "label": "Два двора · сеанс −5 мин",
+    "changed": "Сеанс T",
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Репетиционная",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 620,
+          "duration": 4,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Зал песен",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 625,
+          "duration": 5,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Клуб слушателей",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 645,
+          "closesAt": 675,
+          "duration": 8,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Гончарный двор",
+          "theme": "ремёсла",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 6,
+          "available": true
+        },
+        {
+          "id": "E",
+          "name": "Галерея плаката",
+          "theme": "история",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 7,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Павильон",
+          "theme": "история",
+          "description": "Учебная площадка карты «Два двора».",
+          "opensAt": 600,
+          "closesAt": 690,
+          "duration": 15,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 2,
+          "B": 22,
+          "C": 30,
+          "D": 30,
+          "E": 30,
+          "T": 29
+        },
+        "A": {
+          "B": 2,
+          "C": 30,
+          "D": 30,
+          "E": 30,
+          "T": 25
+        },
+        "B": {
+          "A": 30,
+          "C": 30,
+          "D": 30,
+          "E": 30,
+          "T": 3
+        },
+        "C": {
+          "A": 30,
+          "B": 30,
+          "D": 30,
+          "E": 30,
+          "T": 9
+        },
+        "D": {
+          "A": 30,
+          "B": 30,
+          "C": 30,
+          "E": 30,
+          "T": 30
+        },
+        "E": {
+          "A": 30,
+          "B": 30,
+          "C": 30,
+          "D": 30,
+          "T": 30
+        },
+        "T": {
+          "A": 30,
+          "B": 30,
+          "C": 5,
+          "D": 30,
+          "E": 30
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 615,
+        "end": 630
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 65,
+      "interest": "музыка",
+      "ticket": true
+    }
+  },
+  {
+    "id": "04-station-base",
+    "mapId": "04-station",
+    "title": "Вокзальный сквер",
+    "variant": "исходный",
+    "label": "Вокзальный сквер · исходный",
+    "changed": null,
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Дом музыки",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 670,
+          "duration": 12,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Летняя сцена",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 620,
+          "closesAt": 690,
+          "duration": 15,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Студия ритма",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 18,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Павильон узоров",
+          "theme": "ремёсла",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 10,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Музей вокзала",
+          "theme": "история",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 11,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 5,
+          "B": 11,
+          "C": 16,
+          "D": 16,
+          "T": 24
+        },
+        "A": {
+          "B": 16,
+          "C": 16,
+          "D": 16,
+          "T": 10
+        },
+        "B": {
+          "A": 16,
+          "C": 16,
+          "D": 16,
+          "T": 7
+        },
+        "C": {
+          "A": 16,
+          "B": 16,
+          "D": 16,
+          "T": 16
+        },
+        "D": {
+          "A": 16,
+          "B": 16,
+          "C": 16,
+          "T": 16
+        },
+        "T": {
+          "A": 13,
+          "B": 16,
+          "C": 16,
+          "D": 16
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 620,
+        "end": 634
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 76,
+      "interest": "музыка",
+      "ticket": true
+    }
+  },
+  {
+    "id": "04-station-edge",
+    "mapId": "04-station",
+    "title": "Вокзальный сквер",
+    "variant": "переход +5 мин",
+    "label": "Вокзальный сквер · переход +5 мин",
+    "changed": "S → T",
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Дом музыки",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 670,
+          "duration": 12,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Летняя сцена",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 620,
+          "closesAt": 690,
+          "duration": 15,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Студия ритма",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 18,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Павильон узоров",
+          "theme": "ремёсла",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 10,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Музей вокзала",
+          "theme": "история",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 11,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 5,
+          "B": 11,
+          "C": 16,
+          "D": 16,
+          "T": 29
+        },
+        "A": {
+          "B": 16,
+          "C": 16,
+          "D": 16,
+          "T": 10
+        },
+        "B": {
+          "A": 16,
+          "C": 16,
+          "D": 16,
+          "T": 7
+        },
+        "C": {
+          "A": 16,
+          "B": 16,
+          "D": 16,
+          "T": 16
+        },
+        "D": {
+          "A": 16,
+          "B": 16,
+          "C": 16,
+          "T": 16
+        },
+        "T": {
+          "A": 13,
+          "B": 16,
+          "C": 16,
+          "D": 16
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 620,
+        "end": 634
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 76,
+      "interest": "музыка",
+      "ticket": true
+    }
+  },
+  {
+    "id": "04-station-early",
+    "mapId": "04-station",
+    "title": "Вокзальный сквер",
+    "variant": "сеанс −5 мин",
+    "label": "Вокзальный сквер · сеанс −5 мин",
+    "changed": "Сеанс T",
+    "data": {
+      "venues": [
+        {
+          "id": "A",
+          "name": "Дом музыки",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 670,
+          "duration": 12,
+          "available": true
+        },
+        {
+          "id": "B",
+          "name": "Летняя сцена",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 620,
+          "closesAt": 690,
+          "duration": 15,
+          "available": true
+        },
+        {
+          "id": "C",
+          "name": "Студия ритма",
+          "theme": "музыка",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 18,
+          "available": true
+        },
+        {
+          "id": "D",
+          "name": "Павильон узоров",
+          "theme": "ремёсла",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 10,
+          "available": true
+        },
+        {
+          "id": "T",
+          "name": "Музей вокзала",
+          "theme": "история",
+          "description": "Учебная площадка карты «Вокзальный сквер».",
+          "opensAt": 600,
+          "closesAt": 680,
+          "duration": 11,
+          "available": true
+        }
+      ],
+      "travel": {
+        "S": {
+          "A": 5,
+          "B": 11,
+          "C": 16,
+          "D": 16,
+          "T": 24
+        },
+        "A": {
+          "B": 16,
+          "C": 16,
+          "D": 16,
+          "T": 10
+        },
+        "B": {
+          "A": 16,
+          "C": 16,
+          "D": 16,
+          "T": 7
+        },
+        "C": {
+          "A": 16,
+          "B": 16,
+          "D": 16,
+          "T": 16
+        },
+        "D": {
+          "A": 16,
+          "B": 16,
+          "C": 16,
+          "T": 16
+        },
+        "T": {
+          "A": 13,
+          "B": 16,
+          "C": 16,
+          "D": 16
+        }
+      },
+      "ticket": {
+        "venueId": "T",
+        "start": 615,
+        "end": 629
+      }
+    },
+    "params": {
+      "start": 600,
+      "budget": 76,
+      "interest": "музыка",
+      "ticket": true
+    }
+  }
+]

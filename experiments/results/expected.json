@@ -1,0 +1,418 @@
+[
+  {
+    "id": "01-kui-base",
+    "result": {
+      "feasible": true,
+      "stops": [
+        {
+          "id": "B",
+          "travel": 4,
+          "arrival": 604,
+          "start": 604,
+          "end": 613,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "A",
+          "travel": 3,
+          "arrival": 616,
+          "start": 616,
+          "end": 622,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "T",
+          "travel": 4,
+          "arrival": 626,
+          "start": 630,
+          "end": 640,
+          "wait": 4,
+          "isTicket": true
+        },
+        {
+          "id": "C",
+          "travel": 3,
+          "arrival": 643,
+          "start": 647,
+          "end": 660,
+          "wait": 4,
+          "isTicket": false
+        }
+      ],
+      "count": 3,
+      "end": 660,
+      "waiting": 8
+    },
+    "earliestTicketArrival": 608
+  },
+  {
+    "id": "01-kui-edge",
+    "result": {
+      "feasible": true,
+      "stops": [
+        {
+          "id": "A",
+          "travel": 2,
+          "arrival": 602,
+          "start": 602,
+          "end": 608,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "T",
+          "travel": 4,
+          "arrival": 612,
+          "start": 630,
+          "end": 640,
+          "wait": 18,
+          "isTicket": true
+        },
+        {
+          "id": "C",
+          "travel": 3,
+          "arrival": 643,
+          "start": 647,
+          "end": 660,
+          "wait": 4,
+          "isTicket": false
+        }
+      ],
+      "count": 2,
+      "end": 660,
+      "waiting": 22
+    },
+    "earliestTicketArrival": 608
+  },
+  {
+    "id": "01-kui-early",
+    "result": {
+      "feasible": true,
+      "stops": [
+        {
+          "id": "A",
+          "travel": 2,
+          "arrival": 602,
+          "start": 602,
+          "end": 608,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "T",
+          "travel": 4,
+          "arrival": 612,
+          "start": 625,
+          "end": 635,
+          "wait": 13,
+          "isTicket": true
+        },
+        {
+          "id": "C",
+          "travel": 3,
+          "arrival": 638,
+          "start": 647,
+          "end": 660,
+          "wait": 9,
+          "isTicket": false
+        }
+      ],
+      "count": 2,
+      "end": 660,
+      "waiting": 22
+    },
+    "earliestTicketArrival": 608
+  },
+  {
+    "id": "02-archive-base",
+    "result": {
+      "feasible": true,
+      "stops": [
+        {
+          "id": "B",
+          "travel": 6,
+          "arrival": 606,
+          "start": 606,
+          "end": 616,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "C",
+          "travel": 2,
+          "arrival": 618,
+          "start": 618,
+          "end": 627,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "T",
+          "travel": 3,
+          "arrival": 630,
+          "start": 634,
+          "end": 647,
+          "wait": 4,
+          "isTicket": true
+        },
+        {
+          "id": "D",
+          "travel": 3,
+          "arrival": 650,
+          "start": 650,
+          "end": 659,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "A",
+          "travel": 2,
+          "arrival": 661,
+          "start": 661,
+          "end": 673,
+          "wait": 0,
+          "isTicket": false
+        }
+      ],
+      "count": 4,
+      "end": 673,
+      "waiting": 4
+    },
+    "earliestTicketArrival": 609
+  },
+  {
+    "id": "02-archive-edge",
+    "result": {
+      "feasible": true,
+      "stops": [
+        {
+          "id": "B",
+          "travel": 6,
+          "arrival": 606,
+          "start": 606,
+          "end": 616,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "C",
+          "travel": 2,
+          "arrival": 618,
+          "start": 618,
+          "end": 627,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "T",
+          "travel": 3,
+          "arrival": 630,
+          "start": 634,
+          "end": 647,
+          "wait": 4,
+          "isTicket": true
+        },
+        {
+          "id": "D",
+          "travel": 3,
+          "arrival": 650,
+          "start": 650,
+          "end": 659,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "A",
+          "travel": 2,
+          "arrival": 661,
+          "start": 661,
+          "end": 673,
+          "wait": 0,
+          "isTicket": false
+        }
+      ],
+      "count": 4,
+      "end": 673,
+      "waiting": 4
+    },
+    "earliestTicketArrival": 609
+  },
+  {
+    "id": "02-archive-early",
+    "result": {
+      "feasible": true,
+      "stops": [
+        {
+          "id": "B",
+          "travel": 6,
+          "arrival": 606,
+          "start": 606,
+          "end": 616,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "T",
+          "travel": 4,
+          "arrival": 620,
+          "start": 629,
+          "end": 642,
+          "wait": 9,
+          "isTicket": true
+        },
+        {
+          "id": "D",
+          "travel": 3,
+          "arrival": 645,
+          "start": 650,
+          "end": 659,
+          "wait": 5,
+          "isTicket": false
+        },
+        {
+          "id": "A",
+          "travel": 2,
+          "arrival": 661,
+          "start": 661,
+          "end": 673,
+          "wait": 0,
+          "isTicket": false
+        }
+      ],
+      "count": 3,
+      "end": 673,
+      "waiting": 14
+    },
+    "earliestTicketArrival": 609
+  },
+  {
+    "id": "03-crossing-base",
+    "result": {
+      "feasible": true,
+      "stops": [
+        {
+          "id": "A",
+          "travel": 2,
+          "arrival": 602,
+          "start": 602,
+          "end": 606,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "B",
+          "travel": 2,
+          "arrival": 608,
+          "start": 608,
+          "end": 613,
+          "wait": 0,
+          "isTicket": false
+        },
+        {
+          "id": "T",
+          "travel": 3,
+          "arrival": 616,
+          "start": 620,
+          "end": 635,
+          "wait": 4,
+          "isTicket": true
+        },
+        {
+          "id": "C",
+          "travel": 5,
+          "arrival": 640,
+          "start": 645,
+          "end": 653,
+          "wait": 5,
+          "isTicket": false
+        }
+      ],
+      "count": 3,
+      "end": 653,
+      "waiting": 9
+    },
+    "earliestTicketArrival": 616
+  },
+  {
+    "id": "03-crossing-edge",
+    "result": {
+      "feasible": false,
+      "stops": [],
+      "count": 0,
+      "end": 600,
+      "waiting": 0,
+      "ticketIssue": {
+        "reason": "опоздание к началу сеанса",
+        "arrival": 621,
+        "late": 1
+      }
+    },
+    "earliestTicketArrival": 621
+  },
+  {
+    "id": "03-crossing-early",
+    "result": {
+      "feasible": false,
+      "stops": [],
+      "count": 0,
+      "end": 600,
+      "waiting": 0,
+      "ticketIssue": {
+        "reason": "опоздание к началу сеанса",
+        "arrival": 616,
+        "late": 1
+      }
+    },
+    "earliestTicketArrival": 616
+  },
+  {
+    "id": "04-station-base",
+    "result": {
+      "feasible": false,
+      "stops": [],
+      "count": 0,
+      "end": 600,
+      "waiting": 0,
+      "ticketIssue": {
+        "reason": "опоздание к началу сеанса",
+        "arrival": 624,
+        "late": 4
+      }
+    },
+    "earliestTicketArrival": 624
+  },
+  {
+    "id": "04-station-edge",
+    "result": {
+      "feasible": false,
+      "stops": [],
+      "count": 0,
+      "end": 600,
+      "waiting": 0,
+      "ticketIssue": {
+        "reason": "опоздание к началу сеанса",
+        "arrival": 627,
+        "late": 7
+      }
+    },
+    "earliestTicketArrival": 627
+  },
+  {
+    "id": "04-station-early",
+    "result": {
+      "feasible": false,
+      "stops": [],
+      "count": 0,
+      "end": 600,
+      "waiting": 0,
+      "ticketIssue": {
+        "reason": "опоздание к началу сеанса",
+        "arrival": 624,
+        "late": 9
+      }
+    },
+    "earliestTicketArrival": 624
+  }
+]

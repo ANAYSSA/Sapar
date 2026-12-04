@@ -1,0 +1,113 @@
+{
+  "id": "01-kui",
+  "title": "Двор кюев",
+  "note": "Короткий визит в A закрывает окно B. В C ожидание открытия и выход на границе закрытия.",
+  "change": {
+    "from": "B",
+    "to": "A"
+  },
+  "params": {
+    "start": 600,
+    "budget": 75,
+    "interest": "музыка",
+    "ticket": true
+  },
+  "data": {
+    "venues": [
+      {
+        "id": "A",
+        "name": "Студия струн",
+        "theme": "музыка",
+        "description": "Учебная площадка карты «Двор кюев».",
+        "opensAt": 600,
+        "closesAt": 630,
+        "duration": 6,
+        "available": true
+      },
+      {
+        "id": "B",
+        "name": "Малая сцена",
+        "theme": "музыка",
+        "description": "Учебная площадка карты «Двор кюев».",
+        "opensAt": 600,
+        "closesAt": 618,
+        "duration": 9,
+        "available": true
+      },
+      {
+        "id": "C",
+        "name": "Голоса степи",
+        "theme": "музыка",
+        "description": "Учебная площадка карты «Двор кюев».",
+        "opensAt": 647,
+        "closesAt": 660,
+        "duration": 13,
+        "available": true
+      },
+      {
+        "id": "D",
+        "name": "Дом мастеров",
+        "theme": "ремёсла",
+        "description": "Учебная площадка карты «Двор кюев».",
+        "opensAt": 600,
+        "closesAt": 690,
+        "duration": 9,
+        "available": true
+      },
+      {
+        "id": "T",
+        "name": "Большой зал",
+        "theme": "история",
+        "description": "Учебная площадка карты «Двор кюев».",
+        "opensAt": 600,
+        "closesAt": 700,
+        "duration": 14,
+        "available": true
+      }
+    ],
+    "travel": {
+      "S": {
+        "A": 2,
+        "B": 4,
+        "C": 8,
+        "D": 8,
+        "T": 8
+      },
+      "A": {
+        "B": 14,
+        "C": 8,
+        "D": 8,
+        "T": 4
+      },
+      "B": {
+        "A": 3,
+        "C": 8,
+        "D": 8,
+        "T": 4
+      },
+      "C": {
+        "A": 8,
+        "B": 8,
+        "D": 8,
+        "T": 8
+      },
+      "D": {
+        "A": 8,
+        "B": 8,
+        "C": 8,
+        "T": 8
+      },
+      "T": {
+        "A": 8,
+        "B": 8,
+        "C": 3,
+        "D": 8
+      }
+    },
+    "ticket": {
+      "venueId": "T",
+      "start": 630,
+      "end": 640
+    }
+  }
+}

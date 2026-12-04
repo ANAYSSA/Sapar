@@ -1,0 +1,727 @@
+{
+  "baseline": [
+    {
+      "label": "Официальный пример · 60 мин",
+      "mode": "A",
+      "params": {
+        "start": 600,
+        "budget": 60,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "ids": [
+        "A"
+      ],
+      "count": 1,
+      "waiting": 20,
+      "end": 655
+    },
+    {
+      "label": "Официальный пример · 60 мин",
+      "mode": "C",
+      "params": {
+        "start": 600,
+        "budget": 60,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "ids": [
+        "C",
+        "A"
+      ],
+      "count": 2,
+      "waiting": 0,
+      "end": 655
+    },
+    {
+      "label": "Официальный пример · 40 мин",
+      "mode": "A",
+      "params": {
+        "start": 600,
+        "budget": 40,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "ids": [
+        "C"
+      ],
+      "count": 1,
+      "waiting": 0,
+      "end": 625
+    },
+    {
+      "label": "Официальный пример · 40 мин",
+      "mode": "C",
+      "params": {
+        "start": 600,
+        "budget": 40,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "ids": [
+        "C"
+      ],
+      "count": 1,
+      "waiting": 0,
+      "end": 625
+    },
+    {
+      "label": "Официальный пример · 10:35",
+      "mode": "A",
+      "params": {
+        "start": 635,
+        "budget": 60,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "ids": [
+        "A"
+      ],
+      "count": 1,
+      "waiting": 0,
+      "end": 670
+    },
+    {
+      "label": "Официальный пример · 10:35",
+      "mode": "C",
+      "params": {
+        "start": 635,
+        "budget": 60,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "ids": [
+        "A"
+      ],
+      "count": 1,
+      "waiting": 0,
+      "end": 670
+    },
+    {
+      "label": "Одна C · две границы",
+      "mode": "A",
+      "params": {
+        "start": 620,
+        "budget": 25,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "ids": [
+        "C"
+      ],
+      "count": 1,
+      "waiting": 0,
+      "end": 645
+    },
+    {
+      "label": "Одна C · две границы",
+      "mode": "C",
+      "params": {
+        "start": 620,
+        "budget": 25,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "ids": [
+        "C"
+      ],
+      "count": 1,
+      "waiting": 0,
+      "end": 645
+    }
+  ],
+  "official": [
+    {
+      "label": "Музыка · 60 мин",
+      "params": {
+        "start": 600,
+        "budget": 60,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "history": [],
+      "expected": [
+        [
+          "C",
+          610,
+          610,
+          625
+        ],
+        [
+          "A",
+          630,
+          630,
+          655
+        ]
+      ],
+      "actual": [
+        [
+          "C",
+          610,
+          610,
+          625
+        ],
+        [
+          "A",
+          630,
+          630,
+          655
+        ]
+      ],
+      "result": {
+        "feasible": true,
+        "stops": [
+          {
+            "id": "C",
+            "travel": 10,
+            "arrival": 610,
+            "wait": 0,
+            "start": 610,
+            "end": 625,
+            "isTicket": false
+          },
+          {
+            "id": "A",
+            "travel": 5,
+            "arrival": 630,
+            "wait": 0,
+            "start": 630,
+            "end": 655,
+            "isTicket": false
+          }
+        ],
+        "count": 2,
+        "end": 655,
+        "spent": 55,
+        "slack": 5,
+        "waiting": 0,
+        "reasons": {
+          "A": "Подходит по интересу и входит в выбранный маршрут.",
+          "B": "Другая тема — ремёсла. Выбран интерес «музыка».",
+          "C": "Подходит по интересу и входит в выбранный маршрут.",
+          "D": "Другая тема — история. Выбран интерес «музыка»."
+        }
+      }
+    },
+    {
+      "label": "Музыка · 40 мин",
+      "params": {
+        "start": 600,
+        "budget": 40,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "history": [],
+      "expected": [
+        [
+          "C",
+          610,
+          610,
+          625
+        ]
+      ],
+      "actual": [
+        [
+          "C",
+          610,
+          610,
+          625
+        ]
+      ],
+      "result": {
+        "feasible": true,
+        "stops": [
+          {
+            "id": "C",
+            "travel": 10,
+            "arrival": 610,
+            "wait": 0,
+            "start": 610,
+            "end": 625,
+            "isTicket": false
+          }
+        ],
+        "count": 1,
+        "end": 625,
+        "spent": 25,
+        "slack": 15,
+        "waiting": 0,
+        "reasons": {
+          "A": "A исключена: после C окончание в 10:55, лимит прогулки 10:40. Не хватает 15 мин. Из S напрямую: ожидание до 10:30, выход в 10:55.",
+          "B": "Другая тема — ремёсла. Выбран интерес «музыка».",
+          "C": "Подходит по интересу и входит в выбранный маршрут.",
+          "D": "Другая тема — история. Выбран интерес «музыка»."
+        }
+      }
+    },
+    {
+      "label": "Старт 10:35",
+      "params": {
+        "start": 635,
+        "budget": 60,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "history": [],
+      "expected": [
+        [
+          "A",
+          645,
+          645,
+          670
+        ]
+      ],
+      "actual": [
+        [
+          "A",
+          645,
+          645,
+          670
+        ]
+      ],
+      "result": {
+        "feasible": true,
+        "stops": [
+          {
+            "id": "A",
+            "travel": 10,
+            "arrival": 645,
+            "wait": 0,
+            "start": 645,
+            "end": 670,
+            "isTicket": false
+          }
+        ],
+        "count": 1,
+        "end": 670,
+        "spent": 35,
+        "slack": 25,
+        "waiting": 0,
+        "reasons": {
+          "A": "Подходит по интересу и входит в выбранный маршрут.",
+          "B": "Другая тема — ремёсла. Выбран интерес «музыка».",
+          "C": "C исключена: после A окончание в 11:30, закрытие в 10:45. Не хватает 45 мин до закрытия.",
+          "D": "Другая тема — история. Выбран интерес «музыка»."
+        }
+      }
+    },
+    {
+      "label": "После C в 10:29",
+      "params": {
+        "start": 600,
+        "budget": 60,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "history": [
+        {
+          "id": "C",
+          "travel": 10,
+          "arrival": 610,
+          "wait": 0,
+          "start": 610,
+          "end": 625,
+          "isTicket": false,
+          "actualExit": 629
+        }
+      ],
+      "expected": [
+        [
+          "A",
+          634,
+          634,
+          659
+        ]
+      ],
+      "actual": [
+        [
+          "A",
+          634,
+          634,
+          659
+        ]
+      ],
+      "result": {
+        "feasible": true,
+        "stops": [
+          {
+            "id": "A",
+            "travel": 5,
+            "arrival": 634,
+            "wait": 0,
+            "start": 634,
+            "end": 659,
+            "isTicket": false
+          }
+        ],
+        "count": 1,
+        "end": 659,
+        "spent": 59,
+        "slack": 1,
+        "waiting": 0,
+        "reasons": {
+          "A": "Подходит по интересу и входит в выбранный маршрут.",
+          "B": "Другая тема — ремёсла. Выбран интерес «музыка».",
+          "C": "Завершённый визит сохранён в истории.",
+          "D": "Другая тема — история. Выбран интерес «музыка»."
+        }
+      }
+    },
+    {
+      "label": "После C в 10:31",
+      "params": {
+        "start": 600,
+        "budget": 60,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "history": [
+        {
+          "id": "C",
+          "travel": 10,
+          "arrival": 610,
+          "wait": 0,
+          "start": 610,
+          "end": 625,
+          "isTicket": false,
+          "actualExit": 631
+        }
+      ],
+      "expected": [],
+      "actual": [],
+      "result": {
+        "feasible": true,
+        "stops": [],
+        "count": 0,
+        "end": 631,
+        "spent": 31,
+        "slack": 29,
+        "waiting": 0,
+        "reasons": {
+          "A": "A исключена: после C окончание в 11:01, лимит прогулки 11:00. Не хватает 1 мин.",
+          "B": "Другая тема — ремёсла. Выбран интерес «музыка».",
+          "C": "Завершённый визит сохранён в истории.",
+          "D": "Другая тема — история. Выбран интерес «музыка»."
+        }
+      }
+    },
+    {
+      "label": "Билет · 95 мин",
+      "params": {
+        "start": 600,
+        "budget": 95,
+        "interest": "музыка",
+        "ticket": true
+      },
+      "history": [],
+      "expected": [
+        [
+          "C",
+          610,
+          610,
+          625
+        ],
+        [
+          "B",
+          640,
+          640,
+          660
+        ],
+        [
+          "A",
+          670,
+          670,
+          695
+        ]
+      ],
+      "actual": [
+        [
+          "C",
+          610,
+          610,
+          625
+        ],
+        [
+          "B",
+          640,
+          640,
+          660
+        ],
+        [
+          "A",
+          670,
+          670,
+          695
+        ]
+      ],
+      "result": {
+        "feasible": true,
+        "stops": [
+          {
+            "id": "C",
+            "travel": 10,
+            "arrival": 610,
+            "wait": 0,
+            "start": 610,
+            "end": 625,
+            "isTicket": false
+          },
+          {
+            "id": "B",
+            "travel": 15,
+            "arrival": 640,
+            "wait": 0,
+            "start": 640,
+            "end": 660,
+            "isTicket": true
+          },
+          {
+            "id": "A",
+            "travel": 10,
+            "arrival": 670,
+            "wait": 0,
+            "start": 670,
+            "end": 695,
+            "isTicket": false
+          }
+        ],
+        "count": 2,
+        "end": 695,
+        "spent": 95,
+        "slack": 0,
+        "waiting": 0,
+        "reasons": {
+          "A": "Подходит по интересу и входит в выбранный маршрут.",
+          "B": "Обязательное посещение по билету.",
+          "C": "Подходит по интересу и входит в выбранный маршрут.",
+          "D": "Другая тема — история. Выбран интерес «музыка»."
+        }
+      }
+    },
+    {
+      "label": "Билет · 90 мин",
+      "params": {
+        "start": 600,
+        "budget": 90,
+        "interest": "музыка",
+        "ticket": true
+      },
+      "history": [],
+      "expected": [
+        [
+          "C",
+          610,
+          610,
+          625
+        ],
+        [
+          "B",
+          640,
+          640,
+          660
+        ]
+      ],
+      "actual": [
+        [
+          "C",
+          610,
+          610,
+          625
+        ],
+        [
+          "B",
+          640,
+          640,
+          660
+        ]
+      ],
+      "result": {
+        "feasible": true,
+        "stops": [
+          {
+            "id": "C",
+            "travel": 10,
+            "arrival": 610,
+            "wait": 0,
+            "start": 610,
+            "end": 625,
+            "isTicket": false
+          },
+          {
+            "id": "B",
+            "travel": 15,
+            "arrival": 640,
+            "wait": 0,
+            "start": 640,
+            "end": 660,
+            "isTicket": true
+          }
+        ],
+        "count": 1,
+        "end": 660,
+        "spent": 60,
+        "slack": 30,
+        "waiting": 0,
+        "reasons": {
+          "A": "A исключена: после B окончание в 11:35, лимит прогулки 11:30. Не хватает 5 мин.",
+          "B": "Обязательное посещение по билету.",
+          "C": "Подходит по интересу и входит в выбранный маршрут.",
+          "D": "Другая тема — история. Выбран интерес «музыка»."
+        }
+      }
+    },
+    {
+      "label": "Билет · после C в 10:26",
+      "params": {
+        "start": 600,
+        "budget": 95,
+        "interest": "музыка",
+        "ticket": true
+      },
+      "history": [
+        {
+          "id": "C",
+          "travel": 10,
+          "arrival": 610,
+          "wait": 0,
+          "start": 610,
+          "end": 625,
+          "isTicket": false,
+          "actualExit": 626
+        }
+      ],
+      "expected": [],
+      "actual": [],
+      "result": {
+        "feasible": false,
+        "stops": [],
+        "count": 0,
+        "end": 626,
+        "spent": 26,
+        "slack": 69,
+        "waiting": 0,
+        "reasons": {
+          "A": "Этот визит не помещается в расписание с обязательным сеансом.",
+          "B": "C → B: выход 10:26 + 15 мин = 10:41. Сеанс в 10:40, опоздание на 1 мин.",
+          "C": "Завершённый визит сохранён в истории.",
+          "D": "Другая тема — история. Выбран интерес «музыка»."
+        },
+        "ticketIssue": {
+          "reason": "C → B: выход 10:26 + 15 мин = 10:41. Сеанс в 10:40, опоздание на 1 мин.",
+          "arrival": 641,
+          "late": 1
+        }
+      }
+    },
+    {
+      "label": "После согласия гостя",
+      "params": {
+        "start": 600,
+        "budget": 95,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "history": [
+        {
+          "id": "C",
+          "travel": 10,
+          "arrival": 610,
+          "wait": 0,
+          "start": 610,
+          "end": 625,
+          "isTicket": false,
+          "actualExit": 626
+        }
+      ],
+      "expected": [
+        [
+          "A",
+          631,
+          631,
+          656
+        ]
+      ],
+      "actual": [
+        [
+          "A",
+          631,
+          631,
+          656
+        ]
+      ],
+      "result": {
+        "feasible": true,
+        "stops": [
+          {
+            "id": "A",
+            "travel": 5,
+            "arrival": 631,
+            "wait": 0,
+            "start": 631,
+            "end": 656,
+            "isTicket": false
+          }
+        ],
+        "count": 1,
+        "end": 656,
+        "spent": 56,
+        "slack": 39,
+        "waiting": 0,
+        "reasons": {
+          "A": "Подходит по интересу и входит в выбранный маршрут.",
+          "B": "Другая тема — ремёсла. Выбран интерес «музыка».",
+          "C": "Завершённый визит сохранён в истории.",
+          "D": "Другая тема — история. Выбран интерес «музыка»."
+        }
+      }
+    },
+    {
+      "label": "Обе границы · одна C",
+      "params": {
+        "start": 620,
+        "budget": 25,
+        "interest": "музыка",
+        "ticket": false
+      },
+      "history": [],
+      "expected": [
+        [
+          "C",
+          630,
+          630,
+          645
+        ]
+      ],
+      "actual": [
+        [
+          "C",
+          630,
+          630,
+          645
+        ]
+      ],
+      "result": {
+        "feasible": true,
+        "stops": [
+          {
+            "id": "C",
+            "travel": 10,
+            "arrival": 630,
+            "wait": 0,
+            "start": 630,
+            "end": 645,
+            "isTicket": false
+          }
+        ],
+        "count": 1,
+        "end": 645,
+        "spent": 25,
+        "slack": 0,
+        "waiting": 0,
+        "reasons": {
+          "C": "Подходит по интересу и входит в выбранный маршрут."
+        }
+      }
+    }
+  ]
+}
