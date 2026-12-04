@@ -103,7 +103,9 @@ export function Shell({
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }}>
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        // Android's edge-to-edge window can stay full-height with the IME open.
+        // React Native subtracts only the overlap with this measured container.
+        behavior={Platform.OS === 'web' ? undefined : 'padding'}
         style={{ flex: 1 }}
       >
         <View
