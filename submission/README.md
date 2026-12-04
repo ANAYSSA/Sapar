@@ -9,4 +9,4 @@
 
 Для показа откройте [учебный квартал](https://sapar-se-sila.vercel.app/city?mode=case) или [городскую карту](https://sapar-se-sila.vercel.app/city?mode=real). Сборки и архив жюри доступны в [релизе sapar-2026-v2](https://github.com/ANAYSSA/Sapar/releases/tag/sapar-2026-v2). Для показа без интернета распакуйте автономный ZIP и запустите `node web-preview.cjs`. Приложению потребуется локальный Node.js.
 
-Предыдущая версия SAPAR хранится в [sapar](sapar/), материалы Mura — под историческим тегом [final-2026](https://github.com/ANAYSSA/Sapar/tree/final-2026/submission).
+Здесь один текущий комплект — каталог [v2](v2/). [Предыдущие версии](archive/README.md): материалы SAPAR 1.0 и Mura — только для истории, к защите не относятся.
