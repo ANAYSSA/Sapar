@@ -82,7 +82,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": false,
-      "runtimeMs": 0.002167
+      "runtimeMs": 0.002125
     },
     {
       "id": "01-kui-base",
@@ -115,7 +115,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": true,
-      "runtimeMs": 0.015833
+      "runtimeMs": 0.01575
     },
     {
       "id": "01-kui-edge",
@@ -146,7 +146,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": true,
-      "runtimeMs": 0.001791
+      "runtimeMs": 0.00175
     },
     {
       "id": "01-kui-edge",
@@ -177,7 +177,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": true,
-      "runtimeMs": 0.002041
+      "runtimeMs": 0.002
     },
     {
       "id": "01-kui-edge",
@@ -208,7 +208,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": true,
-      "runtimeMs": 0.008125
+      "runtimeMs": 0.007625
     },
     {
       "id": "01-kui-early",
@@ -270,7 +270,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": true,
-      "runtimeMs": 0.001583
+      "runtimeMs": 0.001542
     },
     {
       "id": "01-kui-early",
@@ -301,7 +301,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": true,
-      "runtimeMs": 0.006292
+      "runtimeMs": 0.00625
     },
     {
       "id": "02-archive-base",
@@ -335,7 +335,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": false,
-      "runtimeMs": 0.001583
+      "runtimeMs": 0.001542
     },
     {
       "id": "02-archive-base",
@@ -370,7 +370,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": false,
-      "runtimeMs": 0.001875
+      "runtimeMs": 0.001958
     },
     {
       "id": "02-archive-base",
@@ -405,7 +405,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": true,
-      "runtimeMs": 0.014209
+      "runtimeMs": 0.014709
     },
     {
       "id": "02-archive-edge",
@@ -439,7 +439,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": false,
-      "runtimeMs": 0.001375
+      "runtimeMs": 0.001417
     },
     {
       "id": "02-archive-edge",
@@ -473,7 +473,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": false,
-      "runtimeMs": 0.001708
+      "runtimeMs": 0.001709
     },
     {
       "id": "02-archive-edge",
@@ -508,7 +508,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": true,
-      "runtimeMs": 0.012458
+      "runtimeMs": 0.012333
     },
     {
       "id": "02-archive-early",
@@ -540,7 +540,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": false,
-      "runtimeMs": 0.001209
+      "runtimeMs": 0.00125
     },
     {
       "id": "02-archive-early",
@@ -695,7 +695,7 @@
       "reason": null,
       "reachabilityCorrect": true,
       "optimal": true,
-      "runtimeMs": 0.006792
+      "runtimeMs": 0.006666
     },
     {
       "id": "03-crossing-edge",
@@ -718,7 +718,7 @@
       "reason": "прямой переход на сеанс даёт опоздание",
       "reachabilityCorrect": true,
       "optimal": null,
-      "runtimeMs": 0.000833
+      "runtimeMs": 0.000875
     },
     {
       "id": "03-crossing-edge",
@@ -764,7 +764,7 @@
       "reason": "B → T: выход 10:18 + 3 мин = 10:21. Сеанс в 10:20, опоздание на 1 мин.",
       "reachabilityCorrect": true,
       "optimal": null,
-      "runtimeMs": 0.006708
+      "runtimeMs": 0.006709
     },
     {
       "id": "03-crossing-early",
@@ -787,7 +787,7 @@
       "reason": "прямой переход на сеанс даёт опоздание",
       "reachabilityCorrect": true,
       "optimal": null,
-      "runtimeMs": 0.000834
+      "runtimeMs": 0.000792
     },
     {
       "id": "03-crossing-early",
@@ -810,7 +810,7 @@
       "reason": "прямой переход на сеанс даёт опоздание",
       "reachabilityCorrect": true,
       "optimal": null,
-      "runtimeMs": 0.001084
+      "runtimeMs": 0.000833
     },
     {
       "id": "03-crossing-early",
@@ -833,7 +833,7 @@
       "reason": "B → T: выход 10:13 + 3 мин = 10:16. Сеанс в 10:15, опоздание на 1 мин.",
       "reachabilityCorrect": true,
       "optimal": null,
-      "runtimeMs": 0.005209
+      "runtimeMs": 0.005042
     },
     {
       "id": "04-station-base",
@@ -856,7 +856,7 @@
       "reason": "прямой переход на сеанс даёт опоздание",
       "reachabilityCorrect": true,
       "optimal": null,
-      "runtimeMs": 0.000875
+      "runtimeMs": 0.000917
     },
     {
       "id": "04-station-base",
@@ -879,7 +879,7 @@
       "reason": "прямой переход на сеанс даёт опоздание",
       "reachabilityCorrect": true,
       "optimal": null,
-      "runtimeMs": 0.000875
+      "runtimeMs": 0.000834
     },
     {
       "id": "04-station-base",
@@ -902,7 +902,7 @@
       "reason": "S → T: выход 10:00 + 24 мин = 10:24. Сеанс в 10:20, опоздание на 4 мин.",
       "reachabilityCorrect": true,
       "optimal": null,
-      "runtimeMs": 0.0065
+      "runtimeMs": 0.006042
     },
     {
       "id": "04-station-edge",
@@ -925,7 +925,7 @@
       "reason": "прямой переход на сеанс даёт опоздание",
       "reachabilityCorrect": true,
       "optimal": null,
-      "runtimeMs": 0.000875
+      "runtimeMs": 0.000834
     },
     {
       "id": "04-station-edge",
@@ -971,7 +971,7 @@
       "reason": "A → T: выход 10:17 + 10 мин = 10:27. Сеанс в 10:20, опоздание на 7 мин.",
       "reachabilityCorrect": true,
       "optimal": null,
-      "runtimeMs": 0.00625
+      "runtimeMs": 0.006083
     },
     {
       "id": "04-station-early",
@@ -1040,7 +1040,7 @@
       "reason": "S → T: выход 10:00 + 24 мин = 10:24. Сеанс в 10:15, опоздание на 9 мин.",
       "reachabilityCorrect": true,
       "optimal": null,
-      "runtimeMs": 0.0055
+      "runtimeMs": 0.005291
     }
   ]
 }

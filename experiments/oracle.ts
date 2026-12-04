@@ -1,6 +1,6 @@
 // The reference imports only the data contract. It enumerates all ordered subsets first,
 // including wrong-theme and impossible orders; timing is checked by a separate replay.
-import type {Dataset, Params, Stop, TicketIssue} from '../src/domain/types';
+import type { Dataset, Params, Stop, TicketIssue } from '../src/domain/types';
 
 export interface Outcome {
   feasible: boolean;
@@ -14,7 +14,10 @@ export interface Outcome {
 function* orders(remaining: string[], prefix: string[] = []): Generator<string[]> {
   yield prefix;
   for (const next of remaining) {
-    yield* orders(remaining.filter(id => id !== next), [...prefix, next]);
+    yield* orders(
+      remaining.filter((id) => id !== next),
+      [...prefix, next],
+    );
   }
 }
 
@@ -28,7 +31,7 @@ export function replay(data: Dataset, p: Params, ids: string[], requireTicket = 
   let hasTicket = false;
 
   for (const id of ids) {
-    const v = data.venues.find(venue => venue.id === id);
+    const v = data.venues.find((venue) => venue.id === id);
     if (!v || !v.available || visited.has(id)) return null;
     visited.add(id);
     const travel = data.travel[from]?.[id];
@@ -49,14 +52,14 @@ export function replay(data: Dataset, p: Params, ids: string[], requireTicket = 
     }
     if (end > v.closesAt || end > deadline) return null;
     const wait = start - arrival;
-    stops.push({id, travel, arrival, start, end, wait, isTicket});
+    stops.push({ id, travel, arrival, start, end, wait, isTicket });
     waiting += wait;
     from = id;
     time = end;
   }
 
   if (requireTicket && !hasTicket) return null;
-  return {feasible: true, stops, count: stops.length - Number(hasTicket), end: time, waiting};
+  return { feasible: true, stops, count: stops.length - Number(hasTicket), end: time, waiting };
 }
 
 function firstByRules(left: Outcome, right: Outcome): number {
@@ -70,13 +73,16 @@ function firstByRules(left: Outcome, right: Outcome): number {
   return 0;
 }
 
-export function reference(data: Dataset, p: Params): {result: Outcome; earliestTicketArrival: number | null} {
+export function reference(
+  data: Dataset,
+  p: Params,
+): { result: Outcome; earliestTicketArrival: number | null } {
   const valid: Outcome[] = [];
   let earliest = Infinity;
-  for (const ids of orders(data.venues.map(v => v.id))) {
+  for (const ids of orders(data.venues.map((v) => v.id))) {
     const candidate = replay(data, p, ids, false);
     if (!candidate) continue;
-    const attends = candidate.stops.some(stop => stop.isTicket);
+    const attends = candidate.stops.some((stop) => stop.isTicket);
     if (!p.ticket || attends) valid.push(candidate);
     if (p.ticket && !attends) {
       const last = ids.at(-1) ?? 'S';
@@ -85,22 +91,34 @@ export function reference(data: Dataset, p: Params): {result: Outcome; earliestT
   }
   valid.sort(firstByRules);
   const earliestTicketArrival = p.ticket ? earliest : null;
-  if (valid.length) return {result: valid[0], earliestTicketArrival};
+  if (valid.length) return { result: valid[0], earliestTicketArrival };
   const session = data.ticket;
-  const venue = data.venues.find(v => v.id === session.venueId)!;
+  const venue = data.venues.find((v) => v.id === session.venueId)!;
   const late = Math.max(0, earliest - session.start);
   let reason = 'опоздание к началу сеанса';
   if (!venue.available) reason = 'площадка недоступна';
   else if (session.start < venue.opensAt || session.end > venue.closesAt) reason = 'сеанс вне часов работы';
   else if (session.end > p.start + p.budget) reason = 'конец сеанса позже лимита прогулки';
   return {
-    result: {feasible: false, stops: [], count: 0, end: p.start, waiting: 0, ticketIssue: {reason, arrival: earliest, late}},
+    result: {
+      feasible: false,
+      stops: [],
+      count: 0,
+      end: p.start,
+      waiting: 0,
+      ticketIssue: { reason, arrival: earliest, late },
+    },
     earliestTicketArrival,
   };
 }
 
 export function matchesOptimum(actual: Outcome, expected: Outcome) {
-  return actual.feasible && expected.feasible && actual.count === expected.count &&
-    actual.end === expected.end && actual.stops.length === expected.stops.length &&
-    actual.stops.every((stop, i) => stop.id === expected.stops[i].id);
+  return (
+    actual.feasible &&
+    expected.feasible &&
+    actual.count === expected.count &&
+    actual.end === expected.end &&
+    actual.stops.length === expected.stops.length &&
+    actual.stops.every((stop, i) => stop.id === expected.stops[i].id)
+  );
 }
