@@ -1,0 +1,9 @@
+{
+  "venues": [{
+    "id": "C", "name": "Аудиоархив", "theme": "музыка",
+    "description": "Контроль окончания визита ровно при закрытии архива.",
+    "opensAt": 600, "closesAt": 645, "duration": 15, "available": true
+  }],
+  "travel": { "S": {"C": 10}, "C": {} },
+  "ticket": {"venueId": "C", "start": 630, "end": 645}
+}

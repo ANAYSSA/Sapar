@@ -1,0 +1,11 @@
+[
+  {"id":"base-60","name":"Музыка за час","description":"Старт в 10:00, бюджет 60 минут.","dataset":"base","params":{"start":600,"budget":60,"interest":"музыка","ticket":false},"exits":[]},
+  {"id":"base-40","name":"Бюджет 40 минут","description":"Сокращённая прогулка при тех же часах работы.","dataset":"base","params":{"start":600,"budget":40,"interest":"музыка","ticket":false},"exits":[]},
+  {"id":"start-1035","name":"Поздний старт","description":"Начало в 10:35, в распоряжении гостя один час.","dataset":"base","params":{"start":635,"budget":60,"interest":"музыка","ticket":false},"exits":[]},
+  {"id":"exit-1029","name":"Выход из C в 10:29","description":"Пересчёт из архива с фактическим временем выхода.","dataset":"base","params":{"start":600,"budget":60,"interest":"музыка","ticket":false},"exits":[629]},
+  {"id":"exit-1031","name":"Выход из C в 10:31","description":"Независимый прогон с задержкой в архиве.","dataset":"base","params":{"start":600,"budget":60,"interest":"музыка","ticket":false},"exits":[631]},
+  {"id":"ticket-95","name":"Сеанс и 95 минут","description":"Сеанс в B и направленные переходы C → B, B → A.","dataset":"ticket","params":{"start":600,"budget":95,"interest":"музыка","ticket":true},"exits":[]},
+  {"id":"ticket-90","name":"Сеанс и 90 минут","description":"Те же переходы, на пять минут меньше.","dataset":"ticket","params":{"start":600,"budget":90,"interest":"музыка","ticket":true},"exits":[]},
+  {"id":"ticket-late","name":"Опоздание на сеанс","description":"Выход из C в 10:26 при обязательном сеансе в 10:40.","dataset":"ticket","params":{"start":600,"budget":95,"interest":"музыка","ticket":true},"exits":[626]},
+  {"id":"boundary","name":"Ровно при закрытии","description":"Одна C, старт 10:20, бюджет 25 минут.","dataset":"boundary","params":{"start":620,"budget":25,"interest":"музыка","ticket":false},"exits":[]}
+]
