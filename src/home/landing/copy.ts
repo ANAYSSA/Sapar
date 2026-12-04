@@ -42,6 +42,7 @@ type Copy = {
   checked: string;
   onMap: string;
   allPlaces: string;
+  miniature: string;
   walksEyebrow: string;
   walksTitle: string;
   walksIntro: string;
@@ -90,8 +91,8 @@ export const landingCopy: Record<Language, Copy> = {
     stub: 'Пример расчёта',
     stubLabel: '10:00 · музыка · 60 мин',
     stubSlack: 'запас',
-    photo: 'Бульвар Нуржол, вид от Байтерека',
-    credit: 'Фото: Bernard Gagnon, CC0',
+    photo: 'Вид от Дворца мира и согласия на Ак Орду',
+    credit: 'Фото: Jjm2311, CC BY-SA 4.0',
     continueTitle: 'Прогулка продолжается',
     continueCase: 'Учебный квартал',
     continueCity: 'Астана',
@@ -134,6 +135,7 @@ export const landingCopy: Record<Language, Copy> = {
     checked: 'проверено',
     onMap: 'Показать на карте',
     allPlaces: 'Все места на карте',
+    miniature: 'Город в 3D-миниатюре',
     walksEyebrow: 'Готовые прогулки',
     walksTitle: 'Маршруты, рассчитанные на этот день',
     walksIntro:
@@ -178,7 +180,7 @@ export const landingCopy: Record<Language, Copy> = {
     footerProject: 'Проект',
     nav: ['Карта и план', 'Маршрут', 'Площадки', 'Лаборатория', 'Демо опоздания', 'ИИ-гид'],
     osm: 'Карта и пешеходная сеть: © участники OpenStreetMap, ODbL',
-    photoCredit: 'Фотография: Bernard Gagnon, Wikimedia Commons, CC0',
+    photoCredit: 'Фотография: Jjm2311, Wikimedia Commons, CC BY-SA 4.0',
     hoursCredit: 'Часы работы — официальные сайты площадок',
     repo: 'Исходный код на GitHub',
     team: 'Команда SE sila',
@@ -196,8 +198,8 @@ export const landingCopy: Record<Language, Copy> = {
     stub: 'Есептеу мысалы',
     stubLabel: '10:00 · музыка · 60 мин',
     stubSlack: 'қор',
-    photo: 'Нұржол бульвары, Бәйтеректен көрініс',
-    credit: 'Фото: Bernard Gagnon, CC0',
+    photo: 'Бейбітшілік және келісім сарайынан Ақордаға қарай көрініс',
+    credit: 'Фото: Jjm2311, CC BY-SA 4.0',
     continueTitle: 'Серуен жалғасуда',
     continueCase: 'Оқу орамы',
     continueCity: 'Астана',
@@ -240,6 +242,7 @@ export const landingCopy: Record<Language, Copy> = {
     checked: 'тексерілді',
     onMap: 'Картада көрсету',
     allPlaces: 'Барлық орын картада',
+    miniature: 'Қала 3D-үлгіде',
     walksEyebrow: 'Дайын серуендер',
     walksTitle: 'Осы күнге есептелген бағыттар',
     walksIntro:
@@ -284,7 +287,7 @@ export const landingCopy: Record<Language, Copy> = {
     footerProject: 'Жоба',
     nav: ['Карта және жоспар', 'Бағыт', 'Орындар', 'Зертхана', 'Кешігу мысалы', 'ЖИ-гид'],
     osm: 'Карта және жаяу жолдар: © OpenStreetMap қатысушылары, ODbL',
-    photoCredit: 'Фото: Bernard Gagnon, Wikimedia Commons, CC0',
+    photoCredit: 'Фото: Jjm2311, Wikimedia Commons, CC BY-SA 4.0',
     hoursCredit: 'Жұмыс уақыты — орындардың ресми сайттары',
     repo: 'GitHub-тағы бастапқы код',
     team: 'SE sila командасы',
@@ -302,8 +305,8 @@ export const landingCopy: Record<Language, Copy> = {
     stub: 'Worked example',
     stubLabel: '10:00 · music · 60 min',
     stubSlack: 'slack',
-    photo: 'Nurzhol Boulevard, seen from Baiterek',
-    credit: 'Photo: Bernard Gagnon, CC0',
+    photo: 'Ak Orda, seen from the Palace of Peace and Reconciliation',
+    credit: 'Photo: Jjm2311, CC BY-SA 4.0',
     continueTitle: 'Your walk is in progress',
     continueCase: 'Learning district',
     continueCity: 'Astana',
@@ -346,6 +349,7 @@ export const landingCopy: Record<Language, Copy> = {
     checked: 'checked',
     onMap: 'Show on the map',
     allPlaces: 'All places on the map',
+    miniature: 'The city in 3D miniature',
     walksEyebrow: 'Ready-made walks',
     walksTitle: 'Walks calculated for this day',
     walksIntro:
@@ -390,7 +394,7 @@ export const landingCopy: Record<Language, Copy> = {
     footerProject: 'Project',
     nav: ['Map & plan', 'Itinerary', 'Venues', 'Lab', 'Delay demo', 'AI guide'],
     osm: 'Map and footpaths: © OpenStreetMap contributors, ODbL',
-    photoCredit: 'Photo: Bernard Gagnon, Wikimedia Commons, CC0',
+    photoCredit: 'Photo: Jjm2311, Wikimedia Commons, CC BY-SA 4.0',
     hoursCredit: 'Opening hours from official venue websites',
     repo: 'Source code on GitHub',
     team: 'Team SE sila',

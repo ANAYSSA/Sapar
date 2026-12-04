@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { useLocale } from '../../i18n';
 import { realCopy } from '../../city/real-copy';
 import { selectReal } from '../../city/real-store';
+import { storyOf } from '../../city/stories';
 import type { RealVenue } from '../../city/real-types';
 import { serif } from '../../ui/tokens';
 import { landingCopy } from './copy';
@@ -99,7 +100,12 @@ function VenueCard({ v, status, width, open }: { v: RealVenue; status: Status; w
           <Txt numberOfLines={2} style={{ fontFamily: serif, fontSize: 23, lineHeight: 28, color: tone.ink, minHeight: 56 }}>
             {v.name[language]}
           </Txt>
-          <Txt numberOfLines={1} style={{ fontSize: 14, color: tone.muted }}>
+          {!!storyOf(v.id) && (
+            <Txt numberOfLines={2} style={{ fontSize: 14, lineHeight: 20, color: tone.ink, minHeight: 40 }}>
+              {storyOf(v.id)!.short[language]}
+            </Txt>
+          )}
+          <Txt numberOfLines={1} style={{ fontSize: 13, color: tone.muted }}>
             {v.address}
           </Txt>
           <StatusLine status={status} />
@@ -171,7 +177,14 @@ export function Venues({ width, date }: { width: number; date: string }) {
           title={l.venuesTitle}
           intro={l.venuesIntro}
           wide={wide}
-          aside={wide ? <Action variant="outline" icon="pin" onPress={() => router.push({ pathname: '/city', params: { mode: 'real' } })}>{l.allPlaces}</Action> : undefined}
+          aside={
+            wide ? (
+              <View style={{ flexDirection: 'row', gap: 10 }}>
+                <Action variant="outline" icon="venues" onPress={() => router.push('/quarter')}>{l.miniature}</Action>
+                <Action variant="outline" icon="pin" onPress={() => router.push({ pathname: '/city', params: { mode: 'real' } })}>{l.allPlaces}</Action>
+              </View>
+            ) : undefined
+          }
         />
       </Rise>
       <Rise>{chips}</Rise>
@@ -202,9 +215,14 @@ export function Venues({ width, date }: { width: number; date: string }) {
         </View>
       )}
       {!wide && (
-        <Action variant="outline" icon="pin" onPress={() => router.push({ pathname: '/city', params: { mode: 'real' } })}>
-          {l.allPlaces}
-        </Action>
+        <View style={{ gap: 10 }}>
+          <Action variant="outline" icon="pin" onPress={() => router.push({ pathname: '/city', params: { mode: 'real' } })}>
+            {l.allPlaces}
+          </Action>
+          <Action variant="outline" icon="venues" onPress={() => router.push('/quarter')}>
+            {l.miniature}
+          </Action>
+        </View>
       )}
     </View>
   );

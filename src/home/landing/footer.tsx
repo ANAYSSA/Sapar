@@ -57,7 +57,7 @@ export function Footer({ width }: { width: number }) {
         </Column>
         <Column title={l.footerData} wide={wide}>
           {link(l.osm, external('https://www.openstreetmap.org/copyright'))}
-          {link(l.photoCredit, external('https://commons.wikimedia.org/wiki/File:Nurjol_Boulevard,_Astana.jpg'))}
+          {link(l.photoCredit, external('https://commons.wikimedia.org/wiki/File:210719_View_from_Palace_of_Peace_and_Reconciliation_to_Skyline.jpg'))}
           {link(l.hoursCredit, external(repo + '/blob/main/docs/ASTANA-CATALOG.md'))}
         </Column>
         <Column title={l.footerProject} wide={wide}>

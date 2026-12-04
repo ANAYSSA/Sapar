@@ -37,7 +37,7 @@ function Photo({ tall }: { tall: number | undefined }) {
           }}
         >
           <Image
-            source={require('../../../assets/city/nurzhol.jpg')}
+            source={require('../../../assets/city/akorda-axis.jpg')}
             resizeMode="cover"
             onError={() => setFailed(true)}
             style={{ width: '100%', height: '100%' }}
