@@ -67,6 +67,13 @@ export function applyParams(w: Walk, p: Params): Walk {
   }
   return { ...w, data, params: p, waived: p.ticket ? false : w.waived };
 }
+// "New walk": leave an active or finished walk and return to the official
+// preset (10:00, music, 60 min, no ticket). The visitor's dataset edits stay;
+// travel times the ticket switch had changed go back through applyParams.
+export function newWalk(w: Walk): Walk {
+  const idle = { ...w, history: [], active: false };
+  return { ...applyParams(idle, fresh().params), waived: false };
+}
 export function finishVisit(w: Walk, exit: number): Walk {
   return {
     ...w,
