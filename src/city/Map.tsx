@@ -1,5 +1,6 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Animated,
   Linking,
   PanResponder,
   Platform,
@@ -132,6 +133,36 @@ function fit(
       Math.max(230, (r - l) * 1.2 + 62, ((b - t) * 1.48 + 83) * aspect),
     ),
   };
+}
+function MarkerGlyph({
+  chosen,
+  reduced,
+  children,
+}: {
+  chosen: boolean;
+  reduced: boolean;
+  children: React.ReactNode;
+}) {
+  const scale = useRef(new Animated.Value(chosen ? 1.25 : 1)).current;
+  useEffect(() => {
+    const target = chosen ? 1.25 : 1;
+    if (reduced) {
+      scale.setValue(target);
+      return;
+    }
+    const anim = Animated.timing(scale, {
+      toValue: target,
+      duration: 175,
+      useNativeDriver: Platform.OS !== 'web',
+    });
+    anim.start();
+    return () => anim.stop();
+  }, [chosen, reduced, scale]);
+  return (
+    <Animated.View pointerEvents="none" style={{ transform: [{ scale }] }}>
+      {children}
+    </Animated.View>
+  );
 }
 export function CityMap({
   language,
@@ -361,40 +392,42 @@ export function CityMap({
           zIndex: chosen ? 3 : highlight ? 2 : 1,
         }}
       >
-        <View
-          style={{
-            height: chosen ? 35 : 28,
-            width: chosen ? 35 : 28,
-            borderRadius: 24,
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor:
-              n === 0
-                ? '#103F3A'
-                : chosen
-                  ? '#A46437'
-                  : n >= 0
-                    ? '#14695D'
-                    : '#FFFCF0',
-            borderColor: highlight ? '#FFFCED' : '#646E5B',
-            borderWidth: highlight ? 2.5 : 1.6,
-            shadowColor: '#473E24',
-            shadowOpacity: 0.22,
-            shadowRadius: 3,
-            shadowOffset: { width: 0, height: 2 },
-            elevation: 2,
-          }}
-        >
-          <Text
+        <MarkerGlyph chosen={chosen} reduced={reduced}>
+          <View
             style={{
-              color: highlight ? 'white' : '#3C5C52',
-              fontSize: 15,
-              fontWeight: '800',
+              height: 28,
+              width: 28,
+              borderRadius: 24,
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor:
+                n === 0
+                  ? '#103F3A'
+                  : chosen
+                    ? '#A46437'
+                    : n >= 0
+                      ? '#14695D'
+                      : '#FFFCF0',
+              borderColor: highlight ? '#FFFCED' : '#646E5B',
+              borderWidth: highlight ? 2.5 : 1.6,
+              shadowColor: '#473E24',
+              shadowOpacity: 0.22,
+              shadowRadius: 3,
+              shadowOffset: { width: 0, height: 2 },
+              elevation: 2,
             }}
           >
-            {sign}
-          </Text>
-        </View>
+            <Text
+              style={{
+                color: highlight ? 'white' : '#3C5C52',
+                fontSize: 15,
+                fontWeight: '800',
+              }}
+            >
+              {sign}
+            </Text>
+          </View>
+        </MarkerGlyph>
       </Pressable>
     );
   };
