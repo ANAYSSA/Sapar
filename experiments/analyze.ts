@@ -1,5 +1,3 @@
-import assert from 'node:assert/strict';
-import { performance } from 'node:perf_hooks';
 import { solve } from '../src/domain';
 import { heuristic } from './heuristics';
 import { reference, replay, matchesOptimum, type Outcome } from './oracle';
@@ -8,6 +6,10 @@ import { makeScenarios } from './scenarios';
 export const modeNames = ['A', 'B', 'C'] as const;
 export type Mode = (typeof modeNames)[number];
 export const ids = (r: Outcome) => r.stops.map((s) => s.id);
+
+function ensure(condition: unknown, label = 'Schedule replay mismatch'): asserts condition {
+  if (!condition) throw new Error(label);
+}
 
 function measurements(run: () => Outcome) {
   // Exclude I/O, oracle, serialization and replay from every measurement.
@@ -34,22 +36,26 @@ export function analyze() {
       );
       if (actual.feasible) {
         const timed = replay(s.data, s.params, ids(actual));
-        assert.ok(timed, s.id + ' ' + mode + ': расписание нарушает условие');
-        assert.deepEqual(actual.stops, timed.stops);
-        assert.equal(actual.count, timed.count);
-        assert.equal(actual.end, timed.end);
-        assert.equal(actual.waiting, timed.waiting);
+        ensure(timed, s.id + ' ' + mode + ': расписание нарушает условие');
+        ensure(actual.stops.length === timed.stops.length && actual.stops.every((stop, index) => {
+          const t = timed.stops[index];
+          return stop.id === t.id && stop.arrival === t.arrival && stop.travel === t.travel && stop.wait === t.wait
+            && stop.start === t.start && stop.end === t.end && stop.isTicket === t.isTicket;
+        }));
+        ensure(actual.count === timed.count);
+        ensure(actual.end === timed.end);
+        ensure(actual.waiting === timed.waiting);
       } else {
-        assert.ok(actual.ticketIssue);
-        assert.equal(actual.stops.length, 0);
+        ensure(actual.ticketIssue);
+        ensure(actual.stops.length === 0);
       }
       const correct = actual.feasible === ref.feasible;
       const optimal = matchesOptimum(actual, ref);
       if (mode === 'C') {
-        assert.ok(correct && (!ref.feasible || optimal), s.id + ': расхождение с эталоном');
+        ensure(correct && (!ref.feasible || optimal), s.id + ': расхождение с эталоном');
         if (!ref.feasible) {
-          assert.equal(actual.ticketIssue?.arrival, oracle.earliestTicketArrival);
-          assert.equal(actual.ticketIssue?.late, ref.ticketIssue?.late);
+          ensure(actual.ticketIssue?.arrival === oracle.earliestTicketArrival);
+          ensure(actual.ticketIssue?.late === ref.ticketIssue?.late);
         }
       }
       return {

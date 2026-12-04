@@ -1,3 +1,4 @@
+import { matchesInterest, selectedThemes } from './interests';
 import type { Dataset, HistoryEntry, Params, Result, Stop, TicketIssue, Venue } from './types';
 import { formatTime, validateDataset, validateHistory, validateParams } from './validation';
 
@@ -92,7 +93,7 @@ export function solve(input: Dataset, request: Params, past: readonly HistoryEnt
     for (const venue of data.venues) {
       if (visited.has(venue.id)) continue;
       const isTicket = needsTicket && venue.id === ticketVenue.id;
-      if (!isTicket && venue.theme !== params.interest) continue;
+      if (!isTicket && !matchesInterest(params, venue.theme)) continue;
       const stop = schedule(data, venue, from, time, isTicket);
       if (isTicket && stop.arrival < earliest.arrival) {
         earliest = { from, depart: time, travel: stop.travel, arrival: stop.arrival };
@@ -117,7 +118,7 @@ export function solve(input: Dataset, request: Params, past: readonly HistoryEnt
     else if (included) reasons[v.id] = included.isTicket ? 'Обязательное посещение по билету.' : 'Подходит по интересу и входит в выбранный маршрут.';
     else if (ticketIssue && v.id === ticketVenue.id) reasons[v.id] = ticketIssue.reason;
     else if (!v.available) reasons[v.id] = `${v.id} исключена: площадка недоступна.`;
-    else if (v.theme !== params.interest) reasons[v.id] = `Другая тема — ${v.theme}. Выбран интерес «${params.interest}».`;
+    else if (!matchesInterest(params, v.theme)) reasons[v.id] = `Другая тема — ${v.theme}. Выбран интерес «${selectedThemes(params).join(', ')}».`;
     else if (possible.has(v.id)) reasons[v.id] = 'Допустима в другом расписании. Выбран маршрут с лучшим значением по числу визитов, времени выхода и порядку ID.';
     else {
       const next = schedule(data, v, finalPosition, best.end, false);

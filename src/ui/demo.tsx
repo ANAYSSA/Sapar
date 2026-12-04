@@ -1,12 +1,15 @@
+import { LocalizedText as Text, useLocale } from '../i18n';
 import { ru } from './ru';
 import React, { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { formatTime as ft } from '../domain';
 import { presets } from '../data';
 import { useWalk } from '../state/context';
 import { fresh, fromPreset } from '../state/model';
-import summary from '../../experiments/results/summary.json';
+import recorded from '../../experiments/results/summary.json';
+import { LabActions } from '../lab/actions';
+import type {Run} from '../lab/export';
 import { makeScenarios } from '../../experiments/scenarios';
 import {
   Btn,
@@ -34,7 +37,9 @@ const tabs = [
   ['experiment', ru.demo.experiment],
 ];
 function Experiment({ load }: { load: (id: string) => void }) {
-  const [id, setId] = useState(summary.rows[0]?.id ?? ''),
+  const [live,setLive] = useState<Run|null>(null);
+  const summary = live ? {...recorded, ...live, scenarioCount:live.inputs.length} : recorded;
+  const [id, setId] = useState(recorded.rows[0]?.id ?? ''),
     [mode, setMode] = useState('C');
   const [map, variant] = id.split(/-(?=base$|edge$|early$)/);
   const scenarios = summary.rows.filter((r) => r.mode === 'C'),
@@ -46,6 +51,7 @@ function Experiment({ load }: { load: (id: string) => void }) {
       left={
         <Card>
           <T kind="heading">{ru.experiment.title}</T>
+          <LabActions run={live} onRun={setLive}/>
           <T>
             Четыре карты, три независимых условия на каждой. Эталон проверяет
             все последовательности площадок.
@@ -67,6 +73,7 @@ function Experiment({ load }: { load: (id: string) => void }) {
               </Text>
               <View style={{ flex: 1 }}>
                 <T kind="label">{modes[m.mode]}</T>
+                <View style={{height:7,backgroundColor:c.soft,borderRadius:4,overflow:"hidden",marginVertical:5}}><View style={{width:`${100*m.optimal/Math.max(1,summary.feasibleCount)}%`,height:7,backgroundColor:c.green}}/></View>
                 <T kind="small">
                   Достижимость {m.reachabilityCorrect}/{summary.scenarioCount} ·
                   оптимальные расписания {m.optimal}/{summary.feasibleCount}
@@ -137,7 +144,7 @@ function Experiment({ load }: { load: (id: string) => void }) {
               </T>
             ) : (
               <T kind="small">
-                {row.reason}. Прибытие{' '}
+                {row.reason?.replace(/\.$/, '')}. Прибытие{' '}
                 {row.arrival !== null ? ft(row.arrival) : '—'} · опоздание{' '}
                 {row.late ?? '—'} мин.
               </T>
@@ -156,6 +163,7 @@ function Experiment({ load }: { load: (id: string) => void }) {
   );
 }
 export function Demo() {
+  const { t } = useLocale();
   const router = useRouter(),
     { section, venue } = useLocalSearchParams<{
       section?: string;
@@ -207,7 +215,7 @@ export function Demo() {
               <Pressable
                 key={p.id}
                 accessibilityRole="button"
-                accessibilityLabel={p.name}
+                accessibilityLabel={t(p.name)}
                 onPress={() => load(p.id)}
                 style={({ pressed }) => [
                   {

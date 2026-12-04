@@ -46,7 +46,7 @@ export function replay(data: Dataset, p: Params, ids: string[], requireTicket = 
       if (arrival > start || start < v.opensAt) return null;
       hasTicket = true;
     } else {
-      if (v.theme !== p.interest) return null;
+      if (![p.interest, ...(p.additionalInterests ?? [])].includes(v.theme)) return null;
       start = Math.max(v.opensAt, arrival);
       end = start + v.duration;
     }

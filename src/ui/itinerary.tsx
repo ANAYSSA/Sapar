@@ -1,6 +1,9 @@
+import { JourneyTools } from '../home/journey-tools';
+import { LocalizedText as Text, useLocale } from '../i18n';
+import { matchesInterest, selectedThemes } from '../domain/interests';
 import { ru } from './ru';
 import React, { useEffect, useState } from 'react';
-import { Keyboard, Pressable, Text, View } from 'react-native';
+import { Keyboard, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { formatTime as ft, parseTime, solve } from '../domain';
 import type { HistoryEntry, Stop, Result } from '../domain';
@@ -29,6 +32,7 @@ function Timeline({
   stops: (Stop | HistoryEntry)[];
   origin: string;
 }) {
+  const { t } = useLocale();
   const { w } = useWalk(),
     router = useRouter();
   return (
@@ -74,7 +78,7 @@ function Timeline({
               </View>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`Карточка ${name}`}
+                accessibilityLabel={t(`Карточка ${name}`)}
                 onPress={() =>
                   router.push({ pathname: '/venues', params: { id: stop.id } })
                 }
@@ -271,7 +275,7 @@ function NoStops() {
     router = useRouter();
   const remaining = w.data.venues.filter(
     (v) =>
-      v.theme === w.params.interest && !w.history.some((h) => h.id === v.id),
+      matchesInterest(w.params, v.theme) && !w.history.some((h) => h.id === v.id),
   );
   return (
     <View style={{ gap: 8 }}>
@@ -373,7 +377,7 @@ export function Itinerary({ walking = false }: { walking?: boolean }) {
         sub={
           walking
             ? `Позиция ${from}, ${ft(now)}. До исходного лимита ${ft(deadline)} осталось ${Math.max(0, deadline - now)} мин.`
-            : `Старт в ${ft(w.params.start)} · ${w.params.budget} мин · ${w.params.interest}`
+            : `Старт в ${ft(w.params.start)} · ${w.params.budget} мин · ${selectedThemes(w.params).join(', ')}`
         }
         compact={!wide}
         action={
@@ -453,6 +457,7 @@ export function Itinerary({ walking = false }: { walking?: boolean }) {
             {ticket}
             <Atlas data={w.data} result={result} history={w.history} />
             <Card>
+              <JourneyTools w={w} r={result}/><Rule />
               <T kind="heading" style={{ fontSize: 24 }}>
                 {ru.route.conditions}
               </T>

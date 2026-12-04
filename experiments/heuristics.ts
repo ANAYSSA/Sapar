@@ -7,7 +7,7 @@ export function heuristic(mode: Heuristic, data: Dataset, p: Params): Outcome {
   const deadline = p.start + p.budget;
   const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   const extras = data.venues
-    .filter((v) => v.available && v.theme === p.interest && (!p.ticket || v.id !== data.ticket.venueId))
+    .filter((v) => v.available && (v.theme === p.interest || p.additionalInterests?.includes(v.theme)) && (!p.ticket || v.id !== data.ticket.venueId))
     .sort(byId);
   const stops: Stop[] = [];
   const seen = new Set<string>();

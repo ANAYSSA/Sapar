@@ -1,10 +1,13 @@
 import { ru } from './ru';
+import { CityFeature } from '../home/feature';
+import { homeCopy } from '../home/copy';
+import { useLocale } from '../i18n';
 import React, { useEffect, useState } from 'react';
-import { Keyboard, Pressable, Switch, Text, View } from 'react-native';
+import { Keyboard, Switch, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useWalk } from '../state/context';
 import { applyParams, changes } from '../state/model';
-import { formatTime, parseTime, solve } from '../domain';
+import { formatTime, parseTime, selectedThemes, solve } from '../domain';
 import { Atlas } from './atlas';
 import {
   Btn,
@@ -18,22 +21,24 @@ import {
   styles as s,
 } from './atoms';
 import { Icon, themeIcon } from './icons';
-import { colors as c, serif } from './tokens';
+import { colors as c } from './tokens';
 import { Columns, Shell, useWide } from './shell';
 import { Preview } from './summary';
 
 export function Plan() {
+  const {language, t} = useLocale(), copy = homeCopy[language];
+  const [openQuarter,setOpenQuarter] = useState(0);
   const { w, result, save, draftError, setDraftError, notice } = useWalk(),
     router = useRouter(),
     wide = useWide();
   const [start, setStart] = useState('10:00'),
     [budget, setBudget] = useState('60'),
-    [interest, setInterest] = useState('музыка'),
+    [interests, setInterests] = useState<string[]>(['музыка']),
     [ticket, setTicket] = useState(false);
   useEffect(() => {
     setStart(formatTime(w.params.start));
     setBudget(String(w.params.budget));
-    setInterest(w.params.interest);
+    setInterests(selectedThemes(w.params));
     setTicket(w.params.ticket);
   }, [w]);
   function submit() {
@@ -48,14 +53,15 @@ export function Plan() {
       const next = applyParams(w, {
           start: parsedStart,
           budget: Number(budget),
-          interest,
+          interest: interests[0],
+          ...(interests.length > 1 ? {additionalInterests: interests.slice(1)} : {}),
           ticket,
         }),
         updated = solve(next.data, next.params, next.history);
       const changed =
         parsedStart !== w.params.start ||
         Number(budget) !== w.params.budget ||
-        interest !== w.params.interest ||
+        interests.join('|') !== selectedThemes(w.params).join('|') ||
         ticket !== w.params.ticket;
       const msg =
         changed && !ticket && !w.params.ticket ? changes(result, updated) : '';
@@ -79,7 +85,7 @@ export function Plan() {
   const form = (
     <Card style={{ borderTopWidth: 3, borderTopColor: c.green }}>
       <View style={[s.row, { justifyContent: 'space-between' }]}>
-        <T kind="heading">{ru.plan.fields}</T>
+        <View style={{flexShrink:1,gap:3}}><T kind="heading">{copy.plan}</T><T kind="small">{copy.origin}</T></View>
         <View
           style={{
             width: 42,
@@ -110,6 +116,7 @@ export function Plan() {
           editable={!w.active}
         />
       </View>
+      <T kind="small">{copy.budget}</T>
       {!w.active && (
         <View style={s.wrap}>
           {[40, 60, 90, 95].map((v) => (
@@ -130,14 +137,15 @@ export function Plan() {
       )}
       <View style={{ gap: 8 }}>
         <T kind="label">{ru.plan.interest}</T>
+        <T kind="small">{copy.multi}</T>
         <View style={s.wrap}>
           {Array.from(new Set(w.data.venues.map((v) => v.theme))).map((i) => (
             <Chip
               key={i}
               text={i.charAt(0).toUpperCase() + i.slice(1)}
               icon={themeIcon(i)}
-              selected={i === interest}
-              onPress={() => setInterest(i)}
+              selected={interests.includes(i)}
+              onPress={() => setInterests(current => current.includes(i) ? (current.length > 1 ? current.filter(x => x !== i) : current) : [...current, i])}
             />
           ))}
         </View>
@@ -155,7 +163,7 @@ export function Plan() {
           </T>
         </View>
         <Switch
-          accessibilityLabel={ru.plan.ticket}
+          accessibilityLabel={t(ru.plan.ticket)}
           disabled={w.active}
           value={ticket}
           onValueChange={setTicket}
@@ -172,58 +180,7 @@ export function Plan() {
       )}
     </Card>
   );
-  const guide = (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={ru.route.guide}
-      onPress={() => router.push('/guide')}
-      style={({ pressed }) => ({
-        paddingHorizontal: 20,
-        paddingVertical: 15,
-        borderRadius: 15,
-        backgroundColor: pressed ? c.green : c.canopy,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 13,
-      })}
-    >
-      <View
-        style={{
-          width: 42,
-          height: 42,
-          borderRadius: 12,
-          borderWidth: 1,
-          borderColor: '#6B9882',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <Icon name="guide" color={c.gold} size={23} />
-      </View>
-      <View style={{ flex: 1, gap: 2 }}>
-        <Text
-          style={{
-            fontFamily: serif,
-            fontSize: 24,
-            lineHeight: 29,
-            color: c.headerInk,
-          }}
-        >
-          {ru.route.guide}
-        </Text>
-        <Text style={{ fontSize: 14, color: c.headerMuted }}>
-          {ru.demo.guideNote}
-        </Text>
-      </View>
-      <Icon name="arrow" color={c.gold} />
-    </Pressable>
-  );
-  const map = (
-    <>
-      <Atlas data={w.data} result={result} history={w.history} />
-      <Preview w={w} r={result} />
-    </>
-  );
+  const preview = <View style={{flexDirection:wide?'row':'column',flexWrap:'wrap',gap:10,alignItems:wide?'center':'stretch',justifyContent:'space-between'}}><Preview w={w} r={result}/><Btn icon="venues" kind="secondary" onPress={()=>setOpenQuarter(n=>n+1)}>{copy.district}</Btn></View>;
   return (
     <Shell
       action={
@@ -233,49 +190,13 @@ export function Plan() {
         </View>
       }
     >
-      <PageTitle
-        title={ru.plan.title}
-        sub={ru.plan.intro}
-        compact={!wide}
-        action={
-          wide ? (
-            <Btn
-              kind="secondary"
-              icon="play"
-              onPress={() => router.push('/late-demo')}
-            >
-              {ru.route.demo}
-            </Btn>
-          ) : undefined
-        }
-      />
       {!!notice && <Notice>{notice}</Notice>}
       {wide ? (
-        <Columns
-          ratio={1.63}
-          left={map}
-          right={
-            <>
-              {form}
-              {guide}
-            </>
-          }
-        />
-      ) : (
-        <>
-          <Atlas data={w.data} result={result} history={w.history} />
-          {form}
-          {guide}
-          <Btn
-            kind="secondary"
-            icon="play"
-            onPress={() => router.push('/late-demo')}
-          >
-            {ru.route.demo}
-          </Btn>
-          <Preview w={w} r={result} />
-        </>
-      )}
+        <Columns ratio={1.59} left={<><CityFeature/>{preview}</>} right={form}/>
+      ) : <><CityFeature/>{form}{preview}</>}
+      <PageTitle title={copy.model} sub={copy.planIntro} compact={!wide}
+        action={<Btn kind="secondary" icon="play" onPress={()=>router.push('/late-demo')}>{copy.demo}</Btn>}/>
+      <Atlas data={w.data} result={result} history={w.history} openRequest={openQuarter}/>
     </Shell>
   );
 }

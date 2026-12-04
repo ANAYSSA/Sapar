@@ -1,5 +1,6 @@
+import { LocalizedText as Text } from '../i18n';
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 import type { Venue } from '../domain';
 import { serif } from './tokens';

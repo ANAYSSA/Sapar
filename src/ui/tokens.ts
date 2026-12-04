@@ -4,22 +4,22 @@ import brand from '../brand/config.json';
 export const colors = {
   green: brand.accent,
   paper: brand.background,
-  ink: '#173A32',
-  muted: '#526C61',
-  panel: '#FFFDF7',
-  border: '#D8D6C4',
-  mint: '#E3EFE1',
-  soft: '#F2EEDD',
+  ink: '#122C2C',
+  muted: '#4B635F',
+  panel: '#FFFFFF',
+  border: '#CAD6D0',
+  mint: '#E0EEE8',
+  soft: '#F0F1E7',
   brass: '#835625',
   amber: '#F5E6C4',
   error: '#842D28',
   errorBg: '#FCEAE0',
-  canopy: '#073F38',
-  headerInk: '#FFF6DC',
+  canopy: '#103C39',
+  headerInk: '#FBFAEF',
   headerMuted: '#CFDED0',
-  gold: '#D3B17A',
+  gold: '#F1C276',
 };
-export const frame = { maximum: 1760, tablet: 840 };
+export const frame = { maximum: 1680, tablet: 840 };
 export const serif = Platform.select({
   ios: 'Georgia',
   android: 'serif',

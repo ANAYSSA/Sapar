@@ -26,6 +26,7 @@ export interface Params {
   start: number;
   budget: number;
   interest: string;
+  additionalInterests?: string[];
   ticket: boolean;
 }
 

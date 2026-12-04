@@ -1,5 +1,6 @@
-import React, { useCallback, useMemo, useState } from 'react';
-import { Modal, PanResponder, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { LocalizedText as Text, useLocale } from '../i18n';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Modal, PanResponder, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import type { Dataset, Result, HistoryEntry } from '../domain/types';
@@ -8,6 +9,7 @@ import { Scene } from './quarter/Scene';
 import { serif } from './tokens';
 
 interface AtlasProps {
+  openRequest?: number;
   data: Dataset;
   result: Result;
   history: HistoryEntry[];
@@ -16,10 +18,11 @@ const ink = '#183F35',
   paper = '#FFF8E9',
   border = '#D6C9AF';
 function Control({ text, label, action }: { text: string; label?: string; action: () => void }) {
+  const { t } = useLocale();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label ?? text}
+      accessibilityLabel={t(label ?? text)}
       onPress={action}
       style={({ pressed }) => ({
         minHeight: 44,
@@ -34,12 +37,14 @@ function Control({ text, label, action }: { text: string; label?: string; action
     </Pressable>
   );
 }
-export function Atlas({ data, result, history }: AtlasProps) {
+export function Atlas({ data, result, history, openRequest = 0 }: AtlasProps) {
+  const { t } = useLocale();
   const router = useRouter(),
     window = useWindowDimensions();
   const [width, setWidth] = useState(400),
     [step, setStep] = useState(0),
     [expanded, setExpanded] = useState(false);
+  useEffect(() => { if (openRequest) setExpanded(true); }, [openRequest]);
   const rotate = useCallback((delta: number) => setStep((n) => (n + delta + 12) % 12), []);
   // Commit a single explicit camera change after the drag. No inertia or auto-orbit;
   // all interactions have the same motion-free equivalent on keyboard and screen readers.
@@ -182,7 +187,7 @@ export function Atlas({ data, result, history }: AtlasProps) {
                 <Pressable
                   key={v.id}
                   accessibilityRole="button"
-                  accessibilityLabel={'Открыть карточку ' + v.name}
+                  accessibilityLabel={t('Открыть карточку ' + v.name)}
                   onPress={() => open(v.id)}
                   style={({ pressed }) => ({
                     minHeight: 46,

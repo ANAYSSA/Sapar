@@ -1,5 +1,7 @@
+import { useDemoGuideWalk } from '../guide/provider';
+import { LocalizedText as Text } from '../i18n';
 import React, { useMemo, useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { formatTime as time, solve } from '../domain';
 import { finishVisit, fromPreset } from '../state/model';
@@ -16,6 +18,7 @@ export function LateDemo() {
   // Demo events stay inside this screen. The guest's persisted walk is never modified.
   const [initial] = useState(() => fromPreset('ticket-95'));
   const [walk, setWalk] = useState(initial);
+  useDemoGuideWalk(walk);
   const original = useMemo(
     () => solve(initial.data, initial.params),
     [initial],

@@ -1,11 +1,10 @@
 import { box, chamfer, face, frustum, model, rectangle, ring, slab, turned } from './mesh';
-import type { Model, V3, XZ } from './mesh';
+import type { Model, V3 } from './mesh';
 export type Style = 'dome' | 'courtyard' | 'archive' | 'pyramid';
 const ivory = '#F7E5BA',
   stone = '#E3C89B',
   bronze = '#BD8A47',
   gold = '#E9BA66',
-  glass = '#498486',
   darkGlass = '#265552',
   tile = '#287F79';
 const v = (x: number, y: number, z: number): V3 => [x, y, z];

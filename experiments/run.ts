@@ -84,7 +84,7 @@ json('summary.json', {
   feasibleCount,
   modes,
   counterexample,
-  rows: rows.map(({ stops, expectedIssue, ...rest }) => rest),
+  rows: rows.map(({ stops: _stops, expectedIssue: _expectedIssue, ...rest }) => rest),
 });
 const header = [
   'scenario_id',
@@ -142,7 +142,7 @@ const csv = [header, ...cells]
 writeFileSync(join(resultDir, 'actual.csv'), csv + '\n');
 
 const lines = [
-  '# Сравнение трёх планировщиков Mura',
+  '# Сравнение трёх планировщиков SAPAR',
   '',
   'Четыре учебных квартала, 12 билетных сценариев, 36 расчётов. Эталон допускает сеанс в ' +
     feasibleCount +

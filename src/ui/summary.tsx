@@ -1,7 +1,8 @@
+import { LocalizedText as Text } from '../i18n';
 import { ru } from './ru';
 import React from 'react';
-import { Text, View, useWindowDimensions } from 'react-native';
-import { formatTime } from '../domain';
+import { View, useWindowDimensions } from 'react-native';
+import { formatTime, matchesInterest } from '../domain';
 import type { Walk } from '../state/model';
 import type { Result } from '../domain/types';
 import { Icon, type IconName } from './icons';
@@ -14,7 +15,7 @@ export function MetricStrip({ w, r }: { w: Walk; r: Result }) {
   const done = w.history.filter(
     (h) =>
       !h.isTicket &&
-      w.data.venues.find((v) => v.id === h.id)?.theme === w.params.interest,
+      matchesInterest(w.params, w.data.venues.find((v) => v.id === h.id)?.theme),
   ).length;
   const values: [string, string, IconName][] = [
     [

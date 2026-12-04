@@ -48,7 +48,13 @@ export function validateParams(raw: unknown): Params {
   const start = integer(p.start, 'Старт', 0, 1439);
   const budget = integer(p.budget, 'Бюджет', 1);
   if (start + budget > 1440) throw new Error('Бюджет: прогулка должна закончиться до конца выбранного дня.');
-  return { start, budget, interest: nonempty(p.interest, 'Интерес'), ticket: flag(p.ticket, 'Билет') };
+  const interest = nonempty(p.interest, 'Интерес');
+  const more = p.additionalInterests;
+  if (more !== undefined && (!Array.isArray(more) || !more.every(v => typeof v === 'string' && v.trim()))) {
+    throw new Error('Интерес: укажите текст.');
+  }
+  const additional = [...new Set((more ?? []) as string[])].filter(v => v !== interest);
+  return { start, budget, interest, ...(additional.length ? {additionalInterests:additional} : {}), ticket: flag(p.ticket, 'Билет') };
 }
 
 export function validateDataset(raw: unknown): Dataset {

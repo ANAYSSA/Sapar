@@ -1,4 +1,5 @@
-import { ru } from './ru';
+import { LanguageSelector, useLocale } from '../i18n';
+import { homeCopy } from '../home/copy';
 import React from 'react';
 import {
   ActivityIndicator,
@@ -14,18 +15,19 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePathname, useRouter } from 'expo-router';
 import { useWalk } from '../state/context';
-import { brand, colors as c, frame, serif } from './tokens';
+import { brand, colors as c, frame } from './tokens';
 import { Icon } from './icons';
 import { Notice } from './atoms';
 
-const nav = [
-  { name: ru.nav.plan, path: '/', icon: 'plan' },
-  { name: ru.nav.route, path: '/route', icon: 'route' },
-  { name: ru.nav.venues, path: '/venues', icon: 'venues' },
-  { name: ru.nav.guide, path: '/guide', icon: 'guide' },
-  { name: ru.nav.demo, path: '/demo', icon: 'data' },
-] as const;
 function Nav({ large }: { large: boolean }) {
+  const { language } = useLocale(), copy = homeCopy[language];
+  const nav = [
+    {name:({ru:'План',kk:'Жоспар',en:'Plan'} as const)[language],path:'/',icon:'plan'},
+    {name:copy.mapTab,path:'/city',icon:'pin'},
+    {name:copy.route,path:'/route',icon:'route'},
+    {name:copy.venues,path:'/venues',icon:'venues'},
+    {name:copy.lab,path:'/demo',icon:'data'}
+  ] as const;
   const pathname = usePathname(),
     router = useRouter();
   return (
@@ -43,13 +45,7 @@ function Nav({ large }: { large: boolean }) {
           pathname === item.path ||
           (item.path === '/route' && pathname === '/walk') ||
           (item.path === '/demo' && pathname === '/late-demo');
-        const fg = large
-          ? active
-            ? c.canopy
-            : c.headerInk
-          : active
-            ? c.green
-            : c.muted;
+        const fg = active ? c.green : c.muted;
         return (
           <Pressable
             key={item.path}
@@ -66,14 +62,14 @@ function Nav({ large }: { large: boolean }) {
               paddingHorizontal: large ? 15 : 0,
               minHeight: large ? 45 : 55,
               borderRadius: large ? 25 : 6,
-              backgroundColor: large && active ? c.paper : 'transparent',
+              backgroundColor: large && active ? c.mint : 'transparent',
               opacity: pressed ? 0.72 : 1,
             })}
           >
             <Icon name={item.icon} size={large ? 18 : 20} color={fg} />
             <Text
               style={{
-                fontSize: large ? 16 : 11,
+                fontSize: large ? 16 : 10,
                 color: fg,
                 fontWeight: active ? '700' : '500',
               }}
@@ -93,12 +89,12 @@ export function Shell({
   children: React.ReactNode;
   action?: React.ReactNode;
 }) {
+  const {language} = useLocale(), copy = homeCopy[language];
   const { width } = useWindowDimensions(),
     { ready, storageError } = useWalk(),
     router = useRouter();
   // Export and hydration share the compact header until local state is ready.
-  const large = ready && width >= frame.tablet,
-    showCity = ready && width >= 1130;
+  const large = ready && width >= frame.tablet;
   const inset = large ? (width >= 1600 ? 58 : width >= 1180 ? 42 : 24) : 16;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }}>
@@ -110,9 +106,9 @@ export function Shell({
       >
         <View
           style={{
-            backgroundColor: c.canopy,
-            borderBottomWidth: 2,
-            borderBottomColor: c.gold,
+            backgroundColor: c.panel,
+            borderBottomWidth: 1,
+            borderBottomColor: c.border,
           }}
         >
           <View
@@ -130,7 +126,7 @@ export function Shell({
           >
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Mura, план прогулки"
+              accessibilityLabel={copy.home}
               onPress={() => router.navigate('/')}
               style={{
                 flexDirection: 'row',
@@ -139,50 +135,30 @@ export function Shell({
               }}
             >
               <Image
-                source={require('../../assets/brand/mura-icon.png')}
+                source={require('../../assets/sapar/icon.png')}
                 style={{
                   width: large ? 48 : 36,
                   height: large ? 48 : 36,
                   borderRadius: large ? 12 : 9,
-                  borderWidth: 1,
-                  borderColor: '#659483',
+
                 }}
               />
               <View>
                 <Text
                   style={{
-                    fontFamily: serif,
-                    color: c.headerInk,
-                    fontSize: large ? 37 : 26,
-                    letterSpacing: -1.1,
+                    fontWeight: '800',
+                    color: c.canopy,
+                    fontSize: large ? 32 : 23,
+                    letterSpacing: 1.2,
                     lineHeight: large ? 39 : 27,
                   }}
                 >
                   {brand.name}
                 </Text>
-                <Text
-                  style={{ fontSize: large ? 13 : 10, color: c.headerMuted }}
-                >
-                  {brand.subtitle}
-                </Text>
               </View>
             </Pressable>
             {large && <Nav large />}
-            {(showCity || !large) && (
-              <View
-                style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}
-              >
-                <Icon name="pin" size={large ? 17 : 14} color={c.gold} />
-                <Text style={{ color: c.headerInk, fontSize: large ? 16 : 13 }}>
-                  {ru.nav.city}
-                </Text>
-                {showCity && (
-                  <Text style={{ color: c.headerMuted, fontSize: 13 }}>
-                    UTC+5
-                  </Text>
-                )}
-              </View>
-            )}
+            <LanguageSelector compact={!large}/>
           </View>
         </View>
         {ready ? (
@@ -191,7 +167,7 @@ export function Shell({
             keyboardDismissMode="interactive"
             contentContainerStyle={{
               alignItems: 'center',
-              paddingBottom: large ? 44 : 20,
+              paddingBottom: large ? 95 : 24,
             }}
           >
             <View
@@ -229,7 +205,7 @@ export function Shell({
                 {action}
               </View>
             )}
-            <Nav large={false} />
+            <View style={{paddingRight:62}}><Nav large={false}/></View>
           </View>
         )}
       </KeyboardAvoidingView>

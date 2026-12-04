@@ -1,9 +1,10 @@
+import { LocalizedText as Text, useLocale } from '../../i18n';
 import React, { useMemo } from 'react';
-import { View, Text, Pressable } from 'react-native';
+import { View, Pressable } from 'react-native';
 import Svg, { Defs, G, LinearGradient, Line, Path, Rect, Stop } from 'react-native-svg';
 import type { Dataset, HistoryEntry, Result } from '../../domain/types';
 import { camera, chamfer, meshPaths, pathFrom, ring } from './mesh';
-import type { Camera, Model, UV, V3, XZ } from './mesh';
+import type { Camera, Model, UV, XZ } from './mesh';
 import { construct, entry, layout, waypoints } from './site';
 import type { Lot } from './site';
 
@@ -42,6 +43,7 @@ function arrange(
   result: Result,
   history: HistoryEntry[],
   ticketId: string,
+  t: (value: string) => string,
 ): Marker[] {
   const names = width >= 640 && lots.length <= 5,
     labelFont = width >= 1200 ? 18 : width >= 820 ? 14 : 12,
@@ -67,7 +69,7 @@ function arrange(
               ? 'plan'
               : 'idle';
     const mark = state === 'miss' || state === 'past' || state === 'off' ? 13 : 0;
-    const w = names ? Math.min(263, Math.max(66, l.name.length * labelFont * 0.59 + 38 + mark)) : 28 + mark;
+    const w = names ? Math.min(263, Math.max(66, t(l.name).length * labelFont * 0.59 + 38 + mark)) : 28 + mark;
     let best = { x: 0, y: 0 },
       cost = Infinity;
     for (const [dx, dy] of [
@@ -195,7 +197,8 @@ export function Scene({ data, result, history, angle, width, height, open }: Sce
   const current = history.length ? history[history.length - 1].id : 'S';
   if (result.ticketIssue && current !== data.ticket.venueId)
     travel.push(routeLine(c, addresses.get(current)!, addresses.get(data.ticket.venueId)!, 'miss', 'ticket'));
-  const marks = arrange(lots, c, width, height, result, history, data.ticket.venueId);
+  const { t } = useLocale();
+  const marks = arrange(lots, c, width, height, result, history, data.ticket.venueId, t);
   const now = addresses.get(current)!;
   const footprint = chamfer(0, 0, 204, 125, 12);
   return (
@@ -272,7 +275,7 @@ export function Scene({ data, result, history, angle, width, height, open }: Sce
             key={m.id}
             disabled={m.id === 'S'}
             accessibilityRole={m.id === 'S' ? 'text' : 'button'}
-            accessibilityLabel={`${m.id === 'S' ? 'Старт' : 'Открыть площадку ' + m.id + ' ' + data.venues.find((v) => v.id === m.id)?.name}. ${description}`}
+            accessibilityLabel={t(`${m.id === 'S' ? 'Старт' : 'Открыть площадку ' + m.id + ' ' + data.venues.find((v) => v.id === m.id)?.name}. ${description}`)}
             hitSlop={m.name ? 4 : 7}
             onPress={() => open(m.id)}
             style={({ pressed }) => ({

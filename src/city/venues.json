@@ -1,0 +1,121 @@
+[
+  {
+    "id": "bayterek",
+    "category": "architecture",
+    "lat": 51.128314,
+    "lon": 71.430519,
+    "name": {
+      "ru": "Байтерек",
+      "kk": "Бәйтерек",
+      "en": "Baiterek"
+    },
+    "description": {
+      "ru": "Монумент на бульваре Нуржол. Золотой шар виден с центральной пешеходной оси.",
+      "kk": "Нұржол бульварындағы монумент. Алтын шар жаяу жүргіншілер аллеясынан көрінеді.",
+      "en": "The golden sphere of this monument overlooks the pedestrian axis of Nurzhol Boulevard."
+    },
+    "sourceUrl": "https://visitastana.kz/en/map/"
+  },
+  {
+    "id": "opera",
+    "category": "music",
+    "lat": 51.13546,
+    "lon": 71.410661,
+    "name": {
+      "ru": "Астана Опера",
+      "kk": "Астана Опера",
+      "en": "Astana Opera"
+    },
+    "description": {
+      "ru": "Государственный театр оперы и балета. Для спектакля проверьте афишу театра.",
+      "kk": "Мемлекеттік опера және балет театры. Қойылым кестесін театрдың афишасынан қараңыз.",
+      "en": "The state opera and ballet theatre. Check the theatre programme when planning a performance."
+    },
+    "sourceUrl": "https://astanaopera.kz/en"
+  },
+  {
+    "id": "gallery",
+    "category": "museum",
+    "lat": 51.126625,
+    "lon": 71.418694,
+    "name": {
+      "ru": "Kulanshi Art Space",
+      "kk": "Kulanshi Art Space",
+      "en": "Kulanshi Art Space"
+    },
+    "description": {
+      "ru": "Галерея на улице Достык. Уточните текущую выставку перед визитом.",
+      "kk": "Достық көшесіндегі галерея. Барар алдында көрме бағдарламасын нақтылаңыз.",
+      "en": "An exhibition space on Dostyk Street. Check the current exhibition before visiting."
+    },
+    "sourceUrl": "https://visitastana.kz/en/map/"
+  },
+  {
+    "id": "concert",
+    "category": "music",
+    "lat": 51.122778,
+    "lon": 71.441667,
+    "name": {
+      "ru": "ЦКЗ «Казахстан»",
+      "kk": "«Қазақстан» ОКЗ",
+      "en": "Kazakhstan Concert Hall"
+    },
+    "description": {
+      "ru": "Концертный зал с выразительной синей оболочкой рядом с Ак Ордой.",
+      "kk": "Ақорданың жанындағы көк қаптамалы концерт залы.",
+      "en": "A concert hall with a distinctive blue exterior near Ak Orda."
+    },
+    "sourceUrl": "https://www.wikidata.org/wiki/Q573362"
+  },
+  {
+    "id": "peace",
+    "category": "architecture",
+    "lat": 51.123131,
+    "lon": 71.463496,
+    "name": {
+      "ru": "Дворец мира и согласия",
+      "kk": "Бейбітшілік және келісім сарайы",
+      "en": "Palace of Peace"
+    },
+    "description": {
+      "ru": "Пирамида на правом берегу Есиля. Внутри проходят культурные и общественные мероприятия.",
+      "kk": "Есілдің оң жағалауындағы пирамида. Сарайда мәдени және қоғамдық іс-шаралар өтеді.",
+      "en": "A pyramid on the right bank of the Esil River that hosts public and cultural events."
+    },
+    "sourceUrl": "https://visitastana.kz/en/map/"
+  },
+  {
+    "id": "national",
+    "category": "museum",
+    "lat": 51.118105,
+    "lon": 71.469506,
+    "name": {
+      "ru": "Национальный музей",
+      "kk": "Ұлттық музей",
+      "en": "National Museum"
+    },
+    "description": {
+      "ru": "Экспозиции об истории и культуре Казахстана на площади Независимости.",
+      "kk": "Тәуелсіздік алаңындағы Қазақстан тарихы мен мәдениетіне арналған экспозициялар.",
+      "en": "Collections on the history and culture of Kazakhstan on Independence Square."
+    },
+    "sourceUrl": "https://visitastana.kz/en/map/"
+  },
+  {
+    "id": "independence",
+    "category": "architecture",
+    "lat": 51.120626,
+    "lon": 71.47212,
+    "name": {
+      "ru": "Дворец Независимости",
+      "kk": "Тәуелсіздік сарайы",
+      "en": "Independence Palace"
+    },
+    "description": {
+      "ru": "Дворец на проспекте Тауелсиздик рядом с Национальным музеем.",
+      "kk": "Тәуелсіздік даңғылындағы сарай, Ұлттық музейдің жанында.",
+      "en": "A palace on Tauelsizdik Avenue next to the National Museum."
+    },
+    "sourceUrl": "https://visitastana.kz/en/map/"
+  }
+]

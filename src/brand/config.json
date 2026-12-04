@@ -1,14 +1,14 @@
 {
-  "name": "Mura",
-  "subtitle": "Культура по пути",
-  "description": "Культурный маршрут по учебному кварталу Казахстана с учётом расписания и билета.",
-  "accent": "#0B5D56",
-  "background": "#FFF7E9",
+  "name": "SAPAR",
+  "subtitle": "Культурный путеводитель",
+  "description": "Карта культурных мест Астаны, маршруты по расписанию и персональный ИИ-гид.",
+  "accent": "#086357",
+  "background": "#F7F7F1",
   "assets": {
-    "icon": "./assets/brand/mura-icon.png",
-    "foreground": "./assets/brand/adaptive-foreground.png",
-    "adaptiveBackground": "./assets/brand/adaptive-background.png",
-    "splash": "./assets/brand/splash.png",
-    "favicon": "./assets/brand/favicon.png"
+    "icon": "./assets/sapar/icon.png",
+    "foreground": "./assets/sapar/foreground.png",
+    "adaptiveBackground": "./assets/sapar/background.png",
+    "splash": "./assets/sapar/splash.png",
+    "favicon": "./assets/sapar/favicon.png"
   }
 }

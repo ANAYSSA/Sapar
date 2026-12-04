@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { ru } from './ru';
 import React, { useEffect, useState } from 'react';
 import { Keyboard, Switch, View } from 'react-native';
@@ -26,6 +27,7 @@ function minutes(input: string, field: string) {
   return Number(input);
 }
 export function Editor({ initialId }: { initialId?: string }) {
+  const { t } = useLocale();
   const { w, result, save } = useWalk();
   const [group, setGroup] = useState<string>(ru.nav.venues),
     [id, setId] = useState(initialId ?? w.data.venues[0].id),
@@ -152,7 +154,7 @@ export function Editor({ initialId }: { initialId?: string }) {
           <View style={[s.row, { justifyContent: 'space-between' }]}>
             <T>{available ? 'Площадка доступна' : ru.venues.unavailable}</T>
             <Switch
-              accessibilityLabel={ru.demo.availability}
+              accessibilityLabel={t(ru.demo.availability)}
               value={available}
               onValueChange={setAvailable}
               trackColor={{ false: '#91A097', true: c.green }}

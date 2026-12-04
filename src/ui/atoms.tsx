@@ -1,7 +1,7 @@
+import { LocalizedText as Text, useLocale } from '../i18n';
 import React, { PropsWithChildren } from 'react';
 import {
   Pressable,
-  Text,
   TextInput,
   View,
   StyleSheet,
@@ -86,6 +86,7 @@ export function Btn({
   label?: string;
   style?: ViewStyle;
 }) {
+  const { t } = useLocale();
   const primary = kind === 'primary';
   const fg = primary ? c.panel : c.green;
   return (
@@ -93,7 +94,7 @@ export function Btn({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={
-        label ?? (typeof children === 'string' ? children : undefined)
+        label ? t(label) : typeof children === 'string' ? t(children) : undefined
       }
       disabled={disabled}
       accessibilityState={{ disabled }}
@@ -139,11 +140,12 @@ export function Chip({
   icon?: IconName;
   label?: string;
 }) {
+  const { t } = useLocale();
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={label ?? text}
+      accessibilityLabel={t(label ?? text)}
       accessibilityState={{ selected }}
       style={({ pressed }) => [
         {
@@ -181,13 +183,15 @@ export function Field({
   style,
   ...props
 }: TextInputProps & { title: string }) {
+  const { t } = useLocale();
   const [focused, setFocus] = React.useState(false);
   return (
     <View style={{ gap: 7, flexGrow: 1, flexBasis: 110, minWidth: 90 }}>
       <T kind="label">{title}</T>
       <TextInput
         {...props}
-        accessibilityLabel={props.accessibilityLabel ?? title}
+        placeholder={props.placeholder ? t(props.placeholder) : undefined}
+        accessibilityLabel={t(props.accessibilityLabel ?? title)}
         autoCapitalize="none"
         autoCorrect={false}
         placeholderTextColor={c.muted}

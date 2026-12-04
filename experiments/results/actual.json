@@ -30,7 +30,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": false,
-    "runtimeMs": 0.002625,
+    "runtimeMs": 0.002708,
     "stops": [
       {
         "id": "A",
@@ -92,7 +92,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": false,
-    "runtimeMs": 0.002125,
+    "runtimeMs": 0.002167,
     "stops": [
       {
         "id": "A",
@@ -155,7 +155,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": true,
-    "runtimeMs": 0.01575,
+    "runtimeMs": 0.017667,
     "stops": [
       {
         "id": "B",
@@ -225,7 +225,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": true,
-    "runtimeMs": 0.00175,
+    "runtimeMs": 0.001709,
     "stops": [
       {
         "id": "A",
@@ -286,7 +286,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": true,
-    "runtimeMs": 0.002,
+    "runtimeMs": 0.002209,
     "stops": [
       {
         "id": "A",
@@ -347,7 +347,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": true,
-    "runtimeMs": 0.007625,
+    "runtimeMs": 0.008292,
     "stops": [
       {
         "id": "A",
@@ -530,7 +530,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": true,
-    "runtimeMs": 0.00625,
+    "runtimeMs": 0.008,
     "stops": [
       {
         "id": "A",
@@ -668,7 +668,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": false,
-    "runtimeMs": 0.001958,
+    "runtimeMs": 0.002167,
     "stops": [
       {
         "id": "C",
@@ -751,7 +751,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": true,
-    "runtimeMs": 0.014709,
+    "runtimeMs": 0.016333,
     "stops": [
       {
         "id": "B",
@@ -906,7 +906,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": false,
-    "runtimeMs": 0.001709,
+    "runtimeMs": 0.001792,
     "stops": [
       {
         "id": "C",
@@ -980,7 +980,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": true,
-    "runtimeMs": 0.012333,
+    "runtimeMs": 0.01475,
     "stops": [
       {
         "id": "B",
@@ -1060,7 +1060,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": false,
-    "runtimeMs": 0.00125,
+    "runtimeMs": 0.001292,
     "stops": [
       {
         "id": "B",
@@ -1123,7 +1123,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": false,
-    "runtimeMs": 0.00175,
+    "runtimeMs": 0.002166,
     "stops": [
       {
         "id": "C",
@@ -1195,7 +1195,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": true,
-    "runtimeMs": 0.013625,
+    "runtimeMs": 0.015125,
     "stops": [
       {
         "id": "B",
@@ -1262,7 +1262,7 @@
     "reason": "прямой переход на сеанс даёт опоздание",
     "reachabilityCorrect": false,
     "optimal": false,
-    "runtimeMs": 0.000833,
+    "runtimeMs": 0.000834,
     "stops": []
   },
   {
@@ -1292,7 +1292,7 @@
     "reason": "прямой переход на сеанс даёт опоздание",
     "reachabilityCorrect": false,
     "optimal": false,
-    "runtimeMs": 0.000875,
+    "runtimeMs": 0.000917,
     "stops": []
   },
   {
@@ -1327,7 +1327,7 @@
     "reason": null,
     "reachabilityCorrect": true,
     "optimal": true,
-    "runtimeMs": 0.006666,
+    "runtimeMs": 0.0075,
     "stops": [
       {
         "id": "A",
@@ -1393,7 +1393,7 @@
     "reason": "прямой переход на сеанс даёт опоздание",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.000875,
+    "runtimeMs": 0.000834,
     "stops": []
   },
   {
@@ -1451,7 +1451,7 @@
     "reason": "B → T: выход 10:18 + 3 мин = 10:21. Сеанс в 10:20, опоздание на 1 мин.",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.006709,
+    "runtimeMs": 0.007208,
     "stops": []
   },
   {
@@ -1480,7 +1480,7 @@
     "reason": "прямой переход на сеанс даёт опоздание",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.000792,
+    "runtimeMs": 0.000833,
     "stops": []
   },
   {
@@ -1509,7 +1509,7 @@
     "reason": "прямой переход на сеанс даёт опоздание",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.000833,
+    "runtimeMs": 0.001041,
     "stops": []
   },
   {
@@ -1538,7 +1538,7 @@
     "reason": "B → T: выход 10:13 + 3 мин = 10:16. Сеанс в 10:15, опоздание на 1 мин.",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.005042,
+    "runtimeMs": 0.006166,
     "stops": []
   },
   {
@@ -1596,7 +1596,7 @@
     "reason": "прямой переход на сеанс даёт опоздание",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.000834,
+    "runtimeMs": 0.000875,
     "stops": []
   },
   {
@@ -1625,7 +1625,7 @@
     "reason": "S → T: выход 10:00 + 24 мин = 10:24. Сеанс в 10:20, опоздание на 4 мин.",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.006042,
+    "runtimeMs": 0.007125,
     "stops": []
   },
   {
@@ -1654,7 +1654,7 @@
     "reason": "прямой переход на сеанс даёт опоздание",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.000834,
+    "runtimeMs": 0.000875,
     "stops": []
   },
   {
@@ -1683,7 +1683,7 @@
     "reason": "прямой переход на сеанс даёт опоздание",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.000875,
+    "runtimeMs": 0.000958,
     "stops": []
   },
   {
@@ -1712,7 +1712,7 @@
     "reason": "A → T: выход 10:17 + 10 мин = 10:27. Сеанс в 10:20, опоздание на 7 мин.",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.006083,
+    "runtimeMs": 0.006958,
     "stops": []
   },
   {
@@ -1770,7 +1770,7 @@
     "reason": "прямой переход на сеанс даёт опоздание",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.000875,
+    "runtimeMs": 0.000833,
     "stops": []
   },
   {
@@ -1799,7 +1799,7 @@
     "reason": "S → T: выход 10:00 + 24 мин = 10:24. Сеанс в 10:15, опоздание на 9 мин.",
     "reachabilityCorrect": true,
     "optimal": null,
-    "runtimeMs": 0.005291,
+    "runtimeMs": 0.005792,
     "stops": []
   }
 ]
