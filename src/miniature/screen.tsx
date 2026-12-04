@@ -69,6 +69,7 @@ const copy = {
     caseNote: 'Вымышленный квартал из задания хакатона: площадки A–D, их часы и расстояния условны. Это не реальные места Астаны.',
     caseOpen: 'Открыть учебный кейс полностью',
     model: 'Высоты зданий условные; контуры — OpenStreetMap.',
+    heights: 'Высоты зданий стилизованы и не соответствуют реальным. Достоверны контуры, улицы и положение мест.',
     choose: 'Выберите место на модели или в поиске.',
     noResults: 'Ничего не найдено',
     outside: 'вне модели',
@@ -115,6 +116,7 @@ const copy = {
     caseNote: 'Хакатон тапсырмасындағы ойдан шығарылған квартал: A–D алаңдары, олардың уақыты мен қашықтығы шартты. Бұл Астананың нақты орындары емес.',
     caseOpen: 'Оқу кейсін толық ашу',
     model: 'Ғимарат биіктігі шартты; контурлар — OpenStreetMap.',
+    heights: 'Ғимарат биіктігі стильдендірілген, нақты биіктік емес. Контурлар, көшелер және орындардың орны нақты.',
     choose: 'Үлгіден немесе іздеуден орын таңдаңыз.',
     noResults: 'Ештеңе табылмады',
     outside: 'үлгіден тыс',
@@ -161,6 +163,7 @@ const copy = {
     caseNote: 'The hackathon brief’s fictional quarter: venues A–D, their hours and distances are made up. These are not real places in Astana.',
     caseOpen: 'Open the full training case',
     model: 'Building heights are stylised; outlines from OpenStreetMap.',
+    heights: 'Building heights are stylised, not real. Outlines, streets and place positions are real.',
     choose: 'Pick a place on the model or in search.',
     noResults: 'Nothing found',
     outside: 'off the model',
@@ -785,6 +788,7 @@ export default function Quarter() {
           {t.title}
         </Text>
         <Text style={{ fontSize: 15.5, lineHeight: 23, color: '#3E534F', maxWidth: 760 }}>{t.lead}</Text>
+        <Text style={{ fontSize: 13.5, lineHeight: 19, color: '#6A4A12', fontWeight: '600', maxWidth: 760 }}>⚠ {t.heights}</Text>
       </View>
       <View accessibilityRole="tablist" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         {(['left', 'right', 'case'] as const).map((d) => (
