@@ -4,7 +4,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useLocale } from '../i18n';
 import { RealWorkspace } from '../city/real-workspace';
 import { CaseWorkspace } from '../ui/plan';
-import { Shell, useWide } from '../ui/shell';
+import { useWide } from '../ui/shell';
 import { Icon } from '../ui/icons';
 import { Btn } from '../ui/atoms';
 import { colors as c } from '../ui/tokens';
@@ -92,9 +92,6 @@ export function Workspace() {
   return active === 'case' ? (
     <CaseWorkspace tabs={tabs} />
   ) : (
-    <Shell>
-      {tabs}
-      <RealWorkspace />
-    </Shell>
+    <RealWorkspace tabs={tabs} />
   );
 }

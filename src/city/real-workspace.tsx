@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  BackHandler,
   Keyboard,
   KeyboardAvoidingView,
   Linking,
@@ -9,9 +10,12 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
   useWindowDimensions,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Shell } from '../ui/shell';
 import { useLocale } from '../i18n';
 import { useRouter } from 'expo-router';
 import {
@@ -74,7 +78,82 @@ function formOf(input: RealInput) {
     sessionDate: input.session?.date ?? input.date,
   };
 }
-export function RealWorkspace() {
+type SettingsLayerProps = React.PropsWithChildren<{
+  title: string;
+  closeLabel: string;
+  onClose: () => void;
+}>;
+
+function SettingsLayer({ title, closeLabel, onClose, children }: SettingsLayerProps) {
+  const android = Platform.OS === 'android';
+  const safe = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
+  const [imeTop, setImeTop] = useState<number | null>(null);
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const offset = useRef(0);
+
+  useEffect(() => {
+    if (!android) return;
+    const show = Keyboard.addListener('keyboardDidShow', (e) => setImeTop(e.endCoordinates.screenY));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setImeTop(null));
+    const back = BackHandler.addEventListener('hardwareBackPress', () => {
+      onClose();
+      return true;
+    });
+    return () => { show.remove(); hide.remove(); back.remove(); };
+  }, [android, onClose]);
+
+  function revealInput() {
+    if (!android || imeTop === null) return;
+    // Window coordinates also work when Android resizes the Activity for IME.
+    TextInput.State.currentlyFocusedInput()?.measureInWindow((_x, y, _w, h) => {
+      const overlap = y + h + 12 - imeTop;
+      if (overlap > 0) scroll.current?.scrollTo({ y: offset.current + overlap, animated: false });
+    });
+  }
+
+  const content = (
+    <>
+      <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} />
+      <View accessibilityViewIsModal style={ui.sheet}>
+        <View style={ui.disclosure}>
+          <Text style={ui.name}>{title}</Text>
+          <Btn kind="quiet" onPress={onClose}>{closeLabel}</Btn>
+        </View>
+        <ScrollView
+          ref={scroll}
+          onLayout={android ? revealInput : undefined}
+          onScroll={android ? (e) => { offset.current = e.nativeEvent.contentOffset.y; } : undefined}
+          scrollEventThrottle={16}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{ padding: 17, paddingBottom: 35, gap: 12 }}
+        >{children}</ScrollView>
+      </View>
+    </>
+  );
+
+  if (android) {
+    // An Android Dialog owns a second Window whose IME may cover its content.
+    // Keep the sheet inside the Activity and cap it at the actual keyboard top.
+    const bottom = Math.min(height - safe.bottom, imeTop ?? height);
+    return (
+      <View style={[StyleSheet.absoluteFill, { zIndex: 15, backgroundColor: 'rgba(9,34,30,.42)' }]}>
+        <View style={{ position: 'absolute', left: 0, right: 0, top: safe.top, height: Math.max(1, bottom - safe.top), justifyContent: 'flex-end' }}>
+          {content}
+        </View>
+      </View>
+    );
+  }
+  return (
+    <Modal visible transparent animationType="none" onRequestClose={onClose}>
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={ui.modal}>
+        {content}
+      </KeyboardAvoidingView>
+    </Modal>
+  );
+}
+
+export function RealWorkspace({ tabs }: { tabs: React.ReactNode }) {
   const router = useRouter();
   const { language } = useLocale(),
     { w, tag, reason, sale } = realCopy(language),
@@ -94,6 +173,10 @@ export function RealWorkspace() {
     [originQuery, setOriginQuery] = useState(''),
     [error, setError] = useState(''),
     [focus, setFocus] = useState<{ id: string; n: number } | null>(null);
+  const closeSheet = React.useCallback(() => {
+    Keyboard.dismiss();
+    setSheet(false);
+  }, []);
   const hydrated = useRef(false);
   useEffect(() => {
     if (state.ready && !hydrated.current) {
@@ -552,8 +635,10 @@ export function RealWorkspace() {
       {tab === 'plan' ? params : schedule}
     </View>
   );
-  return (
-    <View style={{ gap: 16 }}>
+  const page = (
+    <Shell>
+      {tabs}
+      <View style={{ gap: 16 }}>
       <View
         style={{
           flexDirection: 'row',
@@ -763,46 +848,22 @@ export function RealWorkspace() {
       <Btn kind="quiet" onPress={() => router.push('/explore')}>
         {w('flexible')}
       </Btn>
-      {!wide && (
-        <Modal
-          visible={sheet}
-          transparent
-          animationType="none"
-          onRequestClose={() => setSheet(false)}
-        >
-          <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-            style={ui.modal}
-          >
-            <Pressable
-              style={StyleSheet.absoluteFill}
-              accessibilityRole="button"
-              accessibilityLabel={w('close')}
-              onPress={() => setSheet(false)}
-            />
-            <View accessibilityViewIsModal style={ui.sheet}>
-              <View style={ui.disclosure}>
-                <Text style={ui.name}>{w('title')}</Text>
-                <Btn kind="quiet" onPress={() => setSheet(false)}>
-                  {w('close')}
-                </Btn>
-              </View>
-              <ScrollView
-                keyboardShouldPersistTaps="handled"
-                contentContainerStyle={{
-                  padding: 17,
-                  paddingBottom: 35,
-                  gap: 12,
-                }}
-              >
-                {pane}
-              </ScrollView>
-            </View>
-          </KeyboardAvoidingView>
-        </Modal>
-      )}
-    </View>
+      </View>
+    </Shell>
   );
+  const showSheet = !wide && sheet;
+  const layer = showSheet && (
+    <SettingsLayer title={w('title')} closeLabel={w('close')} onClose={closeSheet}>{pane}</SettingsLayer>
+  );
+  if (Platform.OS === 'android') {
+    return (
+      <View style={{ flex: 1 }}>
+        <View style={{ flex: 1 }} importantForAccessibility={showSheet ? 'no-hide-descendants' : 'auto'}>{page}</View>
+        {layer}
+      </View>
+    );
+  }
+  return <>{page}{layer}</>;
 }
 const ui = StyleSheet.create({
   name: { fontSize: 26, lineHeight: 32, fontFamily: serif, color: c.ink },
