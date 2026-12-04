@@ -1,6 +1,7 @@
 import { useLocale } from '../i18n';
+import { workspaceCopy } from '../home/workspace-copy';
 import { ru } from './ru';
-import React, { useEffect, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { Keyboard, Switch, View } from 'react-native';
 import {
   formatTime as ft,
@@ -26,10 +27,19 @@ function minutes(input: string, field: string) {
     throw Error(`${field} — введите целое число минут.`);
   return Number(input);
 }
-export function Editor({ initialId }: { initialId?: string }) {
-  const { t } = useLocale();
+export function Editor({
+  initialId,
+  initialGroup,
+}: {
+  initialId?: string;
+  initialGroup?: 'travel';
+}) {
+  const { t, language } = useLocale(),
+    l = workspaceCopy[language];
   const { w, result, save } = useWalk();
-  const [group, setGroup] = useState<string>(ru.nav.venues),
+  const [group, setGroup] = useState<string>(
+      initialGroup === 'travel' ? ru.demo.travel : ru.nav.venues,
+    ),
     [id, setId] = useState(initialId ?? w.data.venues[0].id),
     [from, setFrom] = useState('S'),
     [to, setTo] = useState(w.data.venues[0].id);
@@ -37,27 +47,41 @@ export function Editor({ initialId }: { initialId?: string }) {
     [closes, setCloses] = useState(''),
     [duration, setDuration] = useState(''),
     [available, setAvailable] = useState(true),
-    [travel, setTravel] = useState(''),
+    [travelEdit, setTravelEdit] = useState<{from:string;to:string;original:number;value:string}|null>(null),
+    [sessionVenue, setSessionVenue] = useState(w.data.ticket.venueId),
     [begin, setBegin] = useState(''),
     [end, setEnd] = useState(''),
     [error, setError] = useState('');
   const v = w.data.venues.find((a) => a.id === id) ?? w.data.venues[0];
-  useEffect(() => {
+  useLayoutEffect(() => {
     setOpens(ft(v.opensAt));
     setCloses(ft(v.closesAt));
     setDuration(String(v.duration));
     setAvailable(v.available);
     setError('');
   }, [v]);
-  useEffect(() => {
-    setTravel(String(w.data.travel[from]?.[to] ?? ''));
-    setError('');
-  }, [w.data, from, to]);
-  useEffect(() => {
+  const originalTravel=w.data.travel[from]?.[to];
+  const travel=travelEdit?.from===from && travelEdit?.to===to && travelEdit.original===originalTravel
+    ? travelEdit.value : String(originalTravel??'');
+  useLayoutEffect(() => {setError('');},[from,to]);
+  useLayoutEffect(() => {
+    setSessionVenue(w.data.ticket.venueId);
     setBegin(ft(w.data.ticket.start));
     setEnd(ft(w.data.ticket.end));
     setError('');
   }, [w.data.ticket]);
+  const ticketDone = w.history.some((h) => h.isTicket);
+  const dirty =
+    group === ru.nav.venues
+      ? opens !== ft(v.opensAt) ||
+        closes !== ft(v.closesAt) ||
+        duration !== String(v.duration) ||
+        available !== v.available
+      : group === ru.demo.travel
+        ? travel !== String(w.data.travel[from]?.[to] ?? '')
+        : sessionVenue !== w.data.ticket.venueId ||
+          begin !== ft(w.data.ticket.start) ||
+          end !== ft(w.data.ticket.end);
   function apply() {
     try {
       let d: Dataset;
@@ -90,6 +114,7 @@ export function Editor({ initialId }: { initialId?: string }) {
           ...w.data,
           ticket: {
             ...w.data.ticket,
+            venueId: sessionVenue,
             start: clock(begin, ru.demo.sessionStart),
             end: clock(end, ru.demo.sessionEnd),
           },
@@ -164,7 +189,7 @@ export function Editor({ initialId }: { initialId?: string }) {
         </>
       ) : group === ru.demo.travel ? (
         <>
-          <T kind="small">{ru.demo.singleDirection}</T>
+          <T kind="small">{l.caseTag + ' · ' + t(ru.demo.singleDirection)}</T>
           <T kind="label">{ru.demo.from}</T>
           <View style={s.wrap}>
             {origins
@@ -199,35 +224,46 @@ export function Editor({ initialId }: { initialId?: string }) {
             title={`Переход ${from} → ${to}, мин`}
             value={travel}
             keyboardType="number-pad"
-            onChangeText={setTravel}
+            onChangeText={value=>setTravelEdit({from,to,original:originalTravel,value})}
           />
         </>
       ) : (
         <>
-          <T kind="label">
-            Сеанс в {w.data.ticket.venueId} ·{' '}
-            {w.data.venues.find((v) => v.id === w.data.ticket.venueId)?.name}
-          </T>
+          <T kind="label">{l.venue}</T>
+          {ticketDone ? (
+            <T>{sessionVenue}</T>
+          ) : (
+            <View style={s.wrap}>
+              {w.data.venues.map((v) => (
+                <Chip
+                  key={v.id}
+                  text={v.id}
+                  label={l.venue + ' ' + v.id}
+                  selected={sessionVenue === v.id}
+                  onPress={() => setSessionVenue(v.id)}
+                />
+              ))}
+            </View>
+          )}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             <Field
               title={ru.demo.sessionStart}
               value={begin}
+              editable={!ticketDone}
               onChangeText={setBegin}
             />
             <Field
               title={ru.demo.sessionEnd}
               value={end}
+              editable={!ticketDone}
               onChangeText={setEnd}
             />
           </View>
         </>
       )}
-      {!!error && (
-        <Notice error>
-          {error} Новые условия ещё не применены. Сохранён предыдущий расчёт.
-        </Notice>
-      )}
-      <Btn icon="check" onPress={apply}>
+      {!!error && <Notice error>{t(error) + ' ' + l.valid}</Notice>}
+      {dirty && !error && <T kind="small">{l.dirty}</T>}
+      <Btn icon="check" onPress={apply} disabled={!dirty}>
         {ru.demo.apply}
       </Btn>
     </Card>

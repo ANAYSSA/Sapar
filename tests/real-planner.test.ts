@@ -407,3 +407,103 @@ test('подтверждённый последний вход Alem.ai и нов
     assert.equal(t.minutes, Math.ceil(saved.meters / 75));
   }
 });
+
+test('малый городской поиск совпадает с отдельным перебором последовательностей при перерывах и обязательном сеансе', () => {
+  const rooms = [
+    place('A', { typical_visit_minutes: 17, lng: 71.434 }),
+    place('B', {
+      typical_visit_minutes: 12,
+      lat: 51.132,
+      hours: {
+        week: everyDay([
+          [600, 630],
+          [654, 700],
+        ]),
+      },
+    }),
+    place('C', {
+      typical_visit_minutes: 11,
+      lat: 51.135,
+      hours: { week: everyDay([[625, 700]]), lastAdmission: 689 },
+    }),
+    place('D', { typical_visit_minutes: 13, lng: 71.437 }),
+    place('T', { access_type: 'ticketed_session', hours: null }),
+  ];
+  // Enumerate first. Replay time from the input rather than asking the solver
+  // for a transition, a valid stop, or a comparison between two candidates.
+  function* orders(
+    left: RealVenue[],
+    order: RealVenue[] = [],
+  ): Generator<RealVenue[]> {
+    yield order;
+    for (const v of left)
+      yield* orders(
+        left.filter((x) => x !== v),
+        [...order, v],
+      );
+  }
+  for (const start of [595, 600, 605])
+    for (const budget of [48, 62, 92]) {
+      const session = { venueId: 'T', start: 635, end: 651 },
+        p = { ...input, start, budget, session };
+      let best: { ids: string; count: number; end: number } | undefined;
+      for (const order of orders(rooms)) {
+        if (!order.some((v) => v.id === 'T')) continue;
+        let from: RealPoint = p.origin,
+          time = p.start,
+          valid = true;
+        for (const v of order) {
+          const arrival = time + estimateTravel(from, v).minutes;
+          if (v.id === 'T') {
+            if (arrival > session.start) {
+              valid = false;
+              break;
+            }
+            time = session.end;
+          } else {
+            const ends = (v.hours!.week[4] ?? [])
+              .map(([open, close]) => ({
+                end: Math.max(arrival, open) + v.typical_visit_minutes,
+                close,
+              }))
+              .filter(
+                (x) =>
+                  x.end <= x.close && x.end <= (v.hours!.lastAdmission ?? 1440),
+              );
+            if (!ends.length) {
+              valid = false;
+              break;
+            }
+            time = Math.min(...ends.map((x) => x.end));
+          }
+          if (time > p.start + p.budget) {
+            valid = false;
+            break;
+          }
+          from = v;
+        }
+        const ids = order.map((v) => v.id).join(''),
+          count = order.length - 1;
+        if (
+          valid &&
+          (!best ||
+            count > best.count ||
+            (count === best.count &&
+              (time < best.end || (time === best.end && ids < best.ids))))
+        )
+          best = { ids, count, end: time };
+      }
+      const actual = planReal(rooms, p);
+      assert.equal(actual.strategy, 'exact');
+      assert.deepEqual(
+        actual.feasible
+          ? {
+              ids: actual.stops.map((s) => s.id).join(''),
+              count: actual.count,
+              end: actual.end,
+            }
+          : undefined,
+        best,
+      );
+    }
+});

@@ -10,14 +10,31 @@ import {
 } from 'react-native';
 import Svg, { Path, Text as SvgText, Polyline } from 'react-native-svg';
 import basemap from './basemap.json';
+import region from './region.json';
 import { useReducedMotion } from '../ui/motion';
 import { cityCopy } from './copy';
-import { leg, places, project, venue, type Language } from './model';
+import { leg, places, project, type Names, type Language } from './model';
 
 type Camera = { x: number; y: number; width: number };
-const points = Object.fromEntries(
-  places.map((v) => [v.id, project(v.lat, v.lon)]),
-);
+export type MapPlace = {
+  id: string;
+  name: Names;
+  lat: number;
+  lon: number;
+  category: string;
+};
+type Points = Record<string, [number, number]>;
+function geographicLine(from: string, to: string, points: Points) {
+  return leg(from, to)?.geometry ?? [points[from], points[to]];
+}
+function unproject(x: number, y: number) {
+  const lon = ((x / 256 + 11441) / 16384) * 360 - 180;
+  const lat =
+    (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y / 256 + 5474)) / 16384))) *
+      180) /
+    Math.PI;
+  return { lat, lng: lon };
+}
 const labels = [
   [390, 305, 15, 'Сарайшык', 'Сарайшық', 'Saraishyq'],
   [408, 463, 13, 'Достык', 'Достық', 'Dostyk'],
@@ -37,6 +54,11 @@ const Geography = memo(function Geography({
 }) {
   return (
     <>
+      <Path d={region.green} fill="#D1DBBD" fillRule="evenodd" />
+      <Path d={region.water} fill="#A4CDCC" />
+      <Path d={region.streets} fill="none" stroke="#F7F4E9" strokeWidth={2} />
+      <Path d={region.roads} fill="none" stroke="#CFBFA3" strokeWidth={5} />
+      <Path d={region.roads} fill="none" stroke="#FEF6DD" strokeWidth={3} />
       <Path d={basemap.green} fill="#CFDAB7" fillRule="evenodd" />
       <Path d={basemap.water} fill="#A4CDCC" />
       <Path d={basemap.paths} fill="none" stroke="#D4CBB5" strokeWidth={0.75} />
@@ -114,13 +136,16 @@ function button(label: string, content: string, action: () => void) {
   );
 }
 function fit(
+  points: Points,
   ids: readonly string[],
   aspect: number,
   includePaths = false,
 ): Camera {
   const coords: number[][] = ids.map((id) => points[id]);
   if (includePaths)
-    ids.slice(1).forEach((id, i) => coords.push(...leg(ids[i], id).geometry));
+    ids
+      .slice(1)
+      .forEach((id, i) => coords.push(...geographicLine(ids[i], id, points)));
   const l = Math.min(...coords.map((p) => p[0])),
     r = Math.max(...coords.map((p) => p[0]));
   const t = Math.min(...coords.map((p) => p[1])),
@@ -129,7 +154,7 @@ function fit(
     x: (l + r) / 2,
     y: (t + b) / 2,
     width: Math.min(
-      1550,
+      13000,
       Math.max(230, (r - l) * 1.2 + 62, ((b - t) * 1.48 + 83) * aspect),
     ),
   };
@@ -172,7 +197,13 @@ export function CityMap({
   visitedIds,
   onSelect,
   focus,
+  mapPlaces = places,
+  onMapPoint,
+  pickLabel,
 }: {
+  mapPlaces?: readonly MapPlace[];
+  onMapPoint?: (point: { lat: number; lng: number }) => void;
+  pickLabel?: string;
   language: Language;
   selected: string;
   stopIds: string[];
@@ -185,6 +216,15 @@ export function CityMap({
     [size, setSize] = useState({ w: 800, h: 495 }),
     aspect = size.w / size.h;
   const reduced = useReducedMotion();
+  const points: Points = useMemo(
+    () =>
+      Object.fromEntries(mapPlaces.map((v) => [v.id, project(v.lat, v.lon)])),
+    [mapPlaces],
+  );
+  const venueByID = useMemo(
+    () => new Map(mapPlaces.map((v) => [v.id, v])),
+    [mapPlaces],
+  );
   const signature = stopIds.join('/');
   const previousRoute = useRef(signature);
   const [draw, setDraw] = useState(1);
@@ -204,25 +244,56 @@ export function CityMap({
     }, 32);
     return () => clearInterval(tick);
   }, [signature, reduced]);
-  const allIds = useMemo(() => places.map((v) => v.id), []);
-  const [camera, setCamera] = useState<Camera>(() => fit(allIds, aspect));
+  const allIds = useMemo(() => mapPlaces.map((v) => v.id), [mapPlaces]);
+  const initialExtent =
+    mapPlaces === places || stopIds.length < 2 ? allIds : stopIds;
+  const [camera, setCamera] = useState<Camera>(() =>
+    fit(
+      points,
+      initialExtent,
+      aspect,
+      mapPlaces !== places && stopIds.length > 1,
+    ),
+  );
   const fittedSequence = useRef(signature);
   useEffect(() => {
     if (fittedSequence.current === signature) return;
     fittedSequence.current = signature;
-    setCamera(fit(stopIds, aspect, true));
-  }, [signature, stopIds, aspect]);
+    setCamera(fit(points, stopIds, aspect, true));
+  }, [signature, stopIds, aspect, points]);
   const surface = useRef<React.ComponentRef<typeof View>>(null);
   const prev = useRef(camera);
   const latest = useRef(camera);
   latest.current = camera;
-  useEffect(() => setCamera(fit(allIds, aspect)), [aspect, allIds]);
+  const extentRef = useRef(initialExtent);
+  extentRef.current = initialExtent;
+  useEffect(
+    () => setCamera(fit(points, extentRef.current, aspect)),
+    [aspect, points],
+  );
   useEffect(() => {
-    if (focus) {
-      const [x, y] = points[focus.id];
+    if (!focus || !points[focus.id]) return;
+    const [x, y] = points[focus.id];
+    if (reduced) {
       setCamera((v) => ({ ...v, x, y }));
+      return;
     }
-  }, [focus]);
+    const start = latest.current,
+      clock = performance.now();
+    let animation = 0;
+    const move = (now: number) => {
+      const f = Math.min(1, (now - clock) / 215),
+        mix = 1 - (1 - f) ** 3;
+      setCamera({
+        ...start,
+        x: start.x + (x - start.x) * mix,
+        y: start.y + (y - start.y) * mix,
+      });
+      if (f < 1) animation = requestAnimationFrame(move);
+    };
+    animation = requestAnimationFrame(move);
+    return () => cancelAnimationFrame(animation);
+  }, [focus, points, reduced]);
   const pan = useMemo(
     () =>
       PanResponder.create({
@@ -236,8 +307,8 @@ export function CityMap({
             unit = orig.width / size.w;
           setCamera({
             ...orig,
-            x: Math.max(0, Math.min(1280, orig.x - g.dx * unit)),
-            y: Math.max(0, Math.min(1024, orig.y - g.dy * unit)),
+            x: Math.max(-7200, Math.min(7200, orig.x - g.dx * unit)),
+            y: Math.max(-7200, Math.min(7200, orig.y - g.dy * unit)),
           });
         },
       }),
@@ -265,8 +336,8 @@ export function CityMap({
       const factor = drag.cam.width / size.w;
       setCamera({
         ...drag.cam,
-        x: Math.max(0, Math.min(1280, drag.cam.x - dx * factor)),
-        y: Math.max(0, Math.min(1024, drag.cam.y - dy * factor)),
+        x: Math.max(-7200, Math.min(7200, drag.cam.x - dx * factor)),
+        y: Math.max(-7200, Math.min(7200, drag.cam.y - dy * factor)),
       });
     }
     function up() {
@@ -285,8 +356,8 @@ export function CityMap({
       e.preventDefault();
       setCamera((v) => ({
         ...v,
-        x: Math.max(0, Math.min(1280, v.x + delta[0] * v.width * 0.12)),
-        y: Math.max(0, Math.min(1024, v.y + delta[1] * v.width * 0.12)),
+        x: Math.max(-7200, Math.min(7200, v.x + delta[0] * v.width * 0.12)),
+        y: Math.max(-7200, Math.min(7200, v.y + delta[1] * v.width * 0.12)),
       }));
     }
     el.addEventListener('pointerdown', down);
@@ -309,7 +380,7 @@ export function CityMap({
   const zoom = (factor: number) =>
     setCamera((v) => ({
       ...v,
-      width: Math.max(125, Math.min(1600, v.width * factor)),
+      width: Math.max(125, Math.min(13000, v.width * factor)),
     }));
   const markerIds = allIds.filter(
     (id) => visibleIds.includes(id) || stopIds.includes(id) || id === selected,
@@ -359,7 +430,7 @@ export function CityMap({
   const marker = (id: string) => {
     if (!pins[id]) return null;
     const [x, y] = pins[id];
-    const v = venue(id)!,
+    const v = venueByID.get(id)!,
       n = stopIds.indexOf(id),
       chosen = id === selected,
       highlight = n >= 0 || chosen;
@@ -466,7 +537,8 @@ export function CityMap({
           >
             <Geography language={language} />
             {stopIds.slice(1).map((id, i) => {
-              const g = leg(stopIds[i], id).geometry;
+              const streetPath = leg(stopIds[i], id);
+              const g = geographicLine(stopIds[i], id, points);
               const part = Math.max(
                 0,
                 Math.min(1, draw * (stopIds.length - 1) - i),
@@ -496,6 +568,9 @@ export function CityMap({
                     points={coords}
                     fill="none"
                     stroke={visitedIds.includes(id) ? '#738775' : '#14675D'}
+                    strokeDasharray={
+                      streetPath ? undefined : [6 * unit, 5 * unit]
+                    }
                     strokeWidth={3.5 * unit}
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -537,7 +612,7 @@ export function CityMap({
             .map((id) => {
               if (!pins[id]) return null;
               const [x, y] = pins[id];
-              const label = venue(id)!.name[language];
+              const label = venueByID.get(id)!.name[language];
               if (x < 30 || x > size.w - 30 || y < 50 || y > size.h - 47)
                 return null;
               return (
@@ -571,6 +646,39 @@ export function CityMap({
             })}
           {markerIds.map(marker)}
         </View>
+        {onMapPoint && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={pickLabel}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              zIndex: 4,
+              backgroundColor: 'rgba(8,99,87,0.06)',
+            }}
+            onPress={(e) => {
+              let x = e.nativeEvent.locationX,
+                y = e.nativeEvent.locationY;
+              if (Platform.OS === 'web' && surface.current) {
+                const rect = (
+                  surface.current as unknown as HTMLElement
+                ).getBoundingClientRect();
+                const event = e.nativeEvent as unknown as MouseEvent;
+                x =
+                  event.detail === 0
+                    ? rect.width / 2
+                    : event.clientX - rect.left;
+                y =
+                  event.detail === 0
+                    ? rect.height / 2
+                    : event.clientY - rect.top;
+              }
+              if (Number.isFinite(x) && Number.isFinite(y)) {
+                onMapPoint(unproject(left + x * unit, top + y * unit));
+              }
+            }}
+          />
+        )}
         <View
           pointerEvents="none"
           style={{
@@ -612,7 +720,9 @@ export function CityMap({
         >
           {button(C.plus, '+', () => zoom(0.65))}
           {button(C.minus, '−', () => zoom(1 / 0.65))}
-          {button(C.fit, C.fitShort, () => setCamera(fit(allIds, aspect)))}
+          {button(C.fit, C.fitShort, () =>
+            setCamera(fit(points, allIds, aspect)),
+          )}
         </View>
         <View
           pointerEvents="none"
@@ -651,7 +761,7 @@ export function CityMap({
           }}
         >
           {button(C.fitRoute, C.fitRoute, () =>
-            setCamera(fit(stopIds, aspect, true)),
+            setCamera(fit(points, stopIds, aspect, true)),
           )}
         </View>
       </View>

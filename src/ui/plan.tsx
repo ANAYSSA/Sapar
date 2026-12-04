@@ -1,207 +1,487 @@
-import { ru } from './ru';
-import { CityFeature } from '../home/feature';
-import { homeCopy } from '../home/copy';
-import { useLocale } from '../i18n';
-import React, { useEffect, useState } from 'react';
-import { Keyboard, Switch, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { useWalk } from '../state/context';
-import { applyParams, changes } from '../state/model';
-import { formatTime, parseTime, selectedThemes, solve } from '../domain';
-import { Atlas } from './atlas';
+import React, { useEffect, useState, type ReactNode } from 'react';
 import {
-  Btn,
-  Card,
-  Chip,
-  Field,
-  Notice,
-  PageTitle,
-  Rule,
-  T,
-  styles as s,
-} from './atoms';
+  Keyboard,
+  Pressable,
+  ScrollView,
+  Switch,
+  Text,
+  View,
+  useWindowDimensions,
+} from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { formatTime, solve, selectedThemes, matchesInterest } from '../domain';
+import { useWalk } from '../state/context';
+import { changes } from '../state/model';
+import { applyWalkDraft, draftOf, type WalkDraft } from '../state/plan-draft';
+import { useLocale } from '../i18n';
+import { workspaceCopy } from '../home/workspace-copy';
+import { Atlas } from './atlas';
+import { Reveal } from './motion';
+import { Btn, Card, Chip, Field, Notice, Rule, T, styles as s } from './atoms';
+import { Editor } from './editor';
+import { TicketPanel, Timeline } from './itinerary';
+import { MetricStrip, Preview } from './summary';
+import { Shell, Columns, useWide } from './shell';
 import { Icon, themeIcon } from './icons';
-import { colors as c } from './tokens';
-import { Columns, Shell, useWide } from './shell';
-import { Preview } from './summary';
+import { ru } from './ru';
+import { colors as c, serif } from './tokens';
 
-export function Plan() {
-  const {language, t} = useLocale(), copy = homeCopy[language];
-  const [openQuarter,setOpenQuarter] = useState(0);
-  const { w, result, save, draftError, setDraftError, notice } = useWalk(),
-    router = useRouter(),
-    wide = useWide();
-  const [start, setStart] = useState('10:00'),
-    [budget, setBudget] = useState('60'),
-    [interests, setInterests] = useState<string[]>(['музыка']),
-    [ticket, setTicket] = useState(false);
+export function CaseWorkspace({ tabs }: { tabs: ReactNode }) {
+  const { language, t } = useLocale(),
+    l = workspaceCopy[language];
+  const { w, result, save, draftError, setDraftError, notice } = useWalk();
+  const router = useRouter(),
+    { view } = useLocalSearchParams<{ view?: string }>();
+  const pane =
+    view === 'result'
+      ? 'result'
+      : view === 'conditions'
+        ? 'conditions'
+        : 'plan';
+  const show = (view: 'plan' | 'result' | 'conditions') =>
+    router.setParams({ mode: 'case', view });
+  const wide = useWide(),
+    { height } = useWindowDimensions();
+  const [draft, setDraft] = useState(() => draftOf(w));
+  const [expanded, setExpanded] = useState(false),
+    [keyboard, setKeyboard] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => setDraft(draftOf(w)), [w]);
   useEffect(() => {
-    setStart(formatTime(w.params.start));
-    setBudget(String(w.params.budget));
-    setInterests(selectedThemes(w.params));
-    setTicket(w.params.ticket);
-  }, [w]);
-  const [calculating,setCalculating] = useState(false);
-  function submit() {
-    if(calculating)return;
-    setCalculating(true);
-    requestAnimationFrame(() => {
-    try {
-      let parsedStart;
-      try {
-        parsedStart = parseTime(start.trim());
-      } catch {
-        throw Error(ru.plan.invalidStart);
-      }
-      if (!/^\d+$/.test(budget.trim())) throw Error(ru.plan.invalidBudget);
-      const next = applyParams(w, {
-          start: parsedStart,
-          budget: Number(budget),
-          interest: interests[0],
-          ...(interests.length > 1 ? {additionalInterests: interests.slice(1)} : {}),
-          ticket,
-        }),
-        updated = solve(next.data, next.params, next.history);
-      const changed =
-        parsedStart !== w.params.start ||
-        Number(budget) !== w.params.budget ||
-        interests.join('|') !== selectedThemes(w.params).join('|') ||
-        ticket !== w.params.ticket;
-      const msg =
-        changed && !ticket && !w.params.ticket ? changes(result, updated) : '';
-      save(next, msg);
-      Keyboard.dismiss();
-      router.navigate('/route');
-    } catch (e) {
-      setDraftError((e as Error).message);
-    } finally { setCalculating(false); }
+    const up = Keyboard.addListener('keyboardDidShow', () => {
+      setKeyboard(true);
+      setExpanded(true);
     });
+    const down = Keyboard.addListener('keyboardDidHide', () =>
+      setKeyboard(false),
+    );
+    return () => {
+      up.remove();
+      down.remove();
+    };
+  }, []);
+  const dirty = JSON.stringify(draft) !== JSON.stringify(draftOf(w));
+  const update = <K extends keyof WalkDraft>(key: K, value: WalkDraft[K]) => {
+    setDraft((d) => ({ ...d, [key]: value }));
+    if (draftError) setDraftError('');
+  };
+  const allThemes = [...new Set(w.data.venues.map((v) => v.theme))];
+  const toggleTheme = (value: string) =>
+    update(
+      'interests',
+      draft.interests.includes(value)
+        ? draft.interests.filter((i) => i !== value)
+        : [...draft.interests, value],
+    );
+  const ticketDone = w.history.some((s) => s.isTicket),
+    last = w.history.at(-1);
+  const scheduleText = (id: string, start: number, end: number) =>
+    id + ' ' + formatTime(start) + '–' + formatTime(end);
+  function build() {
+    if (busy) return;
+    try {
+      const next = applyWalkDraft(w, draft);
+      const after = solve(next.data, next.params, next.history);
+      const report = [];
+      if (dirty) {
+        const a = w.data.ticket,
+          b = next.data.ticket;
+        if (a.venueId !== b.venueId || a.start !== b.start || a.end !== b.end)
+          report.push(
+            'Билет: ' +
+              scheduleText(a.venueId, a.start, a.end) +
+              ' → ' +
+              scheduleText(b.venueId, b.start, b.end) +
+              '.',
+          );
+        report.push(changes(result, after));
+      }
+      setBusy(true);
+      save(next, report.join(' '));
+      Keyboard.dismiss();
+      setExpanded(true);
+      show('result');
+    } catch (error) {
+      setDraftError((error as Error).message);
+      setExpanded(true);
+    } finally {
+      setBusy(false);
+    }
   }
-  const action = (
-    <Btn onPress={submit} icon="route" disabled={calculating}>
-      {calculating ? ({ru:'Расчёт…',kk:'Есептелуде…',en:'Calculating…'} as const)[language] : ru.plan.build}
-    </Btn>
-  );
-  const pending = draftError ? (
-    <Notice error>
-      {draftError} {ru.plan.pending}
-    </Notice>
-  ) : null;
+  function follow() {
+    if (!w.active) save({ ...w, active: true });
+    router.navigate('/walk');
+  }
   const form = (
-    <Card style={{ borderTopWidth: 3, borderTopColor: c.green }}>
-      <View style={[s.row, { justifyContent: 'space-between' }]}>
-        <View style={{flexShrink:1,gap:3}}><T kind="heading">{copy.plan}</T><T kind="small">{copy.origin}</T></View>
-        <View
-          style={{
-            width: 42,
-            height: 42,
-            borderRadius: 21,
-            backgroundColor: c.soft,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <Icon name="data" size={21} />
-        </View>
+    <View style={{ gap: 13 }}>
+      <View style={{ gap: 3 }}>
+        <T kind="label">{l.sheet}</T>
+        <T kind="small">{l.origin}</T>
       </View>
-      <View style={{ flexDirection: 'row', gap: 12, flexWrap: 'wrap' }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         <Field
           title={ru.plan.start}
-          value={start}
-          onChangeText={setStart}
-          placeholder="10:00"
+          value={draft.start}
           editable={!w.active}
           keyboardType="numbers-and-punctuation"
+          onChangeText={(v) => update('start', v)}
+          placeholder="10:00"
         />
         <Field
           title={ru.plan.budget}
-          value={budget}
-          keyboardType="number-pad"
-          onChangeText={setBudget}
+          value={draft.budget}
           editable={!w.active}
+          keyboardType="number-pad"
+          onChangeText={(v) => update('budget', v)}
         />
       </View>
-      <T kind="small">{copy.budget}</T>
+      <T kind="small">{l.budget}</T>
       {!w.active && (
-        <View style={s.wrap}>
-          {[40, 60, 90, 95].map((v) => (
-            <Chip
-              key={v}
-              text={`${v} мин`}
-              selected={String(v) === budget}
-              onPress={() => setBudget(String(v))}
-            />
-          ))}
+        <View style={{ gap: 4 }}>
+          <T kind="small">{l.tests}</T>
+          <View style={s.wrap}>
+            {[40, 60, 90, 95].map((n) => (
+              <Chip
+                key={n}
+                text={n + ' мин'}
+                selected={draft.budget === String(n)}
+                onPress={() => update('budget', String(n))}
+              />
+            ))}
+          </View>
         </View>
       )}
       {w.active && (
         <T kind="small">
-          Прогулка уже началась. Исходный лимит —{' '}
-          {formatTime(w.params.start + w.params.budget)}.
+          {'Прогулка уже началась. Исходный лимит — ' +
+            formatTime(w.params.start + w.params.budget) +
+            '.'}
         </T>
       )}
-      <View style={{ gap: 8 }}>
+      <Rule />
+      <View style={{ gap: 4 }}>
         <T kind="label">{ru.plan.interest}</T>
-        <T kind="small">{copy.multi}</T>
-        <View style={s.wrap}>
-          {Array.from(new Set(w.data.venues.map((v) => v.theme))).map((i) => (
-            <Chip
-              key={i}
-              text={i.charAt(0).toUpperCase() + i.slice(1)}
-              icon={themeIcon(i)}
-              selected={interests.includes(i)}
-              onPress={() => setInterests(current => current.includes(i) ? (current.length > 1 ? current.filter(x => x !== i) : current) : [...current, i])}
-            />
-          ))}
-        </View>
+        <T kind="small">{l.interests}</T>
+      </View>
+      <View style={s.wrap}>
+        {allThemes.map((theme) => (
+          <Chip
+            key={theme}
+            text={theme.charAt(0).toUpperCase() + theme.slice(1)}
+            selected={draft.interests.includes(theme)}
+            icon={themeIcon(theme)}
+            onPress={() => toggleTheme(theme)}
+          />
+        ))}
       </View>
       <Rule />
       <View style={[s.row, { justifyContent: 'space-between' }]}>
         <View style={{ flex: 1, gap: 3 }}>
-          <View style={s.row}>
-            <Icon name="ticket" size={19} />
-            <T kind="label">{ru.plan.ticket}</T>
-          </View>
+          <T kind="label">{ru.plan.ticket}</T>
           <T kind="small">
-            {w.data.ticket.venueId} · сеанс {formatTime(w.data.ticket.start)}–
-            {formatTime(w.data.ticket.end)}
+            {draft.ticket
+              ? draft.venue + ' ' + draft.sessionStart + '–' + draft.sessionEnd
+              : l.noTicket}
           </T>
         </View>
         <Switch
           accessibilityLabel={t(ru.plan.ticket)}
-          disabled={w.active}
-          value={ticket}
-          onValueChange={setTicket}
+          value={draft.ticket}
+          disabled={w.active || !!result.ticketIssue}
+          onValueChange={(v) => update('ticket', v)}
           trackColor={{ false: '#91A097', true: c.green }}
           thumbColor={c.panel}
         />
       </View>
-      {wide && pending}
-      {wide && action}
-      {w.active && (
-        <Btn kind="quiet" onPress={() => router.navigate('/walk')}>
-          {ru.plan.current}
+      {draft.ticket && (
+        <View style={{ gap: 9 }}>
+          <T kind="small">{l.venue}</T>
+          {ticketDone ? (
+            <T>{draft.venue}</T>
+          ) : (
+            <View style={s.wrap}>
+              {w.data.venues.map((v) => (
+                <Chip
+                  key={v.id}
+                  text={v.id}
+                  label={l.venue + ' ' + v.id}
+                  selected={v.id === draft.venue}
+                  onPress={() => update('venue', v.id)}
+                />
+              ))}
+            </View>
+          )}
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            <Field
+              title={ru.demo.sessionStart}
+              value={draft.sessionStart}
+              editable={!ticketDone}
+              onChangeText={(v) => update('sessionStart', v)}
+              keyboardType="numbers-and-punctuation"
+            />
+            <Field
+              title={ru.demo.sessionEnd}
+              value={draft.sessionEnd}
+              editable={!ticketDone}
+              onChangeText={(v) => update('sessionEnd', v)}
+              keyboardType="numbers-and-punctuation"
+            />
+          </View>
+        </View>
+      )}
+      {result.ticketIssue && (
+        <Btn kind="secondary" icon="ticket" onPress={() => show('result')}>
+          {ru.ticket.title}
         </Btn>
       )}
-    </Card>
+    </View>
   );
-  const preview = <View style={{flexDirection:wide?'row':'column',flexWrap:'wrap',gap:10,alignItems:wide?'center':'stretch',justifyContent:'space-between'}}><Preview w={w} r={result}/><Btn icon="venues" kind="secondary" onPress={()=>setOpenQuarter(n=>n+1)}>{copy.district}</Btn></View>;
-  return (
-    <Shell
-      action={
+  const error = draftError ? (
+    <Notice error>{t(draftError) + ' ' + l.valid}</Notice>
+  ) : null;
+  const resultView = (
+    <View style={{ gap: 15 }}>
+      <MetricStrip w={w} r={result} compact />
+      <TicketPanel w={w} result={result} save={save} compact />
+      {!!w.history.length && (
+        <>
+          <T kind="label">{ru.route.history}</T>
+          <Timeline stops={w.history} origin="S" />
+        </>
+      )}
+      {result.stops.length ? (
+        <>
+          <T kind="label">{ru.route.itinerary}</T>
+          <Timeline stops={result.stops} origin={last?.id ?? 'S'} />
+        </>
+      ) : (
         <View style={{ gap: 6 }}>
-          {pending}
-          {action}
+          <T kind="label">{l.noStops}</T>
+          {Object.entries(result.reasons)
+            .filter(([id]) =>
+              matchesInterest(
+                w.params,
+                w.data.venues.find((v) => v.id === id)?.theme,
+              ),
+            )
+            .map(([id, reason]) => (
+              <T key={id} kind="small">
+                {reason}
+              </T>
+            ))}
         </View>
-      }
-    >
+      )}
+      <Btn
+        kind="secondary"
+        icon="venues"
+        onPress={() => router.push('/venues')}
+      >
+        {l.details}
+      </Btn>
+    </View>
+  );
+  const panelControls = (
+    <View style={{ flexDirection: 'row', gap: 5, flexWrap: 'wrap' }}>
+      {(
+        [
+          ['plan', l.edit],
+          ['result', ru.route.itinerary],
+          ['conditions', l.travel],
+        ] as const
+      ).map(([target, label]) => (
+        <Chip
+          key={target}
+          text={label}
+          selected={pane === target}
+          onPress={() => {
+            show(target);
+            setExpanded(true);
+          }}
+        />
+      ))}
+    </View>
+  );
+  const submit =
+    pane === 'plan' ? (
+      <Btn onPress={build} icon="route" disabled={busy}>
+        {dirty ? l.apply : l.build}
+      </Btn>
+    ) : pane === 'result' && (result.stops.length > 0 || w.active) ? (
+      <Btn onPress={follow} icon="walk">
+        {w.active ? l.current : l.startWalk}
+      </Btn>
+    ) : null;
+  const body = (
+    <View style={{ gap: 14 }}>
+      {panelControls}
+      {wide && pane === 'plan' && error}
+      {wide && submit}
       {!!notice && <Notice>{notice}</Notice>}
-      {wide ? (
-        <Columns ratio={1.59} left={<><CityFeature/>{preview}</>} right={form}/>
-      ) : <><CityFeature/>{form}{preview}</>}
-      <PageTitle title={copy.model} sub={copy.planIntro} compact={!wide}
-        action={<Btn kind="secondary" icon="play" onPress={()=>router.push('/late-demo')}>{copy.demo}</Btn>}/>
-      <Atlas data={w.data} result={result} history={w.history} openRequest={openQuarter}/>
+      {pane === 'plan' ? (
+        <>
+          {dirty && !draftError && <T kind="small">{l.dirty}</T>}
+          {form}
+        </>
+      ) : pane === 'result' ? (
+        resultView
+      ) : (
+        <Editor initialGroup="travel" />
+      )}
+    </View>
+  );
+  const map = <Atlas data={w.data} result={result} history={w.history} />;
+  const caption = (
+    <View style={{ flexDirection: 'row', gap: 7, alignItems: 'center' }}>
+      <Icon name="pin" size={15} />
+      <T kind="small">{l.caseTag + ' · ' + l.fixed}</T>
+    </View>
+  );
+  if (wide)
+    return (
+      <Shell>
+        {tabs}
+        <Columns
+          ratio={1.58}
+          left={
+            <View style={{ gap: 15 }}>
+              {map}
+              {caption}
+              <Rule />
+              <Preview w={w} r={result} />
+              <View style={s.wrap}>
+                <Btn
+                  kind="secondary"
+                  icon="play"
+                  onPress={() => router.push('/late-demo')}
+                >
+                  {l.quickDemo}
+                </Btn>
+                <Btn kind="quiet" onPress={() => router.push('/demo')}>
+                  {l.testMode}
+                </Btn>
+              </View>
+            </View>
+          }
+          right={
+            <Card
+              style={{ gap: 14, borderTopWidth: 3, borderTopColor: c.green }}
+            >
+              <Text
+                style={{
+                  fontSize: 33,
+                  lineHeight: 38,
+                  fontFamily: serif,
+                  color: c.ink,
+                }}
+              >
+                {pane === 'result'
+                  ? l.result
+                  : pane === 'conditions'
+                    ? l.reference
+                    : l.prepare}
+              </Text>
+              {body}
+            </Card>
+          }
+        />
+      </Shell>
+    );
+  const isSmallKeyboard = keyboard || height < 490;
+  return (
+    <Shell workspace>
+      {!isSmallKeyboard && tabs}
+      <View style={{ flex: 1, minHeight: 0, backgroundColor: c.soft }}>
+        {!isSmallKeyboard && (
+          <ScrollView
+            style={{ flex: 1, minHeight: 0 }}
+            contentContainerStyle={{
+              gap: 9,
+              paddingHorizontal: 6,
+              paddingBottom: 6,
+            }}
+            keyboardShouldPersistTaps="handled"
+          >
+            {map}
+            {!expanded && (
+              <View style={{ paddingHorizontal: 9, gap: 7 }}>
+                {caption}
+                <Preview w={w} r={result} />
+              </View>
+            )}
+          </ScrollView>
+        )}
+        <Reveal
+          identity={String(expanded) + pane}
+          style={{
+            maxHeight: isSmallKeyboard
+              ? '100%'
+              : expanded
+                ? height < 720
+                  ? '80%'
+                  : '72%'
+                : '47%',
+            flex: isSmallKeyboard ? 1 : undefined,
+            backgroundColor: c.panel,
+            borderTopWidth: 1,
+            borderColor: c.border,
+            borderTopLeftRadius: 22,
+            borderTopRightRadius: 22,
+            padding: 12,
+            gap: 7,
+          }}
+        >
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={expanded ? l.collapse : l.expand}
+            accessibilityState={{ expanded }}
+            onPress={() => {
+              Keyboard.dismiss();
+              setExpanded(!expanded);
+            }}
+            style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              minHeight: 43,
+              gap: 3,
+            }}
+          >
+            <View
+              style={{
+                width: 36,
+                height: 4,
+                borderRadius: 3,
+                backgroundColor: '#96A9A1',
+              }}
+            />
+            <Text style={{ fontWeight: '700', fontSize: 16, color: c.green }}>
+              {pane === 'result' ? l.result : l.sheet} {expanded ? '⌄' : '⌃'}
+            </Text>
+          </Pressable>
+          {expanded ? (
+            <ScrollView
+              keyboardShouldPersistTaps="handled"
+              style={{ flexShrink: 1, minHeight: 0 }}
+              contentContainerStyle={{ paddingBottom: 6 }}
+            >
+              {body}
+            </ScrollView>
+          ) : (
+            <T kind="small">
+              {formatTime(w.params.start) +
+                ' · ' +
+                w.params.budget +
+                ' ' +
+                (language === 'en' ? 'min' : 'мин') +
+                ' · ' +
+                selectedThemes(w.params)
+                  .map((x) => t(x))
+                  .join(', ')}
+            </T>
+          )}
+          {pane === 'plan' && error}
+          {submit}
+        </Reveal>
+      </View>
     </Shell>
   );
 }

@@ -1,6 +1,14 @@
 import { ru } from './ru';
-import React from 'react';
-import { View, useWindowDimensions } from 'react-native';
+import React, { useRef } from 'react';
+import { useLocale } from '../i18n';
+import { Reveal, useReducedMotion } from './motion';
+import {
+  Animated,
+  Platform,
+  Pressable,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { formatTime as ft, type Venue } from '../domain';
 import { useWalk } from '../state/context';
@@ -13,6 +21,20 @@ import { VenuePlate } from './venue-plate';
 function VenueCard({ v, focused }: { v: Venue; focused: boolean }) {
   const { w, result } = useWalk(),
     router = useRouter();
+  const { t } = useLocale();
+  const reduced = useReducedMotion();
+  const zoom = useRef(new Animated.Value(1)).current;
+  function hover(on: boolean) {
+    if (reduced) {
+      zoom.setValue(1);
+      return;
+    }
+    Animated.timing(zoom, {
+      toValue: on ? 1.025 : 1,
+      duration: 160,
+      useNativeDriver: Platform.OS !== 'web',
+    }).start();
+  }
   const selected = result.stops.some((s) => s.id === v.id),
     past = w.history.some((h) => h.id === v.id);
   return (
@@ -24,7 +46,19 @@ function VenueCard({ v, focused }: { v: Venue; focused: boolean }) {
         ...(focused ? { borderColor: c.green, borderWidth: 2 } : {}),
       }}
     >
-      <VenuePlate venue={v} />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t('Карточка ' + v.name)}
+        onHoverIn={() => hover(true)}
+        onHoverOut={() => hover(false)}
+        accessibilityState={{ expanded: focused }}
+        onPress={() => router.setParams({ id: focused ? '' : v.id })}
+        style={{ overflow: 'hidden', borderRadius: 12 }}
+      >
+        <Animated.View style={{ transform: [{ scale: reduced ? 1 : zoom }] }}>
+          <VenuePlate venue={v} />
+        </Animated.View>
+      </Pressable>
       <T kind="heading" style={{ fontSize: 27, lineHeight: 32 }}>
         {v.name}
       </T>
@@ -81,8 +115,11 @@ export function Venues() {
         compact={!wide}
       />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
-        {sorted.map((v) => (
-          <View
+        {sorted.map((v, index) => (
+          <Reveal
+            whenVisible
+            delay={index * 35}
+            identity={String(v.id === id)}
             key={v.id}
             style={{
               width: width >= 1190 ? '23%' : wide ? '47%' : '100%',
@@ -90,7 +127,7 @@ export function Venues() {
             }}
           >
             <VenueCard v={v} focused={id === v.id} />
-          </View>
+          </Reveal>
         ))}
       </View>
     </Shell>

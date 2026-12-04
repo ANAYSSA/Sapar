@@ -1,1 +1,1 @@
-export { default } from '../src/city/screen';
+export { Workspace as default } from '../src/home/workspace';

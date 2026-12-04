@@ -9,6 +9,7 @@ import React, {
 import { Keyboard, Platform, View } from 'react-native';
 import { useGlobalSearchParams, usePathname } from 'expo-router';
 import { useCitySelection } from '../city/store';
+import { realGuide, useRealWalk } from '../city/real-store';
 import { cityGuideFacts } from '../city/model';
 import { useLocale } from '../i18n';
 import { formatTime, solve, selectedThemes } from '../domain';
@@ -30,11 +31,20 @@ function useSession() {
     id?: string;
     example?: string;
     context?: string;
+    mode?: string;
   }>();
   const { language, t } = useLocale();
   const words = guideCopy(language);
   const store = useWalk();
   const city = useCitySelection();
+  const real = useRealWalk();
+  const realContext =
+    (path === '/city' && query.mode !== 'case') ||
+    (path === '/guide' && query.context === 'real');
+  const cityFacts = useMemo(
+    () => (realContext ? realGuide(real, language) : null),
+    [realContext, real, language],
+  );
   const [demo, setDemo] = useState<Walk | null>(null);
   const [active, setActive] = useState<{
     path: string;
@@ -45,7 +55,7 @@ function useSession() {
     routeContext(
       path,
       store.ready ? query.example : undefined,
-      store.ready ? query.context : undefined,
+      path === '/city' ? query.mode : store.ready ? query.context : undefined,
     );
   const [lateExample] = useState(() => fromPreset('ticket-late'));
   const walk =
@@ -69,23 +79,26 @@ function useSession() {
   const facts = useMemo(
     () =>
       isCity
-        ? cityGuideFacts(language, city) +
-          '\nVisitor’s selected cultural interest in the planner: ' +
-          selectedThemes(walk.params).join(', ') +
-          '. City and practice itineraries are separate.'
+        ? (cityFacts?.facts ??
+          cityGuideFacts(language, city) +
+            '\nVisitor’s selected cultural interest in the planner: ' +
+            selectedThemes(walk.params).join(', ') +
+            '. City and practice itineraries are separate.')
         : guideFacts(walk, result, selectedVenue?.id),
-    [isCity, language, city, walk, result, selectedVenue],
+    [isCity, cityFacts, language, city, walk, result, selectedVenue],
   );
   const scope = words[mode];
   const selected = isCity
-    ? city.selected.name[language]
+    ? (cityFacts?.name ?? city.selected.name[language])
     : selectedVenue
       ? t(selectedVenue.name)
       : '';
   const caption = [scope, selected].filter(Boolean).join(' · ');
   const ids = [...walk.history, ...result.stops].map((s) => s.id);
   const summary = isCity
-    ? city.stops.map((v) => v.name[language]).join(' → ') || words.noStops
+    ? (cityFacts?.route ??
+        city.stops.map((v) => v.name[language]).join(' → ')) ||
+      words.noStops
     : ['S', ...ids].join(' → ') +
       '\n' +
       formatTime(walk.params.start) +
@@ -96,13 +109,14 @@ function useSession() {
       ' ' +
       formatTime(walk.params.start + walk.params.budget);
   const detail = isCity
-    ? city.selected.description[language]
+    ? (cityFacts?.detail ?? city.selected.description[language])
     : result.ticketIssue
       ? t(result.ticketIssue.reason)
       : selectedVenue
         ? t(selectedVenue.description)
         : '';
-  const ready = store.ready && (!isCity || city.ready);
+  const ready =
+    store.ready && (!isCity || (realContext ? real.ready : city.ready));
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [status, setStatus] = useState<ServiceStatus>('');
@@ -130,7 +144,7 @@ function useSession() {
   );
   useEffect(() => {
     setActive(null);
-  }, [path]);
+  }, [path, query.mode]);
   async function send(text: string) {
     const question = text.trim();
     if (!ready || !question || question.length > 650 || pending.current) return;

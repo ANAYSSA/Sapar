@@ -1,5 +1,7 @@
 import type { Phrase } from './catalog';
 export const screenCopy: Phrase[] = [
+  ['Билет: {0} → {1}.', 'Билет: {0} → {1}.', 'Ticket: {0} → {1}.'],
+  ['Лаборатория маршрутов','Бағыт зертханасы','Route lab'],
   ['Язык', 'Тіл', 'Language'],
   ['Старт', 'Бастау', 'Start'],
   ['Культурный квартал', 'Мәдени орам', 'Cultural quarter'],

@@ -1,4 +1,5 @@
 import { LanguageSelector, useLocale } from '../i18n';
+import { workspaceCopy } from '../home/workspace-copy';
 import { homeCopy } from '../home/copy';
 import React from 'react';
 import {
@@ -20,13 +21,15 @@ import { Icon } from './icons';
 import { Notice } from './atoms';
 
 function Nav({ large }: { large: boolean }) {
-  const { language } = useLocale(), copy = homeCopy[language];
+  const { language } = useLocale(),
+    copy = homeCopy[language];
+  const l = workspaceCopy[language];
   const nav = [
-    {name:({ru:'План',kk:'Жоспар',en:'Plan'} as const)[language],path:'/',icon:'plan'},
-    {name:copy.mapTab,path:'/city',icon:'pin'},
-    {name:copy.route,path:'/route',icon:'route'},
-    {name:copy.venues,path:'/venues',icon:'venues'},
-    {name:copy.lab,path:'/demo',icon:'data'}
+    { name: l.discover, path: '/', icon: 'plan' },
+    { name: l.atlas, path: '/city', icon: 'pin' },
+    { name: copy.route, path: '/route', icon: 'route' },
+    { name: copy.venues, path: '/venues', icon: 'venues' },
+    { name: l.lab, path: '/demo', icon: 'data' },
   ] as const;
   const pathname = usePathname(),
     router = useRouter();
@@ -85,16 +88,20 @@ function Nav({ large }: { large: boolean }) {
 export function Shell({
   children,
   action,
+  workspace = false,
 }: {
   children: React.ReactNode;
   action?: React.ReactNode;
+  workspace?: boolean;
 }) {
-  const {language} = useLocale(), copy = homeCopy[language];
+  const { language } = useLocale(),
+    copy = homeCopy[language];
   const { width } = useWindowDimensions(),
     { ready, storageError } = useWalk(),
     router = useRouter();
   // Export and hydration share the compact header until local state is ready.
   const large = ready && width >= frame.tablet;
+  const fullNav = ready && width >= 1120;
   const inset = large ? (width >= 1600 ? 58 : width >= 1180 ? 42 : 24) : 16;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.paper }}>
@@ -140,7 +147,6 @@ export function Shell({
                   width: large ? 48 : 36,
                   height: large ? 48 : 36,
                   borderRadius: large ? 12 : 9,
-
                 }}
               />
               <View>
@@ -157,11 +163,16 @@ export function Shell({
                 </Text>
               </View>
             </Pressable>
-            {large && <Nav large />}
-            <LanguageSelector compact={!large}/>
+            {fullNav && <Nav large />}
+            <LanguageSelector compact={!fullNav} />
           </View>
         </View>
-        {ready ? (
+        {ready && workspace && !large ? (
+          <View style={{ flex: 1, minHeight: 0 }}>
+            {!!storageError && <Notice error>{storageError}</Notice>}
+            {children}
+          </View>
+        ) : ready ? (
           <ScrollView
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="interactive"
@@ -184,12 +195,36 @@ export function Shell({
             </View>
           </ScrollView>
         ) : (
-          <View style={{padding:inset,gap:14,width:'100%',maxWidth:frame.maximum,alignSelf:'center'}}>
-            <View style={{width:'42%',height:28,borderRadius:6,backgroundColor:c.mint}}/>
-            <View style={{height:145,borderRadius:16,backgroundColor:c.soft,justifyContent:'center'}}><ActivityIndicator color={c.green}/></View>
+          <View
+            style={{
+              padding: inset,
+              gap: 14,
+              width: '100%',
+              maxWidth: frame.maximum,
+              alignSelf: 'center',
+            }}
+          >
+            <View
+              style={{
+                width: '42%',
+                height: 28,
+                borderRadius: 6,
+                backgroundColor: c.mint,
+              }}
+            />
+            <View
+              style={{
+                height: 145,
+                borderRadius: 16,
+                backgroundColor: c.soft,
+                justifyContent: 'center',
+              }}
+            >
+              <ActivityIndicator color={c.green} />
+            </View>
           </View>
         )}
-        {!large && (
+        {!fullNav && (
           <View
             style={{
               backgroundColor: c.panel,
@@ -197,7 +232,7 @@ export function Shell({
               borderTopWidth: 1,
             }}
           >
-            {action && ready && (
+            {action && ready && !large && (
               <View
                 style={{
                   paddingTop: 7,
@@ -208,7 +243,9 @@ export function Shell({
                 {action}
               </View>
             )}
-            <View style={{paddingRight:62}}><Nav large={false}/></View>
+            <View style={{ paddingRight: large ? 200 : 62 }}>
+              <Nav large={false} />
+            </View>
           </View>
         )}
       </KeyboardAvoidingView>

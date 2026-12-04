@@ -1,3 +1,4 @@
+import { workspaceCopy } from '../home/workspace-copy';
 import { catalogue, type Phrase } from './catalog';
 import { screenCopy } from './screens';
 import { venueCopy } from './venues';
@@ -15,6 +16,10 @@ export const phrases: readonly Phrase[] = [
   ...screenCopy,
   ...venueCopy,
   ...feedbackCopy,
+  ...Object.keys(workspaceCopy.ru).filter(key => ['budgetError','emptyTheme','hours'].includes(key)).map(key => {
+    const id = key as keyof typeof workspaceCopy.ru;
+    return [workspaceCopy.ru[id], workspaceCopy.kk[id], workspaceCopy.en[id]] as const;
+  }),
 ];
 const fixed = new Map(
   phrases.filter(([ru]) => !ru.includes('{')).map((row) => [row[0], row]),

@@ -1,1 +1,1 @@
-export { Plan as default } from '../src/ui/plan';
+export { Discover as default } from '../src/home/discover';

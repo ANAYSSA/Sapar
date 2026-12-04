@@ -12,7 +12,10 @@ export function routeContext(
   example?: string,
   context?: string,
 ): GuideMode {
-  if (path === '/guide' && context === 'city') return 'city';
+  if (path === '/city' && context === 'case') return 'walk';
+  if (path === '/explore') return 'city';
+  if (path === '/guide' && (context === 'city' || context === 'real'))
+    return 'city';
   if (path === '/late-demo' || (path === '/guide' && example === 'ticket-late'))
     return 'late';
   if (/^\/(city|map)(?:\/|-|$)/.test(path)) return 'city';

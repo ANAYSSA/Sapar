@@ -26,7 +26,7 @@ import { Columns, Shell, useWide } from './shell';
 import { MetricStrip } from './summary';
 import { colors as c, serif } from './tokens';
 
-function Timeline({
+export function Timeline({
   stops,
   origin,
 }: {
@@ -37,12 +37,12 @@ function Timeline({
   const { w } = useWalk(),
     router = useRouter();
   return (
-    <Reveal style={{ gap: 4 }} identity={stops.map(s=>s.id+s.end).join(':')}>
+    <View style={{ gap: 4 }}>
       {stops.map((stop, i) => {
         const past = 'actualExit' in stop;
         const name = w.data.venues.find((v) => v.id === stop.id)?.name;
         return (
-          <View key={stop.id} style={{ flexDirection: 'row', gap: 13 }}>
+          <Reveal key={stop.id} identity={stop.id + (past ? stop.actualExit : stop.end)} delay={Math.min(i, 4) * 38} style={{ flexDirection: 'row', gap: 13 }}>
             <View style={{ width: 34, alignItems: 'center' }}>
               <View
                 style={{ width: 2, height: 28, backgroundColor: c.border }}
@@ -115,10 +115,10 @@ function Timeline({
                 </T>
               )}
             </View>
-          </View>
+          </Reveal>
         );
       })}
-    </Reveal>
+    </View>
   );
 }
 function Ticket() {
@@ -295,7 +295,7 @@ function NoStops() {
       {!result.ticketIssue && (
         <Btn
           kind="secondary"
-          onPress={() => router.navigate(w.active ? '/demo' : '/')}
+          onPress={() => router.navigate(w.active ? '/demo' : { pathname:'/city', params:{mode:'case',view:'plan'} })}
         >
           {w.active ? ru.route.changeConditions : ru.route.changeParams}
         </Btn>

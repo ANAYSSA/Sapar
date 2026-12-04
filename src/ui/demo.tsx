@@ -257,7 +257,7 @@ export function Demo() {
             kind="secondary"
             onPress={() => {
               save(fresh(), ru.demo.resetDone);
-              router.navigate('/');
+              router.navigate({pathname:'/city',params:{mode:'case',view:'plan'}});
             }}
           >
             {ru.demo.reset}

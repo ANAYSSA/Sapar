@@ -1,6 +1,6 @@
 {
   "name": "se-sila-cultural-route",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
@@ -14,7 +14,8 @@
     "build:web": "node scripts/export-web.cjs",
     "preview": "serve dist --listen 4173",
     "lint": "oxlint app src api experiments tests scripts",
-    "qa:web": "node scripts/qa-web.cjs"
+    "qa:web": "node scripts/qa-web.cjs",
+    "qa:city": "node scripts/qa-city-v2.cjs"
   },
   "engines": {
     "node": ">=22.13.0"

@@ -9,9 +9,9 @@ import { Icon, type IconName } from './icons';
 import { colors as c, serif } from './tokens';
 import { T } from './atoms';
 
-export function MetricStrip({ w, r }: { w: Walk; r: Result }) {
+export function MetricStrip({ w, r, compact = false }: { w: Walk; r: Result; compact?: boolean }) {
   const { width } = useWindowDimensions(),
-    desktop = width >= 840;
+    desktop = width >= 840 && !compact;
   const done = w.history.filter(
     (h) =>
       !h.isTicket &&
