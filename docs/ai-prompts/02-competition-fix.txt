@@ -1,0 +1,204 @@
+SAPAR — full competition fix pass (IT FEST 2026 Co-Pilot, Culture &
+TravelTech). Priority order: 1) correctness (30 pts), 2) task completeness,
+3) comparison experiment and repo materials, 4) real-data layer,
+5) UX, 6) animation. Do not start animations until the acceptance tests
+pass. Never claim something works without running it and showing output.
+Scoring for reference: correctness 30, task solution 15, AI work 25,
+code quality 15, usability 5, defense 10.
+
+=== PHASE 0 — AUDIT ===
+Check the code against every requirement and test below. Output a short
+table: item | works / broken / missing. Do not assume a visible section
+works.
+
+=== PHASE 1 — DATA AND MODES ===
+Two clearly separated modes. Never mix them in one itinerary.
+
+CASE MODE (graded by the jury). Conditional data in its own file, untouched:
+ S start 10:00. S→any venue 10 min; between two different venues 5 min;
+ no return to S; waiting counts in the budget; a visit ending exactly at
+ closing time is allowed.
+ A Dance hall: music, 10:30–12:00, visit 25 min
+ B Ornament workshop: crafts, 10:00–11:00, visit 20 min
+ C Audio archive: music, 10:00–10:45, visit 15 min
+ D Photo gallery: history, 11:00–13:00, visit 20 min
+Transitions come from a directed matrix editable in the UI, labeled
+"case rule".
+
+REAL ASTANA MODE: see Phase 5. Real travel times are labeled "estimate"
+with the method stated. Real mode must never change Case-mode results.
+
+=== PHASE 2 — SCHEDULER RULES (must match exactly) ===
+Choose the route with the most matching venues; tie → earliest finish;
+tie → alphabetical route ID. Each venue at most once, only fully inside
+opening hours. For every stop show: arrival, wait, start, end. Show total
+time and slack. For each rejected venue show the concrete reason (not open
+yet, closes before the visit ends, budget exceeded, wrong interest, ticket
+conflict). Invalid input: show which field to fix and keep the last
+correct result. No route: explain why and let the user change parameters.
+Actions: change start time, interest, budget, venue availability/hours,
+any transition time → full recalculation with a visible operations log of
+what changed and which stops recalculated (needed for the live defense).
+"Visit finished" action: fix the visited part, take the actual exit time,
+build the continuation from the current venue with the remaining budget and
+the original end time; visited venues stay in history. If continuation is
+impossible, show the concrete reason.
+
+ACCEPTANCE TESTS (write them as automated tests; all must pass)
+T1 start 10:00, music, 60 → C 10:10–10:25, transfer 5, A 10:30–10:55,
+   total 55, slack 5.
+T2 budget 40 → only C, ends 10:25 (A would end 10:55 after waiting).
+T3 start 10:35, music, 60 → only A 10:45–11:10 (C no longer fits).
+T4 start 10:00, music, 60, C visited. Actual exit 10:29 → A 10:34–10:59,
+   slack 1. Independent run, exit 10:31 → A would end 11:01, 1 minute over;
+   no new visits; C stays in history.
+Ticket mode: mandatory session at B 10:40–11:00 replaces a normal visit to
+B. Directed transitions: S→any 10; C→B 15; B→A 10; all other pairs 5.
+Extra venues are chosen by interest before and after the session.
+T5 start 10:00, budget 95, music → C 10:10–10:25, B session 10:40–11:00,
+   A 11:10–11:35.
+T6 budget 90 → C → B ends 11:00; show 5 minutes missing for the full route.
+T7 budget 95, guest leaves C at 10:26 → arrives B at 10:41, 1 minute late;
+   keep C in history; offer "continue without ticket" ONLY after the guest
+   consents; with consent: A 10:31–10:56.
+Also add boundary tests (visit ending exactly at closing; leaving exactly
+at the latest allowed minute) and an unreachable-ticket case that reports
+the earliest arrival and the lateness.
+
+=== PHASE 3 — COMPARISON EXPERIMENT (separate script, no UI needed) ===
+Modes: A = pick extra venues in ID order; B = pick the available venue
+with earliest finish (ties by ID); both check before the ticket whether the
+guest can still go straight to the session, otherwise go to the session.
+C = optimal over the whole route.
+Prepare 4 maps with 5–7 venues, directed transitions and a ticket session.
+Include: waiting for opening, leaving exactly at closing, a choice between
+two venues before the ticket, an unreachable session. Runs per map:
+original; one transition +5 min; session start and end 5 min earlier.
+That is 12 scenarios × 3 modes.
+Write an INDEPENDENT brute-force checker that enumerates all routes and
+checks every transition, wait and visit. Output one row per scenario/mode:
+scenario, mode, expected, actual, metrics, runtime. Report per mode:
+correct reachability decisions and optimal schedules among feasible cases.
+Explain one case where earliest-finish hurts the final outcome. Also
+compare the base planner against alphabetical order without returning to
+skipped venues (visits, waiting minutes, finish time) on the same data.
+One command reproduces everything; document it in the README.
+
+=== PHASE 4 — PLANNER FORM FIXES (found in the live UI) ===
+1. One planner, one place. Plan, Map and Route must not feel like separate
+   products. Put the planner (start point, time, budget, interests, ticket)
+   in a panel on the Map screen: side panel on desktop, bottom sheet on
+   mobile. Remove duplicate screens. Clear flow:
+   Discover → Plan → Follow route. Rename or hide "Demo".
+2. Start point S: explain what S is ("your starting point"), show it as a
+   marker on the map. Case mode: fixed S. Real mode: user picks S by
+   clicking the map, searching an address/venue, or optional "my location"
+   (permission-based, with a fallback).
+3. Time budget: free numeric input (minutes, 15–480, validated) or an
+   "end by" time. Keep 40/60/90/95 as quick presets labeled "case tests",
+   not as the only options. The jury may type any number.
+4. Interests: build the chips from the dataset tags, never hardcode them.
+   Multi-select with defined logic: a venue matches if it has ANY selected
+   tag (state this in the UI). Case mode keeps music/crafts/history. Real
+   mode uses the richer set from Phase 5, with venue counts per chip.
+5. Ticket/session: editable fields (venue, start, end) with validation, not
+   a fixed "B 10:40–11:00". Case-mode default = B 10:40–11:00. Optional
+   "no ticket". Multiple sessions only as an extra AFTER the single-session
+   tests pass.
+6. Transition times are editable (directed matrix editor) so the jury can
+   change one transition live; show the recalculation diff.
+7. Microcopy: replace confusing text such as "New preferences have not
+   been applied yet" with a clear unsaved-changes state (highlighted
+   "Apply changes" button + short reason). Every control has a visible
+   effect or is removed.
+
+=== PHASE 5 — REAL ASTANA LAYER ("Real Astana mode") ===
+Goal: many more real cultural places with correct opening/closing times.
+Hard rule: DO NOT invent hours, prices, URLs or ticket links. If a value
+cannot be verified, store null and mark the venue "hours unverified"; such
+venues are shown but excluded from scheduling.
+Data model per venue (JSON snapshot, separate from logic):
+ id; name ru/kk/en; tags[]; lat/lng; address; access_type
+ (walk_in | ticketed_session | exterior_only);
+ hours per weekday (closed days, lunch breaks, last admission time, 24/7,
+ special dates);
+ typical_visit_minutes (clearly marked as an editorial estimate);
+ ticket: free|paid|unknown, price if verified, ticket_url, where_to_buy;
+ sources[] (URL + what it confirms); verified_on date; confidence.
+Sources: 2GIS Places API with MY OWN registered key, run once by a build
+script, output committed as a snapshot (key never in the browser or repo);
+cross-check with the official venue site and visitastana.kz. Do not scrape
+2GIS pages. If there is no API access, create the JSON template and a
+checklist so the team fills it manually.
+Scheduling rules for real data:
+ - Add a weekday/date selector (hours differ per day).
+ - A visit must END before closing and before last admission.
+ - Theatres, opera and concert halls are ticketed_session: scheduled only
+   via a session the guest enters or picks from a verified event listing,
+   never as walk-in using box-office hours.
+ - Real travel times are labeled "estimate"; case transitions "case rule".
+Interest taxonomy (real mode): museums, history, architecture, theatre &
+opera, concerts, art, crafts & ethnography, religion & heritage,
+monuments & parks, family/kids, science & modern.
+Candidate venues to research and VERIFY (drop anything you cannot verify):
+National Museum of the Republic of Kazakhstan, Museum of the First
+President, Palace of Peace and Reconciliation, Astana Opera, Astana Ballet,
+Gorky Drama Theatre, Central Concert Hall Qazaqstan, Qanatt Lar inclusive
+theatre, Youth Theatre "Sovremennik", Hazrat Sultan Mosque, Nur-Astana
+Mosque, Bayterek, Atameken map of Kazakhstan, National Academic Library,
+Presidential Center of Culture, Astana Circus, plus any other museum,
+gallery or theatre you can verify. Target 25+ verified venues; quality
+over count.
+Tickets: show "Where to buy" only with verified info: official site, box
+office, or a Ticketon page. Verified general Ticketon entry points:
+https://ticketon.kz/astana/theatres and https://ticketon.kz/en/astana/events.
+Use a specific Ticketon event/venue link only if you confirmed it exists.
+Never show a purchase link for the fictional case session B.
+
+=== PHASE 6 — UX AND ANIMATION (only after Phases 0–3 pass) ===
+Design: calm, editorial, atmospheric photography. Images must be licensed
+(own, CC, or official press kit) with credit; no hotlinked unlicensed
+photos; always a fallback and lazy loading. No generic gradients or
+dashboard clutter. Subtle Kazakh motifs, not heavy ornament. Clear hero
+with one primary action and one secondary.
+Animation direction (guide attention, explain what is happening, feel
+satisfying):
+ - Hero entrance: a calm reveal of headline, description and main action
+   over atmospheric photography with subtle movement (e.g. a very slow
+   image drift, once, no loop).
+ - Map animation: draw the route progressively, highlight selected
+   markers, animate transitions between stops (fly-to on select).
+ - Venue cards: gentle image zoom on hover (≤1.05), staggered appearance
+   on scroll, smooth transition into venue details.
+ - Itinerary animation: stops appear in sequence, the timeline draws
+   itself, completed stops visibly change state ("Visit finished").
+ - Smooth open/close for dialogs, panels, the planner sheet and the
+   assistant; clear feedback on button clicks and completed actions.
+ AVOID: constantly floating elements, excessive parallax, long intro
+ animations, effects that slow the interface.
+Technical: animate transform and opacity only, ≤300ms for UI and ≤700ms
+for reveals, respect prefers-reduced-motion (replace with simple fades),
+60fps on mobile. Use the existing animation library if present.
+Also: loading/empty/error/success states, no horizontal overflow at
+360–1440px, RU/KK/EN text fits, and the optional AI assistant must never
+change the schedule or invent venue facts.
+
+=== PHASE 7 — REPO AND SUBMISSION MATERIALS ===
+README: how to run, how the jury reproduces the main scenario, demo data,
+how to run tests and the experiment. Clean commit history, tag the
+intermediate and final commits. Provide skeletons for: project description
+(≤5 pages: task, users, features, logic, tests, limits, sources), a 5–7
+slide outline, and a ≤3-minute video script. Humans verify and own all
+text. List honestly what is NOT implemented.
+
+=== RULES ===
+Preserve the scheduling algorithm's required behavior; do not change it to
+suit the UI. Do not break Case mode. Do not remove working features. No
+invented data or integrations. No keys or passwords in the repo or the AI
+journal.
+
+=== FINAL REPORT ===
+Test results (T1–T7 + boundary) with real output, experiment results table,
+the list of verified venues with source and verified_on date, the list of
+venues excluded as unverified, what remains unfinished, and screenshots at
+desktop and mobile widths.
