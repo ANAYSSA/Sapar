@@ -321,12 +321,21 @@ export function RealWorkspace() {
         </Btn>
       </View>
       <View style={shared.wrap}>
-        <Field
-          title={w('date')}
-          value={form.date}
-          maxLength={10}
-          onChangeText={(s) => update('date', s)}
-        />
+        <View
+          style={{
+            flexDirection: 'row',
+            flexGrow: 1,
+            flexBasis: wide ? 140 : '100%',
+            minWidth: 140,
+          }}
+        >
+          <Field
+            title={w('date')}
+            value={form.date}
+            maxLength={10}
+            onChangeText={(s) => update('date', s)}
+          />
+        </View>
         <Field
           title={w('start')}
           value={form.time}
