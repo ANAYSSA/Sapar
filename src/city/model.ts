@@ -1,5 +1,6 @@
 import catalog from './venues.json';
 import network from './walks.json';
+import extended from './network-extra.json';
 
 export type Language = 'ru' | 'kk' | 'en';
 export type Category = 'architecture' | 'music' | 'museum';
@@ -26,7 +27,10 @@ export const places: readonly CityVenue[] = catalog.map((p) => ({
   category: p.category as Category,
 }));
 const byId = new Map(places.map((v) => [v.id, v]));
-const paths: Record<string, CityLeg> = network.paths;
+const paths: Record<string, CityLeg> = { ...extended.paths, ...network.paths };
+const locations: Record<string, { lat: number; lon: number }> =
+  extended.locations;
+export const networkLocation = (id: string) => locations[id] ?? byId.get(id);
 export const venue = (id: string) => byId.get(id);
 export const leg = (from: string, to: string): CityLeg =>
   paths[from + '>' + to];
