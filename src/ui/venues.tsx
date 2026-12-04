@@ -102,7 +102,8 @@ function VenueCard({ v, focused }: { v: Venue; focused: boolean }) {
 export function Venues() {
   const { w } = useWalk(),
     { id } = useLocalSearchParams<{ id?: string }>(),
-    wide = useWide();
+    wide = useWide(),
+    router = useRouter();
   const { width } = useWindowDimensions();
   const sorted = [...w.data.venues].sort(
     (a, b) => Number(b.id === id) - Number(a.id === id),
@@ -130,6 +131,9 @@ export function Venues() {
           </Reveal>
         ))}
       </View>
+      <Btn kind="secondary" icon="venues" onPress={() => router.push('/quarter')} style={{ alignSelf: wide ? 'flex-start' : 'stretch' }}>
+        {ru.venues.miniature}
+      </Btn>
     </Shell>
   );
 }
