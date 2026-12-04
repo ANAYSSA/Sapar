@@ -14,7 +14,7 @@
 
 ## 03 · 5 декабря до 12:00
 
-Финальный тег версии 1.2.0 — [sapar-2026-v2](https://github.com/ANAYSSA/Sapar/tree/sapar-2026-v2). Точный SHA этого тега доступен в [SAPAR-v2-checkpoints.txt](https://github.com/ANAYSSA/Sapar/releases/download/sapar-2026-v2/SAPAR-v2-checkpoints.txt), а после получения тегов в локальной копии — командой `git rev-parse sapar-2026-v2^{}`. Отдельно [паспорт публичного сайта](https://sapar-se-sila.vercel.app/build.json) содержит SHA исходников приложения и контрольную сумму клиентской сборки.
+Финальный тег версии 1.2.0 — [final-defense](https://github.com/ANAYSSA/Sapar/tree/final-defense). Точный SHA этого тега доступен в [SAPAR-v2-checkpoints.txt](https://github.com/ANAYSSA/Sapar/releases/download/final-defense/SAPAR-v2-checkpoints.txt), а после получения тегов в локальной копии — командой `git rev-parse final-defense^{}`. Отдельно [паспорт публичного сайта](https://sapar-se-sila.vercel.app/build.json) содержит SHA исходников приложения и контрольную сумму клиентской сборки.
 
 Текст для кабинета. SAPAR 1.2.0, команда SE sila. В учебном квартале задаются время, бюджет, интересы, площадка и время билета. Задержка выхода из C на одну минуту сохраняет историю и приводит к опозданию на сеанс в B. Лаборатория выполнила 36 расчётов. Точный метод дал 12/12 правильных решений о достижимости и 7/7 оптимальных расписаний. В городском режиме — календарь 38 реальных мест и 1 406 направленных пешеходных путей. Интернет требуется для контекстного ИИ-гида. Интерфейс доступен на русском, казахском и английском. [Проверить учебное расписание](https://sapar-se-sila.vercel.app/city?mode=case) · [Открыть город](https://sapar-se-sila.vercel.app/city?mode=real).
 
@@ -25,7 +25,7 @@
 | Бюджет 90 минут | C → B. Для A не хватает 5 минут. |
 | C завершена в 10:26 | Прибытие 10:41, опоздание 1 минута. Только после отдельного согласия — A 10:31–10:56. |
 
-[Скачать весь выпуск 1.2.0](https://github.com/ANAYSSA/Sapar/releases/tag/sapar-2026-v2) · [PDF, исходники, видео и репетиция](../submission/README.md) · [Контрольные расчёты](CASE-ACCEPTANCE-V2.md) · [Мобильная проверка](MOBILE-V2.md).
+[Скачать весь выпуск 1.2.0](https://github.com/ANAYSSA/Sapar/releases/tag/final-defense) · [PDF, исходники, видео и репетиция](../submission/README.md) · [Контрольные расчёты](CASE-ACCEPTANCE-V2.md) · [Мобильная проверка](MOBILE-V2.md).
 
 Для самопроверки капитану нужны ссылка на открытый репозиторий, ссылка на демо, SHA тега, автономная копия, инструкция запуска, описание до пяти страниц, слайды, видео и действительные записи в журнале. Предыдущая комплектация SAPAR сохранена в [релизе sapar-2026](https://github.com/ANAYSSA/Sapar/releases/tag/sapar-2026).
 

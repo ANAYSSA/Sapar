@@ -1,0 +1,48 @@
+An independent audit found the issues below. Fix them carefully, with minimal changes. Regression risk matters more than polish.
+
+## Hard rules
+- DO NOT change the planning logic or its data: src/domain/planner.ts, src/domain/validation.ts, src/data/*.json, experiments/ (code, inputs, results). They are verified correct against every control run in the brief.
+- DO NOT invent AI interactions, people's names, decisions or contributions. Where a human must supply information, leave a clearly marked placeholder and list it in your final report.
+- After every change, run: npm run lint, npm run typecheck, npm test, npm run experiment (results must stay identical except runtimeMs), npm run build:web. Report the real output. Do not claim a check passed unless you ran it.
+- Make small, separate commits with clear messages.
+
+## 1. MUST FIX — the release does not match Git
+The local working copy contains code that was never committed: app/quarter.tsx, src/miniature/ (scene.ts, screen.tsx, places.ts, districts.json), src/home/landing/, src/city/stories.ts, assets/city/akorda-axis.jpg, scripts/build-miniature.ts, plus changes to src/ui/shell.tsx, src/home/discover.tsx and src/city/real-workspace.tsx.
+- In one exported ZIP of this version, src/miniature/districts.json was 0 bytes. scene.ts imports it, so an empty file breaks the Metro build for every route. Regenerate it with `npx tsx scripts/build-miniature.ts`, check that it parses as JSON and isn't empty, and add a test (for example tests/miniature.test.ts) that fails if districts.json is empty or missing the 'left' or 'right' district.
+- Commit all of it, then create an annotated tag `final-defense` on that commit.
+- Check reproducibility: clone the tag into a fresh folder, run `npm ci && npm run build:web && npm test`, and confirm that /quarter, /city?mode=case, /route and /demo load.
+- Update every reference to the old tag (`sapar-2026-v2`) in README.md, submission/README.md and docs/ so it points to `final-defense`, and print the final SHA in your report.
+
+## 2. MUST FIX — planner gets locked by an old saved walk
+When a walk saved in the browser is active (for example the lateness demo), the case planner at /city?mode=case shows "The walk has started", start time and budget are locked, and the only way out is Lab → Test scenarios → Reset demo. A jury member changing a condition live will get stuck.
+- Add a visible "New walk / Новая прогулка / Жаңа серуен" button inside the "Plan a walk" panel whenever a walk is active. It resets to the official preset (10:00, music, 60 min, no ticket) and keeps the dataset edits the user made. Ask for confirmation in the UI, not with window.confirm.
+- Add a test in tests/state.test.ts for this reset.
+
+## 3. SHOULD FIX — show the reason a venue was excluded
+The brief (page 19, "Расписание") requires showing the specific constraint for every venue that doesn't fit. On /route this is inside a collapsed "Why these venues were chosen" section. Expand it by default, or show a one-line reason under the schedule for each excluded venue.
+
+## 4. SHOULD FIX — consistency and wording
+- package.json "name" is "se-sila-cultural-route". Rename it to "sapar" (check that nothing depends on the old name).
+- The Kazakh translation of "Визит завершён" in src/i18n/catalog.ts is "Сапар аяқталды", which means "the trip is finished". Change it to "Бару аяқталды" and update any i18n test.
+- The 3D city tab only appears on wide screens (src/ui/shell.tsx:34, `large && wideBar`). Make /quarter reachable on phones too, for example from Discover or as a link on the Venues screen.
+- Resolve the contradiction about opening hours: commit history says "Verify Astana visitor hours", but project.pdf says the team did not confirm the hours. Pick the accurate statement (check docs/CITY-SOURCES.md and the check dates in src/city/catalog.json) and use it everywhere.
+- Mark clearly in the 3D view that building heights are stylised, not real (the generator script already says so; the UI should too).
+- Move the outdated Mura-era material (submission/Mura-demo.mp4, submission/presentation.*, submission/project.*, submission/sapar/) into submission/archive/ and link it as "previous versions", so the jury sees exactly one current set.
+
+## 5. MUST FIX — submission documents (description, slides, video, defense)
+Official limits: description up to 5 pages; PDF of 5–7 slides; backup video up to 3 minutes showing the SUBMITTED version; defense up to 5 minutes plus 3 minutes of questions.
+- Project description (submission/v2/project.docx → PDF, max 5 pages): add the basic comparison required on page 20 — the optimal planner vs. visiting matching venues in alphabetical order without going back. Compare number of visits, waiting minutes and finish time on the same inputs, including the "ends exactly at closing" check. Take the numbers from the actual `npm run experiment` output (the 8 baseline rows). Do not make up numbers.
+- Leave the "Contributions" section as a table with one row per member (Name | Concrete task | File / commit | How to verify) and the placeholder "[MEMBER FILLS IN]". Do not fill it in yourself.
+- Slides: keep to 5–7 and include the 3D city if it's in the final version.
+- Write docs/DEFENSE-5-MIN.md: a 5-minute script following page 3 of the brief: (1) the user and their task; (2) the main scenario in the submitted version (music, 10:00, 60 min → C 10:10–10:25, A 10:30–10:55, spare 5); (3) change one condition and run a check (budget 40 → only C; or change one venue's opening hours, as page 20 asks; or change one travel time and check whether the guest makes the session, as page 21 asks); (4) open one AI log entry and explain how the AI's answer was checked; (5) each member's contribution, as a [MEMBER FILLS IN] placeholder. Add a pre-demo checklist that starts with "Lab → Reset demo". Mark DEFENSE-10-MIN.md as rehearsal-only.
+- Re-record the backup video (under 3 minutes) from the tagged build ONLY after items 1–2 are merged. If you can't record video, write the shot list and tell me.
+
+## 6. MUST FIX — AI log (human input required; do not fabricate)
+The official AI log lives on the hackathon website; docs/AI_LOG.md is only a draft. Page 3 requires one entry per request, with 7 fields: task, who asked, AI tool, exact request text, AI result, team decision (accepted / changed / rejected, and why), verification (input, expected result, actual result). At least 5 meaningful entries, at least one for logic, UI, a code fix or testing.
+- Restructure docs/AI_LOG.md into that 7-field template. Keep the existing real entries, but put "[ИМЯ — заполняет участник]" and "[РЕШЕНИЕ — заполняет участник]" wherever the person, decision or verification is unconfirmed.
+- Mark entries that aren't development tasks (GitHub invite, making the repo public, competitor-site browsing) as "не засчитывать как содержательную".
+- For development entries, you MAY fill in the verification field with reproducible facts from the tests (for example planner.test.ts test 01: input music / 10:00 / 60 → expected C 10:10–10:25, A 10:30–10:55, spare 5 → actual same). Do not invent which human asked or decided.
+- Remove references to the old repo name ANAYSSA/mura where they are outdated.
+
+## Final report
+At the end, list: (a) what you changed, file by file; (b) the commands you ran and their real results; (c) the final tag and SHA; (d) every placeholder the team must fill in by hand, with its file path.

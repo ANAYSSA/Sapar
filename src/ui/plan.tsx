@@ -11,7 +11,7 @@ import {
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { formatTime, solve, selectedThemes, matchesInterest } from '../domain';
 import { useWalk } from '../state/context';
-import { changes } from '../state/model';
+import { changes, newWalk } from '../state/model';
 import { applyWalkDraft, draftOf, type WalkDraft } from '../state/plan-draft';
 import { useLocale } from '../i18n';
 import { workspaceCopy } from '../home/workspace-copy';
@@ -46,6 +46,7 @@ export function CaseWorkspace({ tabs }: { tabs: ReactNode }) {
   const [expanded, setExpanded] = useState(false),
     [keyboard, setKeyboard] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [restart, setRestart] = useState(false);
   useEffect(() => setDraft(draftOf(w)), [w]);
   useEffect(() => {
     const up = Keyboard.addListener('keyboardDidShow', () => {
@@ -158,6 +159,31 @@ export function CaseWorkspace({ tabs }: { tabs: ReactNode }) {
             '.'}
         </T>
       )}
+      {w.active &&
+        (restart ? (
+          <View style={{ gap: 9 }}>
+            <Notice>{ru.plan.newWalkAsk}</Notice>
+            <View style={[s.row, { flexWrap: 'wrap', gap: 9 }]}>
+              <Btn
+                icon="plus"
+                onPress={() => {
+                  setRestart(false);
+                  save(newWalk(w), ru.plan.newWalkDone);
+                  show('plan');
+                }}
+              >
+                {ru.plan.newWalkYes}
+              </Btn>
+              <Btn kind="quiet" onPress={() => setRestart(false)}>
+                {ru.plan.newWalkNo}
+              </Btn>
+            </View>
+          </View>
+        ) : (
+          <Btn kind="secondary" icon="plus" onPress={() => setRestart(true)}>
+            {ru.plan.newWalk}
+          </Btn>
+        ))}
       <Rule />
       <View style={{ gap: 4 }}>
         <T kind="label">{ru.plan.interest}</T>

@@ -17,20 +17,23 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePathname, useRouter } from 'expo-router';
 import { useWalk } from '../state/context';
 import { brand, colors as c, frame } from './tokens';
-import { Icon } from './icons';
+import { Icon, type IconName } from './icons';
 import { Notice } from './atoms';
 
 function Nav({ large }: { large: boolean }) {
   const { language } = useLocale(),
     copy = homeCopy[language];
   const l = workspaceCopy[language];
-  const nav = [
+  const wideBar = useWindowDimensions().width >= 1280;
+  const nav: { name: string; path: string; icon: IconName }[] = [
     { name: l.discover, path: '/', icon: 'plan' },
     { name: l.atlas, path: '/city', icon: 'pin' },
     { name: copy.route, path: '/route', icon: 'route' },
     { name: copy.venues, path: '/venues', icon: 'venues' },
+    // The miniature fits only the widest bar; elsewhere it is reached from the homepage.
+    ...(large && wideBar ? [{ name: ({ ru: '3D-город', kk: '3D қала', en: '3D city' } as const)[language], path: '/quarter', icon: 'venues' as const }] : []),
     { name: l.lab, path: '/demo', icon: 'data' },
-  ] as const;
+  ];
   const pathname = usePathname(),
     router = useRouter();
   return (

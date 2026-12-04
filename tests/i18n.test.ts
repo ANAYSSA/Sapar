@@ -81,3 +81,6 @@ test('changes and compound fields retain IDs, time and every selected theme', ()
   );
   assert.equal(translate('en', 'X7 · Jazz Lab'), 'X7 · Jazz Lab');
 });
+test('«Визит завершён» по-казахски — завершение посещения, а не всей поездки', () => {
+  assert.equal(translate('kk', 'Визит завершён'), 'Бару аяқталды');
+});

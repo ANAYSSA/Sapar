@@ -271,6 +271,29 @@ export function TicketPanel({
     </Card>
   );
 }
+// The brief asks for the concrete constraint of every venue left out, next to the
+// schedule, not behind a link.
+function Excluded() {
+  const { w, result } = useWalk();
+  const out = w.data.venues.filter(
+    (v) => !result.stops.some((s) => s.id === v.id) && !w.history.some((h) => h.id === v.id),
+  );
+  if (!out.length || result.ticketIssue) return null;
+  return (
+    <View style={{ gap: 6 }}>
+      <Rule />
+      <T kind="label">{ru.route.excluded}</T>
+      {out.map((v) => (
+        <View key={v.id} style={{ flexDirection: 'row', gap: 8 }}>
+          <T kind="label">{v.id}</T>
+          <View style={{ flex: 1 }}>
+            <T kind="small">{result.reasons[v.id]}</T>
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
 function NoStops() {
   const { w, result } = useWalk(),
     router = useRouter();
@@ -435,7 +458,10 @@ export function Itinerary({ walking = false }: { walking?: boolean }) {
                 </>
               )}
               {hasNext ? (
-                <Timeline stops={result.stops} origin={from} />
+                <>
+                  <Timeline stops={result.stops} origin={from} />
+                  <Excluded />
+                </>
               ) : (
                 <NoStops />
               )}

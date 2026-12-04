@@ -2,7 +2,7 @@
 
 Культурный путеводитель по Астане команды **SE sila** для IT FEST 2026, направление Culture & TravelTech. Гость выбирает время, интересы и билет, смотрит карту и следует расписанию. Учебный квартал воспроизводит официальный кейс «Культурный маршрут с учётом расписания». Городская карта строит прогулку по данным реальных площадок. Языки интерфейса и гида — русский, қазақша и English.
 
-**[Открыть SAPAR](https://sapar-se-sila.vercel.app/)** · [Учебный квартал](https://sapar-se-sila.vercel.app/city?mode=case) · [Реальная Астана](https://sapar-se-sila.vercel.app/city?mode=real) · [Скачать сборки и комплект жюри](https://github.com/ANAYSSA/Sapar/releases/tag/sapar-2026-v2)
+**[Открыть SAPAR](https://sapar-se-sila.vercel.app/)** · [Учебный квартал](https://sapar-se-sila.vercel.app/city?mode=case) · [Реальная Астана](https://sapar-se-sila.vercel.app/city?mode=real) · [Скачать сборки и комплект жюри](https://github.com/ANAYSSA/Sapar/releases/tag/final-defense)
 
 [Открыть слайды в PowerPoint](submission/v2/SAPAR.pptx) · [Памятка для репетиции на 10 минут](submission/v2/SAPAR-10-minutes.pdf) · [Подробный сценарий защиты](docs/DEFENSE-10-MIN.md)
 
@@ -18,7 +18,7 @@
 Проект использует Expo SDK 58, React Native, TypeScript и Expo Router. Требуется Node.js ≥22.13.0 и npm.
 
 ```sh
-git clone --branch sapar-2026-v2 https://github.com/ANAYSSA/Sapar.git
+git clone --branch final-defense https://github.com/ANAYSSA/Sapar.git
 cd Sapar
 npm ci
 npm start

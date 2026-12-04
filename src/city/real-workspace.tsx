@@ -33,6 +33,7 @@ import { useGuide } from '../guide/context';
 import { CityMap, type MapPlace } from './Map';
 import { catalog, catalogById, tagCounts } from './catalog-model';
 import { realCopy } from './real-copy';
+import { storyNote, storyOf } from './stories';
 import {
   RealInputError,
   realWindows,
@@ -735,6 +736,15 @@ export function RealWorkspace({ tabs }: { tabs: React.ReactNode }) {
                 {w('minutes')} · {w('checked')} {selected.verified_on}
               </T>
             </View>
+            {!!storyOf(selected.id) && (
+              <View style={{ gap: 6 }}>
+                <Text style={{ fontFamily: serif, fontSize: 17, lineHeight: 24, color: c.ink }}>
+                  {storyOf(selected.id)!.short[language]}
+                </Text>
+                <T>{storyOf(selected.id)!.story[language]}</T>
+                <T kind="small">{storyNote[language]}</T>
+              </View>
+            )}
             <View style={shared.wrap}>
               <Btn
                 kind="secondary"

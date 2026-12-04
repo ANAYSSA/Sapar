@@ -7,6 +7,7 @@ import {
   finishVisit,
   fresh,
   fromPreset,
+  newWalk,
   withoutTicket,
 } from '../src/state/model';
 
@@ -69,4 +70,36 @@ test('новая загрузка пресета независима и защ�
   assert.throws(() => restored(w), /хронологию/);
   assert.equal(again.history[0].actualExit, 629);
   assert.deepEqual(fresh().history, []);
+});
+
+test('«Новая прогулка» снимает блокировку, возвращает эталон 10:00 · музыка · 60 и сохраняет правки карты', () => {
+  // Активная прогулка с изменённым датасетом: аудиоархив C закрывается позже.
+  const edited = fresh();
+  edited.data = {
+    ...edited.data,
+    venues: edited.data.venues.map((v) => (v.id === 'C' ? { ...v, closesAt: v.closesAt + 30 } : v)),
+  };
+  const first = solve(edited.data, edited.params).stops[0];
+  const active = finishVisit(applyParams(edited, { ...edited.params, budget: 90 }), first.end);
+  assert.equal(active.active, true);
+  assert.throws(() => applyParams(active, { ...active.params, budget: 60 }), /зафиксированы/);
+  const next = newWalk(active);
+  assert.deepEqual(next.params, fresh().params);
+  assert.equal(next.active, false);
+  assert.deepEqual(next.history, []);
+  assert.equal(next.waived, false);
+  assert.equal(next.data.venues.find((v) => v.id === 'C')!.closesAt, edited.data.venues.find((v) => v.id === 'C')!.closesAt);
+  // После сброса параметры снова меняются, и сохранение проходит проверку.
+  assert.doesNotThrow(() => applyParams(next, { ...next.params, budget: 40 }));
+  assert.deepEqual(restored(next), next);
+});
+
+test('«Новая прогулка» после демо билета возвращает эталонные переходы и расписание C → A', () => {
+  const late = fromPreset('ticket-late');
+  const next = newWalk(late);
+  const base = fresh();
+  assert.deepEqual(JSON.parse(JSON.stringify(next.data.travel)), JSON.parse(JSON.stringify(base.data.travel)));
+  const r = solve(next.data, next.params, next.history);
+  assert.deepEqual(r.stops.map((s) => [s.id, s.start, s.end]), [['C', 610, 625], ['A', 630, 655]]);
+  assert.equal(next.params.start + next.params.budget - r.end, 5);
 });
