@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+.vercel/
+.env*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+*.jks
+*.keystore
+*.p8
+*.p12
+coverage/
