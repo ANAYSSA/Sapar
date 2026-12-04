@@ -33,4 +33,4 @@ const server = createServer((req, res) => {
   else createReadStream(file).pipe(res);
 });
 server.on('error', (error) => { console.error(error.message); process.exitCode = 1; });
-server.listen(port, '127.0.0.1', () => console.log('Mura: http://127.0.0.1:' + port));
+server.listen(port, '127.0.0.1', () => console.log('SAPAR: http://127.0.0.1:' + port));
