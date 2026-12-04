@@ -13,7 +13,8 @@
     "compat": "expo install --check",
     "build:web": "node scripts/export-web.cjs",
     "preview": "serve dist --listen 4173",
-    "lint": "oxlint app src api experiments tests scripts"
+    "lint": "oxlint app src api experiments tests scripts",
+    "qa:web": "node scripts/qa-web.cjs"
   },
   "engines": {
     "node": ">=22.13.0"
@@ -46,6 +47,7 @@
     "@types/react": "19.3.0",
     "expo-doctor": "1.21.9",
     "oxlint": "1.96.0",
+    "playwright": "1.62.1",
     "serve": "14.2.5",
     "tsx": "4.23.15",
     "typescript": "6.0.3"

@@ -6,7 +6,7 @@ import React, {
   useState,
   type PropsWithChildren,
 } from 'react';
-import { Keyboard, Platform } from 'react-native';
+import { Keyboard, Platform, View } from 'react-native';
 import { useGlobalSearchParams, usePathname } from 'expo-router';
 import { useCitySelection } from '../city/store';
 import { cityGuideFacts } from '../city/model';
@@ -230,7 +230,18 @@ export function GuideProvider({ children }: PropsWithChildren) {
   const session = useSession();
   return (
     <GuideContext.Provider value={session}>
-      {children}
+      {Platform.OS === 'android' ? (
+        <View
+          style={{ flex: 1 }}
+          importantForAccessibility={
+            session.isOpen ? 'no-hide-descendants' : 'auto'
+          }
+        >
+          {children}
+        </View>
+      ) : (
+        children
+      )}
       <GuideOverlay />
     </GuideContext.Provider>
   );

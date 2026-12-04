@@ -1,3 +1,4 @@
+import { Reveal } from './motion';
 import { JourneyTools } from '../home/journey-tools';
 import { LocalizedText as Text, useLocale } from '../i18n';
 import { matchesInterest, selectedThemes } from '../domain/interests';
@@ -36,7 +37,7 @@ function Timeline({
   const { w } = useWalk(),
     router = useRouter();
   return (
-    <View style={{ gap: 4 }}>
+    <Reveal style={{ gap: 4 }} identity={stops.map(s=>s.id+s.end).join(':')}>
       {stops.map((stop, i) => {
         const past = 'actualExit' in stop;
         const name = w.data.venues.find((v) => v.id === stop.id)?.name;
@@ -117,7 +118,7 @@ function Timeline({
           </View>
         );
       })}
-    </View>
+    </Reveal>
   );
 }
 function Ticket() {

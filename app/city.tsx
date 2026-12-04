@@ -1,1 +1,1 @@
-export {default} from '../src/city/screen';
+export { default } from '../src/city/screen';

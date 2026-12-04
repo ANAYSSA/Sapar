@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
+  Animated,
+  BackHandler,
   Keyboard,
   KeyboardAvoidingView,
   Modal,
@@ -281,6 +283,66 @@ export function Conversation({ onClose }: { onClose?: () => void }) {
   );
 }
 
+type LayerProps = React.PropsWithChildren<{
+  visible: boolean;
+  reduced: boolean;
+  close: () => void;
+}>;
+function AndroidLayer({ children, visible, reduced, close }: LayerProps) {
+  // Use the Activity's own coordinates. A separate Android Dialog may pan its
+  // window again when a multiline field opens the edge-to-edge keyboard.
+  const opacity = useRef(new Animated.Value(0)).current;
+  const [mounted, setMounted] = useState(visible);
+  useEffect(() => {
+    if (visible) setMounted(true);
+    const animation = Animated.timing(opacity, {
+      toValue: visible ? 1 : 0,
+      duration: reduced ? 0 : 140,
+      useNativeDriver: true,
+    });
+    animation.start(({ finished }) => {
+      if (finished && !visible) setMounted(false);
+    });
+    return () => animation.stop();
+  }, [visible, reduced, opacity]);
+  useEffect(() => {
+    if (!visible) return;
+    const back = BackHandler.addEventListener('hardwareBackPress', () => {
+      close();
+      return true;
+    });
+    return () => back.remove();
+  }, [visible, close]);
+  return visible || mounted ? (
+    <Animated.View
+      pointerEvents={visible ? 'auto' : 'none'}
+      style={[StyleSheet.absoluteFill, { zIndex: 15, opacity }]}
+    >
+      {children}
+    </Animated.View>
+  ) : null;
+}
+function GuideLayer({ children, visible, reduced, close }: LayerProps) {
+  if (Platform.OS === 'android')
+    return (
+      <AndroidLayer visible={visible} reduced={reduced} close={close}>
+        {children}
+      </AndroidLayer>
+    );
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType={reduced ? 'none' : 'fade'}
+      onRequestClose={close}
+      statusBarTranslucent
+      navigationBarTranslucent
+    >
+      {children}
+    </Modal>
+  );
+}
+
 export function GuideOverlay() {
   const g = useGuide(),
     w = g.words;
@@ -289,6 +351,7 @@ export function GuideOverlay() {
   const large = g.ready && width >= frame.tablet;
   const [imeTop, setImeTop] = useState<number | null>(null);
   const keyboard = imeTop !== null;
+
   const [reduced, setReduced] = useState(true);
   const [webInset, setWebInset] = useState(0);
   const launcher = useRef<React.ComponentRef<typeof Pressable>>(null);
@@ -354,6 +417,7 @@ export function GuideOverlay() {
           accessibilityRole="button"
           accessibilityLabel={w.launch}
           accessibilityState={{ expanded: g.isOpen }}
+          importantForAccessibility={g.isOpen ? 'no-hide-descendants' : 'auto'}
           onPress={() => g.openGuide()}
           style={({ pressed }) => ({
             position: 'absolute',
@@ -381,14 +445,7 @@ export function GuideOverlay() {
           )}
         </Pressable>
       )}
-      <Modal
-        visible={g.isOpen}
-        transparent
-        animationType={reduced ? 'none' : 'fade'}
-        onRequestClose={close}
-        statusBarTranslucent
-        navigationBarTranslucent
-      >
+      <GuideLayer visible={g.isOpen} reduced={reduced} close={close}>
         <View
           style={{
             flex: 1,
@@ -418,8 +475,7 @@ export function GuideOverlay() {
               top: safe.top + (large ? 16 : 8),
               left: 0,
               right: 0,
-              // Android dialogs have a separate, edge-to-edge window. A keyboard
-              // event gives its usable bottom in screen coordinates.
+              // The Android Activity reports the IME top in screen coordinates.
               ...(Platform.OS === 'android' && imeTop !== null
                 ? { height: Math.max(1, imeTop - safe.top - (large ? 16 : 8)) }
                 : { bottom: webInset }),
@@ -437,6 +493,8 @@ export function GuideOverlay() {
                 height: Math.min(
                   large ? 650 : 810,
                   Math.round(height * (large ? 0.84 : 0.91)),
+                  Platform.OS === 'android' && imeTop !== null
+                    ? Math.max(1,imeTop-safe.top-(large ? 16 : 8)-(large ? 18 : 0)) : Infinity,
                 ),
                 maxHeight: '100%',
                 width: large ? 420 : '100%',
@@ -455,7 +513,7 @@ export function GuideOverlay() {
             </View>
           </KeyboardAvoidingView>
         </View>
-      </Modal>
+      </GuideLayer>
     </>
   );
 }

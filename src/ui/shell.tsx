@@ -184,7 +184,10 @@ export function Shell({
             </View>
           </ScrollView>
         ) : (
-          <ActivityIndicator color={c.green} style={{ flex: 1 }} />
+          <View style={{padding:inset,gap:14,width:'100%',maxWidth:frame.maximum,alignSelf:'center'}}>
+            <View style={{width:'42%',height:28,borderRadius:6,backgroundColor:c.mint}}/>
+            <View style={{height:145,borderRadius:16,backgroundColor:c.soft,justifyContent:'center'}}><ActivityIndicator color={c.green}/></View>
+          </View>
         )}
         {!large && (
           <View

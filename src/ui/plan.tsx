@@ -41,7 +41,11 @@ export function Plan() {
     setInterests(selectedThemes(w.params));
     setTicket(w.params.ticket);
   }, [w]);
+  const [calculating,setCalculating] = useState(false);
   function submit() {
+    if(calculating)return;
+    setCalculating(true);
+    requestAnimationFrame(() => {
     try {
       let parsedStart;
       try {
@@ -70,11 +74,12 @@ export function Plan() {
       router.navigate('/route');
     } catch (e) {
       setDraftError((e as Error).message);
-    }
+    } finally { setCalculating(false); }
+    });
   }
   const action = (
-    <Btn onPress={submit} icon="route">
-      {ru.plan.build}
+    <Btn onPress={submit} icon="route" disabled={calculating}>
+      {calculating ? ({ru:'Расчёт…',kk:'Есептелуде…',en:'Calculating…'} as const)[language] : ru.plan.build}
     </Btn>
   );
   const pending = draftError ? (
