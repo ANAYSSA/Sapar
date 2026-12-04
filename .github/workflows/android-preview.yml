@@ -1,0 +1,35 @@
+name: Android preview APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - run: npm run typecheck && npm test
+      - name: Generate Android project with the Expo config and icons
+        run: npx expo prebuild --platform android --no-install
+      - name: Assemble signed offline demo for arm64 phones
+        working-directory: android
+        env:
+          NODE_ENV: production
+          EXPO_NO_TELEMETRY: '1'
+        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --max-workers=2 --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mura-Android-arm64
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 7
